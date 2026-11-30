@@ -132,3 +132,35 @@ bound is generally considered small in practice; I have not quantified it here.
   with **crypto-archives**: `prereg.commit` locks each study spec before data
   is touched, and `prereg.seeded_split` / `seeded_rng` fix the out-of-sample
   split and bootstrap draws from the spec.
+
+### In use: useless-data pre-registration locks (checked 30 Nov 2026)
+
+useless-data PR #33 (merged 30 Nov 2026) pins `cipherlab` v0.1.0 and wraps
+`prereg` in `scripts/prereg.py`, which has four commands:
+
+- `lock` freezes a study's PREREG.md (or SPEC.md) and starts a
+  `prereg_history.jsonl`; `--retro` marks a study that already had results.
+- `amend` accepts a change only if the old locked text is an unchanged prefix
+  of the new text and the addition sits under a dated `## Revision` or
+  `## Deviation` heading, then re-locks.
+- `verify --all` recomputes every lock and fails CI on any mismatch.
+- `order-check --all` uses git history to fail CI if a results file was
+  committed before its study's lock.
+
+State of useless-data `main` at commit 4c2ffff:
+
+| Check | Result |
+|---|---|
+| Studies scanned | 7 |
+| Locked | 1 of 7, as a retro-lock (crypto-archives quantum-exposed-supply) |
+| Legacy, unlocked (warning only) | 6 of 7 |
+| `verify --all` | exit 0 |
+| `order-check --all` | exit 0; all 7 skipped (6 unlocked, 1 retro-lock) |
+| Wrapper tests | 11 passed |
+| CI `prereg-check` job | success |
+
+So far, the ordering rule protects no study: the only lock is a retro-lock,
+which proves the text from the day it was locked, not that it came before the
+results. Study 6 (retail-vs-funds) started before the lock system merged and
+was finished unlocked. The first study locked before any results will be the
+first one `order-check` actually checks.
