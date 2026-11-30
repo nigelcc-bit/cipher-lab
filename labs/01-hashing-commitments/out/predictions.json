@@ -1,0 +1,5 @@
+{
+  "avalanche": "bits changed ~ Binomial(256, 0.5): mean 128, sd 8; chi-square GOF not rejected at 5%",
+  "birthday": "mean tries ~ sqrt(pi/2) * 2^(k/2); slope of log2(mean) on k = 0.5, intercept log2(1.2533) = 0.326",
+  "preimage": "mean tries ~ 2^k; slope of log2(mean) on k = 1.0, intercept 0"
+}
