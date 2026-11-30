@@ -21,8 +21,8 @@ fits, opens up a study.
 
 | # | Lab | Builds | Reusable model | Study it opens up | Status |
 |---|---|---|---|---|---|
-| 0 | Setup | package, tests, CI | test harness | none | in progress |
-| 1 | Hashing and commitments | SHA-256 from scratch, commit-reveal, Merkle trees, avalanche and birthday experiments | `prereg` (commit and verify a study spec), hash-seeded RNG, collision-cost model | pre-registration for every study | in progress |
+| 0 | Setup | package, tests, CI | test harness | none | **done** |
+| 1 | Hashing and commitments | SHA-256 from scratch, commit-reveal, Merkle trees, avalanche and birthday experiments | `prereg` (commit and verify a study spec), hash-seeded RNG, collision-cost model | pre-registration for every study | **done** |
 | 2 | Number theory | modular inverse, fast exponentiation, Miller-Rabin, Diffie-Hellman, toy RSA | `modmath` | none (foundation) | planned |
 | 3 | Elliptic curves and signatures | point addition, scalar multiplication, secp256k1, ECDSA, Schnorr, nonce-reuse attack | `ec` | classical vs quantum security margins | planned |
 | 4 | Small-curve breaking | baby-step giant-step and Pollard rho on 20-50 bit curves | classical attack-cost model | security-margin study | planned |
