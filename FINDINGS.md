@@ -191,4 +191,51 @@ Status: complete | Run: 2026-11-30 | Source: labs/01-hashing-commitments/README.
   links_to: [cl-lab01-full-sha256-cost]
   people: []
   caveat: "The real speedup is smaller still: Grover runs in sequence and error correction adds a large overhead."
+
+- id: cl-lab01-prereg-in-use
+  study: labs/01-hashing-commitments
+  type: quant
+  region: global
+  topic: commitments
+  hypothesis: The prereg hash lock can enforce useless-data's freeze-before-results rule automatically in CI.
+  verdict: supported
+  finding: useless-data now locks pre-registrations with cipherlab v0.1.0, and CI fails on any edited lock or on results committed before the lock.
+  key_stats:
+    - "wrapper tests passed: 11"
+    - "prereg-check CI job: success"
+  confidence: null
+  numbers:
+    - "v0.1.0"
+    - "| Wrapper tests | 11 passed |"
+    - "| CI `prereg-check` job | success |"
+  source_file: labs/01-hashing-commitments/README.md
+  run_date: 2026-11-30
+  valid_until: null
+  owner: fx-117
+  links_to: [cl-lab01-prereg-coverage, cl-lab01-unsalted-commit]
+  people: []
+  caveat: "The lock proves the spec's content; git commit dates can be rewritten, so its timing proof is weaker."
+
+- id: cl-lab01-prereg-coverage
+  study: labs/01-hashing-commitments
+  type: quant
+  region: global
+  topic: commitments
+  hypothesis: Pre-registration locks already protect useless-data's studies from changes made after results.
+  verdict: killed
+  finding: Only 1 of 7 useless-data studies is locked, and only as a retro-lock, so the freeze-before-results check protects no study yet.
+  key_stats:
+    - "studies locked: 1 of 7, retro-lock only"
+    - "legacy unlocked studies: 6 of 7"
+  confidence: null
+  numbers:
+    - "1 of 7, as a retro-lock"
+    - "6 of 7"
+  source_file: labs/01-hashing-commitments/README.md
+  run_date: 2026-11-30
+  valid_until: null
+  owner: fx-117
+  links_to: [cl-lab01-prereg-in-use]
+  people: []
+  caveat: "A retro-lock proves the text from the day it was locked, not that it came before the results."
 ```
