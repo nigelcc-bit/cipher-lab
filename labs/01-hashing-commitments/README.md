@@ -34,8 +34,12 @@ Code: `src/cipherlab/hashing/` (`sha256`, `commit`, `merkle`, `costs`) and
   duplicate the last node on odd levels) to show what goes wrong:
   `[a, b, c]` and `[a, b, c, c]` share a root (the issue behind
   CVE-2012-2459), and a 64-byte internal node can pose as a leaf.
-- **Pre-registration** (`prereg.py`). Canonicalise the spec (LF line endings,
-  trailing whitespace stripped), hash it, and write `SPEC.md.lock`. `verify`
+- **Pre-registration** (`prereg.py`). Canonicalise the spec
+  (`lf+rstrip+eol/v2`: CRLF and CR become LF, trailing whitespace is stripped
+  from each line, and any run of newlines at the end of the file becomes
+  exactly one LF, while a file with no content stays empty), hash it, and
+  write `SPEC.md.lock`. So `a`, `a\n` and `a\n\n\n` lock to the same hash, but
+  any change to the content does not. `verify`
   recomputes the hash. `seeded_rng(spec, label)` derives a numpy seed from
   `SHA256("cipherlab/seed/v1" || spec_hash || label)`, so random choices
   (train/test splits, bootstrap draws) are fixed by the spec itself and the
