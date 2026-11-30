@@ -22,7 +22,7 @@ def test_commit_then_verify(spec):
     assert set(record) == {
         "file", "sha256", "algo", "canonicalisation", "committed_utc", "cipherlab_version",
     }
-    assert record["algo"] == "sha256" and record["canonicalisation"] == "lf+rstrip/v1"
+    assert record["algo"] == "sha256" and record["canonicalisation"] == "lf+rstrip+eol/v2"
     assert prereg.verify(spec)
 
 
@@ -96,3 +96,38 @@ def test_cli(spec, capsys):
 
 def test_cli_missing_lock(spec):
     assert prereg.main(["verify", str(spec)]) == 2
+
+
+def test_trailing_newlines_hash_the_same(tmp_path):
+    digests = set()
+    for i, content in enumerate([b"a", b"a\n", b"a\n\n\n", b"a\r\n\r\n", b"a  \n\t\n"]):
+        p = tmp_path / f"s{i}.md"
+        p.write_bytes(content)
+        assert prereg.canonical_bytes(p) == b"a\n"
+        digests.add(prereg.spec_digest(p))
+    assert len(digests) == 1
+
+
+def test_empty_file_stays_empty(tmp_path):
+    p = tmp_path / "empty.md"
+    p.write_bytes(b"")
+    assert prereg.canonical_bytes(p) == b""
+    p.write_bytes(b"\n\n  \n")
+    assert prereg.canonical_bytes(p) == b""
+
+
+def test_inner_blank_lines_are_kept(tmp_path):
+    a, b = tmp_path / "a.md", tmp_path / "b.md"
+    a.write_bytes(b"x\ny\n")
+    b.write_bytes(b"x\n\ny\n")
+    assert prereg.spec_digest(a) != prereg.spec_digest(b)
+
+
+def test_content_edit_still_fails_after_eol_change(tmp_path):
+    p = tmp_path / "SPEC.md"
+    p.write_bytes(b"alpha = 0.05")
+    prereg.commit(p)
+    p.write_bytes(b"alpha = 0.05\n\n")  # only trailing newlines added: still verifies
+    assert prereg.verify(p)
+    p.write_bytes(b"alpha = 0.10\n")  # content edit: fails
+    assert not prereg.verify(p)
