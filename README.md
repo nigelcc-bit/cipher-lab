@@ -1,1 +1,81 @@
 # cipher-lab
+
+A cryptography learning lab. Each lab builds one cryptographic tool from
+scratch, tests it against published test vectors, and measures how it
+behaves. The tools that survive testing go into the `cipherlab` Python
+package, which research studies in
+[useless-data](https://github.com/nigelcc-bit/useless-data) and
+[fed-watchers](https://github.com/nigelcc-bit/fed-watchers) can import.
+
+The question running through every lab: **what security problem does this
+tool solve, what does it assume, and what does it cost to break?**
+
+> **Learning code only.** Nothing here is audited. Never use it to generate,
+> store or sign with real keys, or to secure real funds or data. Real systems
+> should use audited libraries (for example Python's `hashlib` and `secrets`).
+
+## The ladder
+
+Labs build on each other. Each one ships a reusable model and, where it
+fits, opens up a study.
+
+| # | Lab | Builds | Reusable model | Study it opens up | Status |
+|---|---|---|---|---|---|
+| 0 | Setup | package, tests, CI | test harness | none | in progress |
+| 1 | Hashing and commitments | SHA-256 from scratch, commit-reveal, Merkle trees, avalanche and birthday experiments | `prereg` (commit and verify a study spec), hash-seeded RNG, collision-cost model | pre-registration for every study | in progress |
+| 2 | Number theory | modular inverse, fast exponentiation, Miller-Rabin, Diffie-Hellman, toy RSA | `modmath` | none (foundation) | planned |
+| 3 | Elliptic curves and signatures | point addition, scalar multiplication, secp256k1, ECDSA, Schnorr, nonce-reuse attack | `ec` | classical vs quantum security margins | planned |
+| 4 | Small-curve breaking | baby-step giant-step and Pollard rho on 20-50 bit curves | classical attack-cost model | security-margin study | planned |
+| 5 | Bitcoin mechanics | script types, public-key exposure, block-time and difficulty simulators | script classifier, block-time model | quantum-exposed BTC supply | planned |
+| 6 | Quantum cost models | Shor resource calculator, Grover vs ASIC hashrate, tiny period-finding sim | attack-cost and timing calculator | time-to-break scenarios by chain | planned |
+| 7 | Commitments and zero-knowledge | Pedersen, Schnorr identification, Fiat-Shamir, Shamir secret sharing | Fiat-Shamir seeded RNG | proof of reserves | planned |
+| 8 | Post-quantum | Lamport, Merkle signatures, toy LWE | signature size and throughput model | block-space cost of migrating Bitcoin | planned |
+| 9 | Market layer | mempool fee auction, front-running and MEV, commit-reveal auctions | agent-based auction simulator | on-spend fee wars, MEV vs HFT | planned |
+
+If time is short, the core path is 1, 3, 5, 6, 8.
+
+## Layout
+
+```
+src/cipherlab/      importable package (one subpackage per lab)
+labs/NN-<name>/     one folder per lab: README (notes), experiments, out/
+tests/              unit tests and published test vectors, per lab
+pyproject.toml
+```
+
+## Install
+
+```bash
+python3 -m pip install -e ".[dev]"
+pytest
+```
+
+## Using it from a study
+
+Pin a tagged version so old study results stay reproducible:
+
+```bash
+python3 -m pip install "cipherlab @ git+https://github.com/nigelcc-bit/cipher-lab@v0.1.0"
+```
+
+```python
+from cipherlab import prereg
+prereg.commit("SPEC.md")   # writes SPEC.md.lock with its SHA-256
+prereg.verify("SPEC.md")   # fails if SPEC.md changed after the commit
+```
+
+## Conventions
+
+- **Test vectors first.** Every primitive is checked against a published
+  standard (NIST, RFC, BIP) and against a reference library before anything
+  is built on it.
+- **Each lab README** says what the tool does, what it assumes, what it cannot
+  do, and which studies use it.
+- **Experiments write to `labs/NN-<name>/out/`** and are reproducible from a
+  fixed seed.
+- **Tag a release** (`v0.N.0`) when a lab's reusable model is finished, and
+  pin that tag in any study that uses it.
+
+## Licence
+
+[MIT](LICENSE). Learning code with no warranty; see the note at the top.
