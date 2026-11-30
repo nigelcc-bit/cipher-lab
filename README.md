@@ -40,6 +40,8 @@ If time is short, the core path is 1, 3, 5, 6, 8.
 src/cipherlab/      importable package (one subpackage per lab)
 labs/NN-<name>/     one folder per lab: README (notes), experiments, out/
 tests/              unit tests and published test vectors, per lab
+scripts/            repo tooling (check_findings.py)
+FINDINGS.md         machine-readable summary of every finished lab
 pyproject.toml
 ```
 
@@ -75,6 +77,29 @@ prereg.verify("SPEC.md")   # fails if SPEC.md changed after the commit
   fixed seed.
 - **Tag a release** (`v0.N.0`) when a lab's reusable model is finished, and
   pin that tag in any study that uses it.
+
+## Findings
+
+[`FINDINGS.md`](FINDINGS.md) summarises every finished lab in one
+machine-readable file, using the same schema and checker as
+[useless-data](https://github.com/nigelcc-bit/useless-data#findings):
+
+- one `## labs/<NN-name>` section per finished lab, a
+  `Status: complete | interim | Run: YYYY-MM-DD | Source: <file>` line, and one
+  `yaml` block listing that lab's findings;
+- ids start with `cl-` and stay stable across re-runs; a re-run replaces the
+  section, never adds a second one;
+- every finding has `owner: fx-117`, `region: global`, and a `topic` of
+  `hashing`, `commitments`, `merkle` or `quantum`;
+- `finding` is at most 30 words, `key_stats` holds 1-3 speakable stats, and
+  every string in `numbers` is copied verbatim from the lab README or
+  `out/results.json`, with every number spoken elsewhere present in `numbers`;
+- one optional `caveat` (at most 20 words) comes from the lab's
+  "What it cannot do" or "What did not match exactly".
+
+`python scripts/check_findings.py` enforces all of this, and CI runs it on
+every push. A lab counts as finished once it has `out/results.json` or a
+README `## Results` section.
 
 ## Licence
 
