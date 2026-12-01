@@ -2,7 +2,7 @@ import cipherlab
 
 
 def test_version():
-    assert cipherlab.__version__ == "0.2.0"
+    assert cipherlab.__version__ == "0.3.0"
 
 
 def test_modmath_import():
@@ -10,3 +10,11 @@ def test_modmath_import():
 
     assert modmath.modpow(3, 200, 1009) == pow(3, 200, 1009)
     assert modmath.rsa.from_primes(61, 53, e=17).d == 2753
+
+
+def test_ec_import():
+    from cipherlab import ec
+
+    G = ec.SECP256K1.generator
+    assert ec.decode_point(ec.encode_point(G)) == G
+    assert ec.schnorr.verify(ec.schnorr.pubkey(3), b"", ec.schnorr.sign(3, b"", bytes(32)))
