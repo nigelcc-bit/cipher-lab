@@ -1,0 +1,113 @@
+{
+  "seed": 20261202,
+  "scalar_mult": {
+    "scalars": 1000,
+    "ops_per_bit_mean": 1.4941,
+    "ci_lo": 1.4923,
+    "ci_hi": 1.496,
+    "ops_per_bit_sd": 0.0299,
+    "predicted": 1.4941,
+    "doublings_mean": 255.0,
+    "additions_mean": 127.49,
+    "timing_scalars": 200,
+    "affine_ms": 14.28,
+    "jacobian_ms": 1.45,
+    "affine_over_jacobian": 9.82
+  },
+  "sato_tate": {
+    "primes": [
+      1187,
+      1579,
+      2153,
+      2287,
+      2333,
+      2879,
+      3467,
+      3877,
+      4153,
+      4703,
+      6011,
+      6421,
+      7369,
+      8831,
+      9007,
+      9241,
+      9769,
+      9967,
+      11699,
+      12347,
+      12763,
+      13721,
+      14197,
+      14389,
+      14437,
+      14621,
+      15937,
+      17713,
+      17921,
+      17923,
+      17929,
+      18253,
+      18451,
+      18587,
+      18617,
+      18947,
+      19483,
+      19717,
+      19979,
+      19997
+    ],
+    "curves": 10000,
+    "naive_count_crosschecks": 3,
+    "max_abs_x": 0.9971,
+    "violations": 0,
+    "mean_x": -0.0038,
+    "mean_x_ci": [
+      -0.0136,
+      0.006
+    ],
+    "mean_x2": 0.2515,
+    "mean_x2_ci": [
+      0.2466,
+      0.2564
+    ]
+  },
+  "der_length": {
+    "signatures": 20000,
+    "counts": {
+      "68": 1,
+      "69": 86,
+      "70": 10017,
+      "71": 9896
+    },
+    "observed_share": {
+      "68": 0.0001,
+      "69": 0.0043,
+      "70": 0.5009,
+      "71": 0.4948
+    },
+    "predicted_share": {
+      "71": 0.498,
+      "70": 0.498,
+      "<=69": 0.0039
+    },
+    "mean_bytes": 70.4904,
+    "predicted_mean": 70.4941,
+    "chi2": 1.747,
+    "df": 2,
+    "crit_5pct": 5.937,
+    "rejected": false,
+    "schnorr_bytes": 64
+  },
+  "equal_security": {
+    "label": "model output, not measured",
+    "ecc_order_bits": 256,
+    "ecc_generic_log2_work": 128.0,
+    "rsa_bits_for_128": 2537.6,
+    "nfs_log2_work_at_3072": 138.7,
+    "nfs_log2_work_at_2048": 116.9,
+    "key_size_ratio_3072_over_256": 12.0,
+    "key_size_ratio_model_over_256": 9.9
+  },
+  "runtime_seconds": 63.0
+}

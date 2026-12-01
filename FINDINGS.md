@@ -475,3 +475,259 @@ Status: complete | Run: 2026-12-01 | Source: labs/02-number-theory/README.md
   links_to: [cl-lab01-grover-preimage, cl-lab02-factoring-slopes, cl-lab02-dlog-slopes]
   people: []
 ```
+
+## labs/03-elliptic-curves
+
+Status: complete | Run: 2026-12-01 | Source: labs/03-elliptic-curves/README.md
+
+```yaml
+- id: cl-lab03-scalar-mult-cost
+  study: labs/03-elliptic-curves
+  type: quant
+  region: global
+  topic: elliptic-curves
+  hypothesis: Double-and-add needs one doubling per scalar bit plus an addition for about half the bits, so about 1.5 group operations per bit.
+  verdict: supported
+  finding: Double-and-add on 256-bit scalars needed 1.4941 group operations per bit, exactly the predicted 1.4941; Jacobian coordinates ran 9.82 times faster than affine.
+  key_stats:
+    - "operations per bit 1.4941, 95% CI 1.4923 to 1.496"
+    - "affine 14.28 ms vs Jacobian 1.45 ms per multiplication"
+  confidence: null
+  numbers:
+    - "| 1. Group operations per bit, 256-bit scalars | about 1.5 (1.4941 exactly) | **1.4941**, 95% CI [1.4923, 1.496] | matches |"
+    - "**9.82** times (14.28 ms vs 1.45 ms)"
+    - "9.35 in a first run, 9.82 in the run recorded here"
+  source_file: labs/03-elliptic-curves/README.md
+  run_date: 2026-12-01
+  valid_until: null
+  owner: fx-117
+  links_to: [cl-lab02-modexp-cost]
+  people: []
+  caveat: "The affine/Jacobian ratio is a wall-clock measurement and moved between runs, 9.35 then 9.82."
+
+- id: cl-lab03-hasse-sato-tate
+  study: labs/03-elliptic-curves
+  type: quant
+  region: global
+  topic: elliptic-curves
+  hypothesis: Every curve's point count obeys the Hasse bound, and across random curves the normalised trace follows the Sato-Tate semicircle with mean 0 and mean square 1/4.
+  verdict: supported
+  finding: All 10,000 random curves obeyed the Hasse bound, and their normalised traces averaged -0.0038 with mean square 0.2515, matching Sato-Tate's 0 and 1/4.
+  key_stats:
+    - "Hasse violations: 0 of 10,000 curves"
+    - "mean x -0.0038, 95% CI -0.0136 to 0.006"
+    - "mean x squared 0.2515, 95% CI 0.2466 to 0.2564"
+  confidence: null
+  numbers:
+    - "violations in 10,000 curves"
+    - "| 2. Sato-Tate: mean of x | 0 | **-0.0038**, 95% CI [-0.0136, 0.006] | matches |"
+    - "| 2. Sato-Tate: mean of x^2 | 1/4 | **0.2515**, 95% CI [0.2466, 0.2564] | matches |"
+  source_file: labs/03-elliptic-curves/README.md
+  run_date: 2026-12-01
+  valid_until: null
+  owner: fx-117
+  links_to: []
+  people: []
+
+- id: cl-lab03-der-length
+  study: labs/03-elliptic-curves
+  type: quant
+  region: global
+  topic: elliptic-curves
+  hypothesis: With low-S, a DER-encoded secp256k1 ECDSA signature is 71 or 70 bytes about half the time each, with a small share shorter, as derived from how often r and s need a leading zero byte.
+  verdict: supported
+  finding: Across 20,000 low-S ECDSA signatures the DER length averaged 70.4904 bytes against a predicted 70.4941, and a chi-square test did not reject the predicted distribution.
+  key_stats:
+    - "mean length 70.4904 bytes, predicted 70.4941"
+    - "chi-square 1.747 against a 5% critical value of 5.937"
+    - "Schnorr signatures: always 64 bytes"
+  confidence: null
+  numbers:
+    - "| 3. Mean DER length | 70.4941 bytes | **70.4904** bytes | matches |"
+    - "**0.4948 / 0.5009 / 0.0044** (20,000 signatures)"
+    - "| 3. DER length chi-square | not rejected at 5% |"
+    - "chi2 = **1.747**, df = 2, critical (Wilson-Hilferty) = 5.937"
+    - "| 3. BIP-340 Schnorr signature | 64 bytes | 64 bytes, always | by construction |"
+    - "Bitcoin appends a 1-byte sighash type"
+    - "byte and it is 71 and 72, matching BIP-62's 71.494-byte average"
+  source_file: labs/03-elliptic-curves/README.md
+  run_date: 2026-12-01
+  valid_until: null
+  owner: fx-117
+  links_to: []
+  people: []
+  caveat: "Bitcoin adds a 1-byte sighash, so on-chain lengths are 71 and 72 bytes, averaging 71.494 as BIP-62 states."
+
+- id: cl-lab03-equal-security
+  study: labs/03-elliptic-curves
+  type: quant
+  region: global
+  topic: elliptic-curves
+  hypothesis: A 256-bit curve and an RSA modulus of a few thousand bits give about the same classical security, 2^128 work.
+  verdict: prior-only
+  finding: Model only, the raw number field sieve heuristic needs a 2,538-bit RSA modulus to match the 2^128 generic work of a 256-bit curve.
+  key_stats:
+    - "RSA bits for 2^128 under the heuristic: 2,538"
+    - "heuristic work at 3072 bits: 2^138.7"
+  confidence: null
+  numbers:
+    - "| 4. RSA modulus for 2^128 (NFS heuristic, model output) | n/a | **2,538** bits; heuristic work at 3072 bits is 2^138.7 | model only |"
+    - "3072-bit RSA modulus against a 256-bit curve (12 times longer)"
+    - "o(1) term and all constants"
+  source_file: labs/03-elliptic-curves/README.md
+  run_date: 2026-12-01
+  valid_until: null
+  owner: fx-117
+  links_to: [cl-lab02-factoring-slopes]
+  people: []
+  caveat: "A heuristic with the o(1) term dropped; not a key-length recommendation."
+
+- id: cl-lab03-nonce-reuse
+  study: labs/03-elliptic-curves
+  type: quant
+  region: global
+  topic: elliptic-curves
+  hypothesis: Two ECDSA signatures made with the same nonce on different messages reveal the private key.
+  verdict: supported
+  finding: Two ECDSA signatures that reused one nonce gave up the private key exactly, through two modular divisions and no search.
+  key_stats:
+    - "signatures needed: two"
+    - "defence: RFC 6979 deterministic nonces or a good RNG"
+  confidence: null
+  numbers:
+    - "RFC 6979 deterministic nonces or a good RNG"
+  source_file: labs/03-elliptic-curves/README.md
+  run_date: 2026-12-01
+  valid_until: null
+  owner: fx-117
+  links_to: []
+  people: []
+
+- id: cl-lab03-malleability
+  study: labs/03-elliptic-curves
+  type: quant
+  region: global
+  topic: elliptic-curves
+  hypothesis: Anyone can turn a valid ECDSA signature (r, s) into a second valid one, (r, n - s), without the key.
+  verdict: supported
+  finding: Replacing s with n minus s gave a second valid ECDSA signature without the key; enforcing low-S rejected it.
+  key_stats:
+    - "key needed to make the second signature: none"
+    - "defence: low-S, BIP-62 and BIP-146"
+  confidence: null
+  numbers:
+    - "Low-S enforcement: BIP-62 and BIP-146 (LOW_S) accept only s <= n/2"
+  source_file: labs/03-elliptic-curves/README.md
+  run_date: 2026-12-01
+  valid_until: null
+  owner: fx-117
+  links_to: []
+  people: []
+
+- id: cl-lab03-pubkey-recovery
+  study: labs/03-elliptic-curves
+  type: quant
+  region: global
+  topic: elliptic-curves
+  hypothesis: An ECDSA signature and the message hash are enough to recover the signer's public key.
+  verdict: supported
+  finding: From a message hash and signature alone, key recovery returned the signer's real public key among at most 4 candidates.
+  key_stats:
+    - "candidate keys: at most 4"
+    - "a hashed address hides the key only until the first spend"
+  confidence: null
+  numbers:
+    - "returns the signer's real key among at most 4 candidates"
+  source_file: labs/03-elliptic-curves/README.md
+  run_date: 2026-12-01
+  valid_until: null
+  owner: fx-117
+  links_to: [cl-lab03-shor]
+  people: []
+
+- id: cl-lab03-invalid-points
+  study: labs/03-elliptic-curves
+  type: quant
+  region: global
+  topic: elliptic-curves
+  hypothesis: Point decoding and construction reject coordinates that are not on the curve.
+  verdict: supported
+  finding: Decoding an x-coordinate with no matching y, or building a point off the curve, raised an error every time it was tried.
+  key_stats:
+    - "off-curve points accepted: none"
+    - "defence: validate every received point"
+  confidence: null
+  numbers: []
+  source_file: labs/03-elliptic-curves/README.md
+  run_date: 2026-12-01
+  valid_until: null
+  owner: fx-117
+  links_to: []
+  people: []
+
+- id: cl-lab03-rogue-key
+  study: labs/03-elliptic-curves
+  type: quant
+  region: global
+  topic: elliptic-curves
+  hypothesis: With naive Schnorr key aggregation (adding public keys), an attacker can choose a key that lets them sign alone for the joint key.
+  verdict: supported
+  finding: With naive key aggregation, an attacker announcing xG minus the victim's key signed alone, and the forged Schnorr signature verified for the joint key.
+  key_stats:
+    - "victim participation needed: none"
+    - "defence: MuSig2, BIP-327"
+  confidence: null
+  numbers:
+    - "MuSig-style aggregation (MuSig2, BIP-327), not implemented here"
+  source_file: labs/03-elliptic-curves/README.md
+  run_date: 2026-12-01
+  valid_until: null
+  owner: fx-117
+  links_to: []
+  people: []
+  caveat: "Naive key aggregation is insecure; real multi-signatures need MuSig-style aggregation."
+
+- id: cl-lab03-bip340-vectors
+  study: labs/03-elliptic-curves
+  type: quant
+  region: global
+  topic: elliptic-curves
+  hypothesis: The Schnorr implementation reproduces every official BIP-340 test vector, including every expected failure.
+  verdict: supported
+  finding: All 19 official BIP-340 test vectors passed; the 8 signing rows reproduced their signatures and all 19 verification results matched.
+  key_stats:
+    - "vectors passed: 19 of 19"
+    - "signing rows reproduced: 8 of 8"
+    - "expected failures rejected: 10 of 10"
+  confidence: null
+  numbers:
+    - "BIP-340 official test vectors"
+    - "**19 of 19** rows pass: all 8 signing rows reproduce the signature exactly, and all 19 verification results match (9 valid, 10 expected failures)"
+  source_file: labs/03-elliptic-curves/README.md
+  run_date: 2026-12-01
+  valid_until: null
+  owner: fx-117
+  links_to: []
+  people: []
+
+- id: cl-lab03-shor
+  study: labs/03-elliptic-curves
+  type: quant
+  region: global
+  topic: quantum
+  hypothesis: Shor's algorithm solves the elliptic-curve discrete-log problem in polynomial time, so a large quantum computer would break ECDSA and Schnorr.
+  verdict: prior-only
+  finding: Shor's algorithm would solve the elliptic-curve discrete log in polynomial time, breaking ECDSA and Schnorr on secp256k1; not tested here.
+  key_stats:
+    - "breaks both ECDSA and Schnorr"
+    - "a hashed address protects the key only until the first spend"
+  confidence: null
+  numbers:
+    - "secp256k1"
+  source_file: labs/03-elliptic-curves/README.md
+  run_date: 2026-12-01
+  valid_until: null
+  owner: fx-117
+  links_to: [cl-lab02-shor, cl-lab03-pubkey-recovery]
+  people: []
+```
