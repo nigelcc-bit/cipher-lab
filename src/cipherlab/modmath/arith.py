@@ -73,6 +73,24 @@ def modpow(base: int, exp: int, mod: int, *, count: bool = False):
     return result
 
 
+def icbrt(n: int) -> int:
+    """Exact integer cube root: the largest x with x**3 <= n (n >= 0). Newton's method, no floats.
+
+    Start above the root (2^ceil(bits/3)) and iterate x <- (2x + n // x^2) // 3,
+    which decreases monotonically to floor(cbrt(n)).
+    """
+    if n < 0:
+        raise ValueError("n must be non-negative")
+    if n < 2:
+        return n
+    x = 1 << -(-n.bit_length() // 3)
+    while True:
+        y = (2 * x + n // (x * x)) // 3
+        if y >= x:
+            return x
+        x = y
+
+
 def crt(residues: Sequence[int], moduli: Sequence[int]) -> int:
     """Chinese remainder theorem: the unique ``x`` in ``[0, prod(moduli))`` with
     ``x % m_i == r_i % m_i`` for every i. Moduli must be positive and pairwise coprime."""
