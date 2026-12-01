@@ -1,0 +1,7 @@
+{
+  "modexp": "square-and-multiply needs about bits squarings plus bits/2 multiplies: (squarings + multiplies) / bits ~ 1.5 (exactly 1.5 * (L - 1) / L in expectation)",
+  "prime_search": "prime number theorem: about ln(2^bits) / 2 odd candidates per prime (88.7 at 256, 177.4 at 512, 354.9 at 1024, 709.8 at 2048 bits)",
+  "liars": "share of strong liars among bases 1..n-1 is at most 1/4 (Rabin bound) for odd composite n; the median over random composites is far below it",
+  "factoring": "slope of log2(work) on bits of n: 0.5 for trial division (work ~ sqrt(n)), 0.25 for Pollard rho (work ~ n^(1/4))",
+  "dlog": "slope of log2(work) on bits of p: 1.0 for brute force, 0.5 for BSGS (time and memory ~ sqrt(order))"
+}
