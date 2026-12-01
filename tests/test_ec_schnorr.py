@@ -26,6 +26,7 @@ ROWS = load_vectors()
 def test_vector_file_shape():
     assert len(ROWS) == 19
     assert sum(bool(r["secret key"]) for r in ROWS) == 8
+    assert sum(r["verification result"] == "TRUE" for r in ROWS) == 9
 
 
 @pytest.mark.parametrize("row", ROWS, ids=[r["index"] for r in ROWS])
