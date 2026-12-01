@@ -1,6 +1,6 @@
 # Findings: cipher-lab
 
-Last updated: 2026-11-30
+Last updated: 2026-12-01
 
 Nothing here is a trading recommendation. Learning code only; not audited.
 
@@ -238,4 +238,240 @@ Status: complete | Run: 2026-11-30 | Source: labs/01-hashing-commitments/README.
   links_to: [cl-lab01-prereg-in-use]
   people: []
   caveat: "A retro-lock proves the text from the day it was locked, not that it came before the results."
+```
+
+## labs/02-number-theory
+
+Status: complete | Run: 2026-12-01 | Source: labs/02-number-theory/README.md
+
+```yaml
+- id: cl-lab02-modexp-cost
+  study: labs/02-number-theory
+  type: quant
+  region: global
+  topic: number-theory
+  hypothesis: Left-to-right square-and-multiply needs about one squaring per exponent bit plus a multiply for half the bits, so about 1.5 operations per bit.
+  verdict: supported
+  finding: Square-and-multiply needed 1.4979 operations per exponent bit on average over 1,000 random exponents, matching the predicted 1.5.
+  key_stats:
+    - "operations per bit 1.4979, predicted 1.5"
+    - "standard deviation 0.0213"
+  confidence: null
+  numbers:
+    - "about 1.5"
+    - "mean **1.4979**, sd **0.0213** (1,000 exponents)"
+  source_file: labs/02-number-theory/README.md
+  run_date: 2026-12-01
+  valid_until: null
+  owner: fx-117
+  links_to: []
+  people: []
+  caveat: "The code is not constant-time; its run time depends on the secret exponent, a timing side channel."
+
+- id: cl-lab02-prime-search
+  study: labs/02-number-theory
+  type: quant
+  region: global
+  topic: number-theory
+  hypothesis: By the prime number theorem, a random search needs about ln(2^bits)/2 odd candidates to find a prime of that size.
+  verdict: supported
+  finding: Finding a random 1024-bit prime took 348.3 odd candidates on average, matching the prime number theorem's 354.9; all four sizes tested matched.
+  key_stats:
+    - "1024-bit primes: 348.3 candidates, predicted 354.9"
+    - "95% confidence interval 322.8 to 373.9"
+    - "2048-bit primes: 694.3 candidates, predicted 709.8"
+  confidence: null
+  numbers:
+    - "| 2. Prime search at 1024 bits | 354.9 candidates | **348.3**, 95% CI [322.8, 373.9] | matches |"
+    - "| 2. Prime search at 2048 bits | 709.8 candidates | **694.3**, 95% CI [601.6, 787.0] | matches |"
+    - "0.978 to 0.995"
+  source_file: labs/02-number-theory/README.md
+  run_date: 2026-12-01
+  valid_until: null
+  owner: fx-117
+  links_to: []
+  people: []
+  caveat: "Every size ran slightly under the prediction, ratios 0.978 to 0.995, though each 95% CI covered it."
+
+- id: cl-lab02-mr-liars
+  study: labs/02-number-theory
+  type: quant
+  region: global
+  topic: number-theory
+  hypothesis: At most a quarter of bases are strong liars for any odd composite (the Rabin bound), and for typical composites far fewer.
+  verdict: supported
+  finding: Across 2,000 random 16-bit composites the median strong-liar share was 4.98e-05 and the worst 0.0927, far below the 1/4 Rabin bound.
+  key_stats:
+    - "median liar share 4.98e-05"
+    - "worst random composite 0.0927"
+    - "worst Carmichael number 0.2, for 8911"
+  confidence: null
+  numbers:
+    - "2,000 random odd 16-bit composites"
+    - "median **4.98e-05**, worst **0.0927**"
+    - "| 3. Liar share, random 16-bit composites | at most 1/4 |"
+    - "worst **0.2** (8911)"
+    - "it has 1,782"
+    - "phi(8911)/4"
+  source_file: labs/02-number-theory/README.md
+  run_date: 2026-12-01
+  valid_until: null
+  owner: fx-117
+  links_to: []
+  people: []
+  caveat: "The Carmichael number 8911 meets the Rabin bound exactly, with 1,782 liars, which is phi(8911)/4."
+
+- id: cl-lab02-factoring-slopes
+  study: labs/02-number-theory
+  type: quant
+  region: global
+  topic: number-theory
+  hypothesis: Trial-division work grows like the square root of n and Pollard rho work like the fourth root, so log2 of work rises 0.5 and 0.25 per bit of n.
+  verdict: supported
+  finding: Trial-division work grew 0.5006 doublings per bit of n and Pollard rho 0.2522, matching the predicted 0.5 and 0.25.
+  key_stats:
+    - "trial division slope 0.5006, 95% CI 0.4957 to 0.5056"
+    - "Pollard rho slope 0.2522, 95% CI 0.2458 to 0.2586"
+  confidence: null
+  numbers:
+    - "| 4. Trial division slope, log2(work) on bits of n | 0.5 | **0.5006**, 95% CI [0.4957, 0.5056] | matches |"
+    - "| 4. Pollard rho slope | 0.25 | **0.2522**, 95% CI [0.2458, 0.2586] | matches |"
+  source_file: labs/02-number-theory/README.md
+  run_date: 2026-12-01
+  valid_until: null
+  owner: fx-117
+  links_to: [cl-lab02-shared-prime, cl-lab02-close-primes]
+  people: []
+  caveat: "Generic attacks only; the number field sieve breaks real RSA far faster, so these costs overstate its security."
+
+- id: cl-lab02-dlog-slopes
+  study: labs/02-number-theory
+  type: quant
+  region: global
+  topic: number-theory
+  hypothesis: Brute-force discrete-log work grows like the group order and baby-step giant-step like its square root, so log2 of work rises 1.0 and 0.5 per bit.
+  verdict: supported
+  finding: Brute-force discrete-log work grew 1.0005 doublings per bit and baby-step giant-step 0.4976, matching the predicted 1.0 and 0.5.
+  key_stats:
+    - "brute force slope 1.0005, 95% CI 0.9322 to 1.0688"
+    - "BSGS slope 0.4976, 95% CI 0.4885 to 0.5068"
+    - "BSGS memory slope 0.4973, 606686 table entries at 40 bits"
+  confidence: null
+  numbers:
+    - "| 5. Brute-force discrete log slope, log2(work) on bits of p | 1.0 | **1.0005**, 95% CI [0.9322, 1.0688] | matches |"
+    - "| 5. BSGS slope (time) | 0.5 | **0.4976**, 95% CI [0.4885, 0.5068] | matches |"
+    - "**0.4973**, 95% CI [0.492, 0.5026]; 606686 entries at 40 bits"
+    - "(12 trials each)"
+  source_file: labs/02-number-theory/README.md
+  run_date: 2026-12-01
+  valid_until: null
+  owner: fx-117
+  links_to: []
+  people: []
+  caveat: "The brute-force CI is wide, 0.9322 to 1.0688, because each size had only 12 trials."
+
+- id: cl-lab02-rsa-malleability
+  study: labs/02-number-theory
+  type: quant
+  region: global
+  topic: number-theory
+  hypothesis: Textbook RSA without padding lets an attacker combine ciphertexts into a valid ciphertext of a related message without the private key.
+  verdict: supported
+  finding: Multiplying two textbook RSA ciphertexts gave a valid encryption of the product of the messages, made without the private key.
+  key_stats:
+    - "private key needed by the attacker: none"
+    - "defence: OAEP for encryption, PSS for signatures"
+  confidence: null
+  numbers: []
+  source_file: labs/02-number-theory/README.md
+  run_date: 2026-12-01
+  valid_until: null
+  owner: fx-117
+  links_to: [cl-lab02-cube-root]
+  people: []
+  caveat: "Textbook RSA is malleable and must be padded; real RSA uses OAEP and PSS."
+
+- id: cl-lab02-cube-root
+  study: labs/02-number-theory
+  type: quant
+  region: global
+  topic: number-theory
+  hypothesis: With a public exponent of 3 and no padding, a short RSA message can be recovered from its ciphertext by an ordinary integer cube root.
+  verdict: supported
+  finding: With e = 3 and no padding, an exact integer cube root recovered a 247-bit message from its RSA ciphertext without the key.
+  key_stats:
+    - "public exponent 3"
+    - "message size 247 bits"
+  confidence: null
+  numbers:
+    - "With e = 3, no padding and m^3 < n, an exact integer cube root of the ciphertext returns a 247-bit message, no key needed"
+  source_file: labs/02-number-theory/README.md
+  run_date: 2026-12-01
+  valid_until: null
+  owner: fx-117
+  links_to: [cl-lab02-rsa-malleability]
+  people: []
+
+- id: cl-lab02-shared-prime
+  study: labs/02-number-theory
+  type: quant
+  region: global
+  topic: number-theory
+  hypothesis: Two RSA moduli that share a prime factor are both broken by one greatest-common-divisor computation.
+  verdict: supported
+  finding: Two RSA moduli of about 512 bits that shared one prime were both factored by a single gcd computation.
+  key_stats:
+    - "gcd computations needed: one"
+    - "modulus size about 512 bits"
+  confidence: null
+  numbers:
+    - "Two moduli of about 512 bits that share one prime are both factored by a single gcd"
+  source_file: labs/02-number-theory/README.md
+  run_date: 2026-12-01
+  valid_until: null
+  owner: fx-117
+  links_to: [cl-lab02-factoring-slopes]
+  people: []
+
+- id: cl-lab02-close-primes
+  study: labs/02-number-theory
+  type: quant
+  region: global
+  topic: number-theory
+  hypothesis: When the two RSA primes are close together, Fermat's method factors the modulus in a handful of steps.
+  verdict: supported
+  finding: A 1023-bit RSA modulus whose primes were neighbours, 508 apart, fell to Fermat's method in 1 iteration.
+  key_stats:
+    - "modulus size 1023 bits"
+    - "gap between the primes 508"
+    - "Fermat iterations needed: 1"
+  confidence: null
+  numbers:
+    - "A 1023-bit n whose primes are neighbours (gap 508): Fermat's method factors it in 1 iteration"
+  source_file: labs/02-number-theory/README.md
+  run_date: 2026-12-01
+  valid_until: null
+  owner: fx-117
+  links_to: [cl-lab02-factoring-slopes]
+  people: []
+
+- id: cl-lab02-shor
+  study: labs/02-number-theory
+  type: quant
+  region: global
+  topic: quantum
+  hypothesis: Shor's algorithm solves factoring and discrete logarithms in polynomial time, so RSA and Diffie-Hellman fall together on a large quantum computer.
+  verdict: prior-only
+  finding: Shor's algorithm would solve both factoring and discrete logs in polynomial time on a large fault-tolerant quantum computer; not tested here.
+  key_stats:
+    - "breaks RSA and Diffie-Hellman together"
+    - "also breaks elliptic-curve cryptography"
+  confidence: null
+  numbers: []
+  source_file: labs/02-number-theory/README.md
+  run_date: 2026-12-01
+  valid_until: null
+  owner: fx-117
+  links_to: [cl-lab01-grover-preimage, cl-lab02-factoring-slopes, cl-lab02-dlog-slopes]
+  people: []
 ```

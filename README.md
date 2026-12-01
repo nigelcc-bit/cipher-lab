@@ -23,7 +23,7 @@ fits, opens up a study.
 |---|---|---|---|---|---|
 | 0 | Setup | package, tests, CI | test harness | none | **done** |
 | 1 | Hashing and commitments | SHA-256 from scratch, commit-reveal, Merkle trees, avalanche and birthday experiments | `prereg` (commit and verify a study spec), hash-seeded RNG, collision-cost model | pre-registration for every study | **done** |
-| 2 | Number theory | modular inverse, fast exponentiation, Miller-Rabin, Diffie-Hellman, toy RSA | `modmath` | none (foundation) | planned |
+| 2 | Number theory | modular inverse, fast exponentiation, Miller-Rabin, Diffie-Hellman, toy RSA | `modmath` | none (foundation) | **done** |
 | 3 | Elliptic curves and signatures | point addition, scalar multiplication, secp256k1, ECDSA, Schnorr, nonce-reuse attack | `ec` | classical vs quantum security margins | planned |
 | 4 | Small-curve breaking | baby-step giant-step and Pollard rho on 20-50 bit curves | classical attack-cost model | security-margin study | planned |
 | 5 | Bitcoin mechanics | script types, public-key exposure, block-time and difficulty simulators | script classifier, block-time model | quantum-exposed BTC supply | planned |
@@ -90,7 +90,7 @@ machine-readable file, using the same schema and checker as
 - ids start with `cl-` and stay stable across re-runs; a re-run replaces the
   section, never adds a second one;
 - every finding has `owner: fx-117`, `region: global`, and a `topic` of
-  `hashing`, `commitments`, `merkle` or `quantum`;
+  `hashing`, `commitments`, `merkle`, `quantum` or `number-theory`;
 - `finding` is at most 30 words, `key_stats` holds 1-3 speakable stats, and
   every string in `numbers` is copied verbatim from the lab README or
   `out/results.json`, with every number spoken elsewhere present in `numbers`;
