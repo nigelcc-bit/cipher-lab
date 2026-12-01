@@ -84,7 +84,7 @@ def test_lesson_small_exponent_cube_root():
     """Stopped by padding (OAEP), which makes m large and random so m**3 wraps past n."""
     rng = random.Random(32)
     key = rsa.generate(1024, e=3, rng=rng)
-    m = int.from_bytes(b"meet at the usual place at nine", "big")  # 248 bits; m**3 < n
+    m = int.from_bytes(b"meet at the usual place at nine", "big")  # 247 bits; m**3 < n
     assert m**3 < key.n
     c = rsa.encrypt(key.public, m)
     assert c == m**3  # no reduction mod n happened
