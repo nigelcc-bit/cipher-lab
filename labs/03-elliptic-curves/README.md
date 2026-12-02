@@ -158,10 +158,18 @@ returns this distribution for Lab 8.
 
 - Shor's algorithm solves the elliptic-curve discrete-log problem in
   polynomial time, so a large fault-tolerant quantum computer would recover d
-  from Q and break both ECDSA and Schnorr on secp256k1. For the resource
-  estimate (logical qubits and gate counts for secp256k1), see the whitepaper;
-  its figures are not quoted here because the project has no notes on it yet
-  and it could not be checked from this session.
+  from Q and break both ECDSA and Schnorr on secp256k1. The current resource
+  estimate is Babbush, Zalcman, Gidney et al., "Securing Elliptic Curve
+  Cryptocurrencies against Quantum Vulnerabilities: Resource Estimates and
+  Mitigations" (Google Quantum AI with the Ethereum Foundation, UC Berkeley and
+  Stanford; dated March 30, 2026). For 256-bit ECDLP on secp256k1 it gives two
+  circuits: at most 1200 logical qubits and 90 million Toffoli gates, or at
+  most 1450 logical qubits and 70 million Toffoli gates. Assuming 10^-3
+  physical error rates and planar connectivity, they run on fewer than half a
+  million physical qubits in 18 or 23 minutes, or about 9 or 12 minutes from a
+  precomputed "primed" state once a public key appears (10 microsecond
+  reaction time). These are the paper's estimates, not measured by this lab;
+  the attack circuits were withheld and checked with a zero-knowledge proof.
 - Elliptic curves need fewer qubits to break than RSA-2048 because the keys
   are much smaller: 256-bit numbers instead of 2048-bit ones.
 - Lesson 3 is the link to the whitepaper's exposure argument: a hashed address
