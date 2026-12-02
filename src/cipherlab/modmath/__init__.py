@@ -10,10 +10,10 @@ Learning code only. Not constant-time. Never use it for real keys.
 """
 
 from . import arith, costs, dh, dlog, factor, primes, rsa
-from .arith import crt, egcd, icbrt, modinv, modpow
+from .arith import crt, egcd, icbrt, modinv, modpow, sqrt_mod
 from .primes import is_probable_prime, random_prime, sieve
 
 __all__ = [
     "arith", "costs", "dh", "dlog", "factor", "primes", "rsa",
-    "crt", "egcd", "icbrt", "modinv", "modpow", "is_probable_prime", "random_prime", "sieve",
+    "crt", "egcd", "icbrt", "modinv", "modpow", "sqrt_mod", "is_probable_prime", "random_prime", "sieve",
 ]

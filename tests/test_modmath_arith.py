@@ -83,3 +83,25 @@ def test_crt():
     assert crt([2, 3, 2], [3, 5, 7]) == 23  # the classic Sunzi example
     with pytest.raises(ValueError):
         crt([1, 2], [4, 6])
+
+
+def test_sqrt_mod_against_brute_force():
+    from cipherlab.modmath.arith import sqrt_mod
+    from cipherlab.modmath.primes import sieve
+
+    for p in [3, 5, 7, 13, 17, 41, 97, 193, 257, 641, 7681, 12289]:  # includes p = 1 mod 2^k cases
+        squares = {x * x % p for x in range(p)}
+        for c in range(p):
+            if c in squares:
+                r = sqrt_mod(c, p)
+                assert r * r % p == c
+            else:
+                with pytest.raises(ValueError):
+                    sqrt_mod(c, p)
+    rng = random.Random(9)
+    big = 2**256 - 2**32 - 977
+    for p in [p for p in sieve(5000) if p > 2][-50:] + [big, 2**127 - 1, 18446744069414584321]:
+        for _ in range(20):
+            x = rng.randrange(p)
+            r = sqrt_mod(x * x % p, p)
+            assert r in (x, (p - x) % p)

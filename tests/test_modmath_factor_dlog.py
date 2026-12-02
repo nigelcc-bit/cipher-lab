@@ -83,3 +83,12 @@ def test_dlog_full_group_and_errors():
         dlog_brute(4, 5, 23, order=11)  # 5 is not a square mod 23
     with pytest.raises(ValueError):
         dlog_bsgs(4, 5, 23, order=11)
+
+
+def test_pollard_rho_max_work():
+    rng = random.Random(3)
+    n = 2147483647 * 2305843009213693951
+    f, work = pollard_rho(n, rng, max_work=30)
+    assert f is None and 30 <= work <= 33
+    f, work = pollard_rho(n, rng, max_work=10**7)
+    assert f == 2147483647
