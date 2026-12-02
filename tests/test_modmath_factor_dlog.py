@@ -1,3 +1,4 @@
+import math
 import random
 
 import pytest
@@ -92,3 +93,16 @@ def test_pollard_rho_max_work():
     assert f is None and 30 <= work <= 33
     f, work = pollard_rho(n, rng, max_work=10**7)
     assert f == 2147483647
+
+
+def test_factorize():
+    from cipherlab.modmath.factor import factorize
+
+    rng = random.Random(4)
+    for n in [1, 2, 97, 2**10 * 3**5 * 65537, 2**67 - 1, 104723 * 104729 * 3 * 3, 2147483647 * 2305843009213693951]:
+        f, rest = factorize(n, rng)
+        assert rest == [] and math.prod(p**e for p, e in f.items()) == n
+        assert all(is_probable_prime(p) for p in f)
+    assert factorize(2**67 - 1, rng)[0] == {193707721: 1, 761838257287: 1}
+    f, rest = factorize(2147483647 * 2305843009213693951 * 3, rng, trial_bound=10, rho_max_work=30)
+    assert f == {3: 1} and rest == [2147483647 * 2305843009213693951]

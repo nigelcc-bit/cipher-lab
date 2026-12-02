@@ -93,3 +93,35 @@ def pollard_rho(n: int, rng: random.Random, *, count: bool = True, max_work: int
             d = math.gcd(abs(x - y), n)
         if d != n:
             return (d, work) if count else d
+
+
+def factorize(n: int, rng: random.Random, *, trial_bound: int = 1 << 16, rho_max_work: int | None = None):
+    """Factor ``n`` by trial division up to ``trial_bound``, then Pollard rho on what is left.
+
+    Returns ``(factors, unfactored)``: ``factors`` maps each prime found to its
+    exponent, and ``unfactored`` lists composite cofactors that rho could not
+    split within ``rho_max_work`` f evaluations each (empty when fully factored).
+    Primality of large cofactors uses Miller-Rabin with fixed bases (probable primes).
+    """
+    if n < 1:
+        raise ValueError("n must be positive")
+    factors: dict[int, int] = {}
+    unfactored: list[int] = []
+    d = 2
+    while d <= trial_bound and d * d <= n:
+        while n % d == 0:
+            factors[d] = factors.get(d, 0) + 1
+            n //= d
+        d += 1 if d == 2 else 2
+    stack = [n] if n > 1 else []
+    while stack:
+        m = stack.pop()
+        if is_probable_prime(m):
+            factors[m] = factors.get(m, 0) + 1
+            continue
+        f, _ = pollard_rho(m, rng, max_work=rho_max_work)
+        if f is None:
+            unfactored.append(m)
+        else:
+            stack += [f, m // f]
+    return dict(sorted(factors.items())), sorted(unfactored)
