@@ -103,3 +103,13 @@ def equal_security_rsa_bits(security_bits: float) -> float:
         else:
             hi = mid
     return (lo + hi) / 2
+
+
+def pohlig_hellman_work_model(n_factored: dict[int, int]) -> float:
+    """Model of Pohlig-Hellman's cost: sum over q^e || n of e * sqrt(q) BSGS-sized steps.
+
+    For a prime order this is sqrt(n), the same as a generic attack, which is
+    why a prime group order defeats Pohlig-Hellman. Experiment 5 in
+    labs/04-small-curves checks that measured work grows as sqrt(largest q).
+    """
+    return float(sum(e * math.sqrt(q) for q, e in n_factored.items()))

@@ -374,3 +374,64 @@ def scalar_mult_unchecked(k: int, P: tuple[int, int], curve: Curve) -> Raw:
         if bit == "1":
             R = add(R, P)
     return R
+
+
+def invalid_curve_leak(curve: Curve, oracle, rng: random.Random, *, max_q: int = 1 << 20,
+                       twists: dict[int, dict[int, int]] | None = None) -> dict:
+    """Run the invalid-curve attack against ``oracle(P) = d * P`` computed WITHOUT point validation.
+
+    ``curve`` is a j=0 curve y^2 = x^3 + b. For each other order N' of
+    y^2 = x^3 + b' (from ``toycurves.j0_orders``) and each prime q <= ``max_q``
+    dividing N': find a b' with that order, take a point P' of order q on it,
+    send it to the oracle, and solve d mod q by BSGS in the order-q subgroup.
+    Combine the residues with CRT. Returns the moduli, residues, the number of
+    bits of d learned (log2 of the combined modulus) and d mod that modulus.
+    ``twists`` may pass in precomputed factorizations of the other orders.
+    """
+    from cipherlab.modmath.factor import factorize
+
+    from .toycurves import j0_orders, order_of_curve, random_point
+
+    p = curve.p
+    if curve.a != 0:
+        raise ValueError("this lesson uses j = 0 curves (a = 0)")
+    others = [N for N in set(j0_orders(p)) if N != curve.n * curve.h]
+    if twists is None:
+        twists = {N: factorize(N, rng, trial_bound=min(max_q, 1 << 20), rho_max_work=1 << 16)[0] for N in others}
+    residues: dict[int, int] = {}
+    queries = 0
+    for N in sorted(others):
+        qs = [q for q in twists[N] if q <= max_q and q not in residues and q > 2]
+        if not qs:
+            continue
+        for _ in range(500):  # find a b' whose curve has order N
+            b2 = rng.randrange(1, p)
+            if order_of_curve(p, b2, rng) == N:
+                break
+        else:
+            continue
+        for q in qs:
+            e = twists[N][q]
+            while True:  # a point of order exactly q (the q-part of the group need not be cyclic)
+                probe = Curve(p=p, a=0, b=b2, n=1, h=1, G=random_point(p, b2, rng), name="twist")
+                P = jacobian_scalar_mult(N // q**e, probe.generator)
+                if P.is_infinity:
+                    continue
+                while not jacobian_scalar_mult(q, P).is_infinity:
+                    P = jacobian_scalar_mult(q, P)
+                break
+            sub = Curve(p=p, a=0, b=b2, n=q, h=N // q, G=(P.x, P.y), name=f"twist-q{q}")
+            R = oracle((P.x, P.y))  # the victim multiplies an off-curve point by d
+            queries += 1
+            Rp = sub.infinity if R is None else Point(sub, *R)
+            residues[q] = bsgs(sub.generator, Rp, q)[0]
+    moduli = sorted(residues)
+    M = math.prod(moduli) if moduli else 1
+    return {
+        "moduli": moduli,
+        "residues": [residues[q] for q in moduli],
+        "modulus": M,
+        "bits_leaked": math.log2(M) if M > 1 else 0.0,
+        "d_mod_M": crt([residues[q] for q in moduli], moduli) if moduli else 0,
+        "queries": queries,
+    }
