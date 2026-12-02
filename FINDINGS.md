@@ -1,6 +1,6 @@
 # Findings: cipher-lab
 
-Last updated: 2026-12-01
+Last updated: 2026-12-02
 
 Nothing here is a trading recommendation. Learning code only; not audited.
 
@@ -730,4 +730,231 @@ Status: complete | Run: 2026-12-01 | Source: labs/03-elliptic-curves/README.md
   owner: fx-117
   links_to: [cl-lab02-shor, cl-lab03-pubkey-recovery]
   people: []
+```
+
+## labs/04-small-curves
+
+Status: complete | Run: 2026-12-02 | Source: labs/04-small-curves/README.md
+
+```yaml
+- id: cl-lab04-brute-force
+  study: labs/04-small-curves
+  type: quant
+  region: global
+  topic: elliptic-curves
+  hypothesis: Brute-force discrete-log search on an elliptic curve costs about n/2 group operations, so log2 of the work rises 1.0 per bit of the group order.
+  verdict: supported
+  finding: Brute-force discrete-log work on toy curves grew with slope 0.9788 against log2 of the group order, matching the predicted 1.0.
+  key_stats:
+    - "slope 0.9788, 95% CI 0.9411 to 1.0166"
+  confidence: null
+  numbers:
+    - "| 1. Brute force slope, log2(work) on log2(n) | 1.0 | **0.9788** [0.9411, 1.0166] | matches |"
+    - "Observed (95% CI)"
+  source_file: labs/04-small-curves/README.md
+  run_date: 2026-12-02
+  valid_until: null
+  owner: fx-117
+  links_to: []
+  people: []
+
+- id: cl-lab04-bsgs
+  study: labs/04-small-curves
+  type: quant
+  region: global
+  topic: elliptic-curves
+  hypothesis: Baby-step giant-step needs about sqrt(n) time and sqrt(n) memory, so both grow with slope 0.5 against log2 of the order.
+  verdict: supported
+  finding: Baby-step giant-step time grew with slope 0.497 and its table with slope 0.4998, matching the predicted 0.5 square-root law for both.
+  key_stats:
+    - "time slope 0.497, 95% CI 0.4924 to 0.5016"
+    - "memory slope 0.4998, 95% CI 0.4996 to 0.5"
+    - "work 1.5361 times sqrt(n), predicted about 1.5"
+  confidence: null
+  numbers:
+    - "| 2. BSGS time slope | 0.5 | **0.497** [0.4924, 0.5016] | matches |"
+    - "| 2. BSGS memory (table) slope | 0.5 | **0.4998** [0.4996, 0.5] | matches |"
+    - "| 2. BSGS work / sqrt(n) | about 1.5 | **1.5361** [1.4856, 1.5867] | matches |"
+    - "Observed (95% CI)"
+  source_file: labs/04-small-curves/README.md
+  run_date: 2026-12-02
+  valid_until: null
+  owner: fx-117
+  links_to: []
+  people: []
+
+- id: cl-lab04-rho
+  study: labs/04-small-curves
+  type: quant
+  region: global
+  topic: elliptic-curves
+  hypothesis: Pollard rho finds its first collision after about sqrt(pi n / 2) = 1.2533 sqrt(n) steps, the birthday bound, so log2 of the work rises 0.5 per bit.
+  verdict: supported
+  finding: Pollard rho needed 1.2435 times sqrt(n) steps to its first collision over 420 runs, matching the ideal 1.2533, with slope 0.5007.
+  key_stats:
+    - "steps 1.2435 times sqrt(n), 95% CI 1.1831 to 1.304"
+    - "slope 0.5007, 95% CI 0.4936 to 0.5079"
+    - "with Brent cycle detection 1.9686 times sqrt(n)"
+  confidence: null
+  numbers:
+    - "| 3. Rho steps / sqrt(n), pooled over 420 runs | 1.2533 (ideal walk) | **1.2435** [1.1831, 1.304] | matches (0.8% under ideal) |"
+    - "| 3. Rho slope (steps to the first repeated point) | 0.5 | **0.5007** [0.4936, 0.5079] | matches |"
+    - "| 3. Rho work with Brent detection / sqrt(n) | measured only | **1.9686** [1.8547, 2.0824] | measurement |"
+    - "Observed (95% CI)"
+  source_file: labs/04-small-curves/README.md
+  run_date: 2026-12-02
+  valid_until: null
+  owner: fx-117
+  links_to: [cl-lab01-birthday-slope, cl-lab04-negation]
+  people: []
+  caveat: "The r-adding walk was not measurably worse than ideal, 0.8% under it and inside the CI."
+
+- id: cl-lab04-negation
+  study: labs/04-small-curves
+  type: quant
+  region: global
+  topic: elliptic-curves
+  hypothesis: Running rho on classes of P and -P halves the search space, so it needs about sqrt(2) = 1.414 times fewer steps.
+  verdict: supported
+  finding: Rho on classes of P and -P ran 1.335 times faster than plain rho, below the ideal 1.414 but with a CI that covers it.
+  key_stats:
+    - "speedup 1.335, 95% CI 1.221 to 1.463"
+    - "fruitless 2-cycles: 23.41 per 1000 steps"
+  confidence: null
+  numbers:
+    - "| 4. Negation-map speedup | 1.414 | **1.335** [1.221, 1.463] | matches, point estimate low |"
+    - "**23.41** 2-cycles per 1000 steps"
+    - "Observed (95% CI)"
+    - "each costs 2 to 3 wasted steps"
+    - "about 5 to 7% overhead"
+  source_file: labs/04-small-curves/README.md
+  run_date: 2026-12-02
+  valid_until: null
+  owner: fx-117
+  links_to: [cl-lab04-rho]
+  people: []
+  caveat: "Fruitless 2-cycles cost 2 to 3 wasted steps each, about 5 to 7% overhead."
+
+- id: cl-lab04-pohlig-hellman
+  study: labs/04-small-curves
+  type: quant
+  region: global
+  topic: elliptic-curves
+  hypothesis: Pohlig-Hellman work scales with the square root of the largest prime factor of the group order, so log2 of the work rises 0.5 per bit of that factor.
+  verdict: supported
+  finding: Pohlig-Hellman work on the largest prime factor grew with slope 0.4871 against log2 of that factor, close to the predicted 0.5; total work grew more slowly.
+  key_stats:
+    - "largest-factor slope 0.4871, 95% CI 0.4765 to 0.4978"
+    - "total-work slope 0.3435"
+  confidence: null
+  numbers:
+    - "| 5. Pohlig-Hellman slope, BSGS on the largest factor, on log2(q) | 0.5 | **0.4871** [0.4765, 0.4978] | close, CI just below 0.5 |"
+    - "| 5. Pohlig-Hellman slope, total work | 0.5 | **0.3435** [0.3205, 0.3664] | lower (overhead, see below) |"
+    - "Observed (95% CI)"
+  source_file: labs/04-small-curves/README.md
+  run_date: 2026-12-02
+  valid_until: null
+  owner: fx-117
+  links_to: [cl-lab04-prime-order]
+  people: []
+  caveat: "At small factors the smaller subgroups and scalar multiplications dominate, pulling the total-work slope down."
+
+- id: cl-lab04-prime-order
+  study: labs/04-small-curves
+  type: quant
+  region: global
+  topic: elliptic-curves
+  hypothesis: A curve whose group order has only small prime factors is weak whatever its size, because Pohlig-Hellman splits the discrete log into small ones.
+  verdict: supported
+  finding: On a 64-bit curve with only small prime factors, Pohlig-Hellman recovered the key in 1,689 group operations; a prime order would need about 2^32.
+  key_stats:
+    - "work on the smooth 64-bit curve: 1,689 operations"
+    - "work on a prime-order curve: about 2^32"
+  confidence: null
+  numbers:
+    - "Pohlig-Hellman recovers d in 1,689 group operations; on a prime-order 64-bit curve"
+    - "it is one BSGS on the whole order, about 2^32, no faster than rho"
+  source_file: labs/04-small-curves/README.md
+  run_date: 2026-12-02
+  valid_until: null
+  owner: fx-117
+  links_to: [cl-lab04-pohlig-hellman]
+  people: []
+
+- id: cl-lab04-invalid-curve
+  study: labs/04-small-curves
+  type: quant
+  region: global
+  topic: elliptic-curves
+  hypothesis: An implementation that multiplies received points without checking they are on the curve leaks its private key through points on other curves with small subgroups.
+  verdict: supported
+  finding: Without point validation, 8 crafted queries leaked 39.8 bits of a 48-bit key, and the public key gave the last 7.84 bits in 26 operations.
+  key_stats:
+    - "bits leaked by 8 queries: 39.8"
+    - "secp256k1 twists: 228.3 bits from 14 odd primes up to 2^35"
+  confidence: null
+  numbers:
+    - "| 6. Invalid-curve leak, 48-bit toy curve | all of d | **39.8** bits from 8 queries; the last 7.84 bits in 26 operations with the public key; d recovered | matches |"
+    - "**14 distinct odd primes up to 2^35**"
+    - "they cover **228.3 bits** of d"
+    - "secp256k1"
+  source_file: labs/04-small-curves/README.md
+  run_date: 2026-12-02
+  valid_until: null
+  owner: fx-117
+  links_to: [cl-lab03-invalid-points]
+  people: []
+  caveat: "The secp256k1 figures come from factoring its twist orders; no attack was run on secp256k1."
+
+- id: cl-lab04-secp256k1-extrapolation
+  study: labs/04-small-curves
+  type: quant
+  region: global
+  topic: elliptic-curves
+  hypothesis: Extrapolating the measured rho constants, a classical generic attack on secp256k1 needs about 2^128 group operations, out of reach, while Shor's algorithm would take minutes.
+  verdict: prior-only
+  finding: Model only, classical rho on secp256k1 would need about 2^127.9 group operations with the negation map, about 1e+19 years at an assumed 10^12 per second.
+  key_stats:
+    - "plain rho: 2^128.31 group operations"
+    - "with the negation map: 2^127.9"
+    - "quantum estimate cited in Lab 3: about 9 or 12 minutes from a primed state"
+  confidence: null
+  numbers:
+    - "| Plain rho, 1.2435 sqrt(n) | **2^128.31** |"
+    - "| With the negation map (/1.335) | **2^127.9** |"
+    - "| Time at an ASSUMED 10^12 group operations per second, negation map | about **1e+19 years** |"
+    - "or about 9 or 12"
+    - "secp256k1"
+    - "Labs 3 and 4"
+  source_file: labs/04-small-curves/README.md
+  run_date: 2026-12-02
+  valid_until: null
+  owner: fx-117
+  links_to: [cl-lab03-shor, cl-lab04-rho, cl-lab04-negation]
+  people: []
+  caveat: "The 10^12 per second rate is an illustrative assumption, not a benchmark; 256-bit figures are extrapolations."
+
+- id: cl-lab04-glv
+  study: labs/04-small-curves
+  type: quant
+  region: global
+  topic: elliptic-curves
+  hypothesis: secp256k1's order-3 endomorphism lets rho work on classes of up to 6 points, a further sqrt(3) speedup beyond the negation map.
+  verdict: prior-only
+  finding: Model only, secp256k1's endomorphism could cut rho by a further sqrt(3) beyond negation, sqrt(6) in total; the endomorphism was checked, the speedup was not measured.
+  key_stats:
+    - "extra factor over negation: sqrt(3)"
+    - "with the endomorphism too: 2^127.11 group operations"
+  confidence: null
+  numbers:
+    - "| Also with the GLV endomorphism (/sqrt(3), prior-only) | **2^127.11** |"
+    - "about sqrt(6) fewer steps than plain rho, an extra sqrt(3) over negation"
+    - "secp256k1"
+  source_file: labs/04-small-curves/README.md
+  run_date: 2026-12-02
+  valid_until: null
+  owner: fx-117
+  links_to: [cl-lab04-secp256k1-extrapolation]
+  people: []
+  caveat: "The GLV factor is not measured, only the endomorphism behind it is checked."
 ```

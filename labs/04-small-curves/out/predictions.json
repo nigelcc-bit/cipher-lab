@@ -1,0 +1,8 @@
+{
+  "brute_force": "work ~ n/2 group operations: slope of log2(mean work) on log2(n) = 1.0",
+  "bsgs": "time ~ 1.5 sqrt(n) and memory (table) ~ sqrt(n): slope 0.5 for both",
+  "rho": "rho length (distinct points before the first repeat) ~ sqrt(pi n / 2) = 1.2533 sqrt(n): slope 0.5, pooled mean of rho_length / sqrt(n) = 1.2533 for an ideal random walk; r-adding walks are typically a little worse than ideal",
+  "negation": "rho on classes {P, -P} needs about sqrt(2) = 1.414 times fewer steps than plain rho",
+  "pohlig_hellman": "work scales with sqrt(largest prime factor q): slope of log2(work) on log2(q) = 0.5",
+  "invalid_curve": "with no on-curve check, small factors of the other five j=0 orders leak d modulo their product; on a toy curve that should be enough to recover all of d"
+}

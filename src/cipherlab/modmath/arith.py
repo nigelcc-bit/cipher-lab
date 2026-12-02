@@ -91,6 +91,42 @@ def icbrt(n: int) -> int:
         x = y
 
 
+def sqrt_mod(c: int, p: int) -> int:
+    """A square root of c modulo an odd prime p (Tonelli-Shanks). Raises ValueError if none exists.
+
+    Write p - 1 = q * 2^s with q odd and pick a non-residue z. Start from
+    x = c^((q+1)/2), t = c^q and repeatedly fix the 2-power part of t using
+    powers of z^q until t = 1; then x^2 = c. For p = 3 mod 4 this reduces to
+    x = c^((p+1)/4).
+    """
+    c %= p
+    if c == 0:
+        return 0
+    if p == 2:
+        return c
+    if pow(c, (p - 1) // 2, p) != 1:
+        raise ValueError(f"{c} is not a square modulo {p}")
+    q, s = p - 1, 0
+    while q % 2 == 0:
+        q //= 2
+        s += 1
+    if s == 1:
+        return pow(c, (p + 1) // 4, p)
+    z = 2
+    while pow(z, (p - 1) // 2, p) != p - 1:
+        z += 1
+    m, cz, t, x = s, pow(z, q, p), pow(c, q, p), pow(c, (q + 1) // 2, p)
+    while t != 1:
+        i, t2 = 0, t
+        while t2 != 1:
+            t2 = t2 * t2 % p
+            i += 1
+        b = pow(cz, 1 << (m - i - 1), p)
+        m, cz = i, b * b % p
+        t, x = t * cz % p, x * b % p
+    return x
+
+
 def crt(residues: Sequence[int], moduli: Sequence[int]) -> int:
     """Chinese remainder theorem: the unique ``x`` in ``[0, prod(moduli))`` with
     ``x % m_i == r_i % m_i`` for every i. Moduli must be positive and pairwise coprime."""

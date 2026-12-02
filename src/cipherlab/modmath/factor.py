@@ -63,7 +63,7 @@ def fermat(n: int, max_iter: int = 1_000_000):
     return None, max_iter
 
 
-def pollard_rho(n: int, rng: random.Random, *, count: bool = True):
+def pollard_rho(n: int, rng: random.Random, *, count: bool = True, max_work: int | None = None):
     """Pollard's rho with Floyd's cycle finding (tortoise and hare).
 
     Iterate f(x) = x^2 + c mod n. Modulo an unknown prime factor p the
@@ -71,6 +71,8 @@ def pollard_rho(n: int, rng: random.Random, *, count: bool = True):
     hare y (two steps) meet modulo p, so gcd(|x - y|, n) reveals p. If the gcd
     is n itself, restart with a new c. Work = number of f evaluations
     (3 per iteration). Returns ``(factor, work)``; ``n`` must be composite.
+    With ``max_work``, give up once that many f evaluations are spent and
+    return ``(None, work)`` (or None), so large hard composites can be skipped.
     """
     if n < 4 or is_probable_prime(n):
         raise ValueError("n must be composite")
@@ -82,6 +84,8 @@ def pollard_rho(n: int, rng: random.Random, *, count: bool = True):
         x = y = rng.randrange(2, n)
         d = 1
         while d == 1:
+            if max_work is not None and work >= max_work:
+                return (None, work) if count else None
             x = (x * x + c) % n
             y = (y * y + c) % n
             y = (y * y + c) % n
@@ -89,3 +93,35 @@ def pollard_rho(n: int, rng: random.Random, *, count: bool = True):
             d = math.gcd(abs(x - y), n)
         if d != n:
             return (d, work) if count else d
+
+
+def factorize(n: int, rng: random.Random, *, trial_bound: int = 1 << 16, rho_max_work: int | None = None):
+    """Factor ``n`` by trial division up to ``trial_bound``, then Pollard rho on what is left.
+
+    Returns ``(factors, unfactored)``: ``factors`` maps each prime found to its
+    exponent, and ``unfactored`` lists composite cofactors that rho could not
+    split within ``rho_max_work`` f evaluations each (empty when fully factored).
+    Primality of large cofactors uses Miller-Rabin with fixed bases (probable primes).
+    """
+    if n < 1:
+        raise ValueError("n must be positive")
+    factors: dict[int, int] = {}
+    unfactored: list[int] = []
+    d = 2
+    while d <= trial_bound and d * d <= n:
+        while n % d == 0:
+            factors[d] = factors.get(d, 0) + 1
+            n //= d
+        d += 1 if d == 2 else 2
+    stack = [n] if n > 1 else []
+    while stack:
+        m = stack.pop()
+        if is_probable_prime(m):
+            factors[m] = factors.get(m, 0) + 1
+            continue
+        f, _ = pollard_rho(m, rng, max_work=rho_max_work)
+        if f is None:
+            unfactored.append(m)
+        else:
+            stack += [f, m // f]
+    return dict(sorted(factors.items())), sorted(unfactored)

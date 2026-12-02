@@ -28,3 +28,26 @@ def test_equal_security_rsa_bits():
     assert costs.equal_security_rsa_bits(64) < b < costs.equal_security_rsa_bits(256)
     with pytest.raises(ValueError):
         costs.equal_security_rsa_bits(300)
+
+
+def test_lab04_rho_model_matches_results():
+    import json
+    from pathlib import Path
+
+    r = json.loads((Path(__file__).resolve().parents[1] / "labs/04-small-curves/out/results.json").read_text())
+    rho = r["rho"]
+    assert costs.RHO_COLLISION_CONSTANT == rho["rho_length"]["per_sqrt_n"]["mean"]
+    assert costs.NEGATION_SPEEDUP == rho["negation"]["speedup"]
+    assert costs.RHO_VALID_BITS == (min(rho["bits"]), max(rho["bits"]))
+    ext = costs.secp256k1_rho_extrapolation()
+    assert round(ext["log2_ops_plain"], 2) == r["extrapolation"]["log2_ops_plain"]
+    assert round(ext["log2_ops_negation"], 2) == r["extrapolation"]["log2_ops_negation"]
+    assert round(ext["log2_ops_negation_glv_prior"], 2) == r["extrapolation"]["log2_ops_negation_glv_prior"]
+
+
+def test_lab04_rho_model_shape():
+    assert math.isclose(costs.ecdlp_rho_work(40) / costs.ecdlp_rho_work(38), 2.0)
+    assert costs.ecdlp_rho_work(32, negation=True) < costs.ecdlp_rho_work(32)
+    assert math.isclose(costs.ecdlp_glv_factor() ** 2, 3)
+    assert 127 < costs.secp256k1_rho_extrapolation()["log2_ops_negation"] < 129
+    assert costs.pohlig_hellman_work_model({101: 1, 7: 2}) == math.sqrt(101) + 2 * math.sqrt(7)
