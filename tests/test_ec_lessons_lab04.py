@@ -44,3 +44,27 @@ def test_lesson_invalid_curve_attack():
     assert leak["modulus"] > curve.n and leak["d_mod_M"] == d  # the whole key, from a few queries
     for q, r in zip(leak["moduli"], leak["residues"]):
         assert d % q == r
+
+
+def test_secp256k1_endomorphism():
+    """The endomorphism behind GLV: lambda * (x, y) = (beta * x, y), with lambda and beta cube roots of 1.
+
+    lambda is copied from libsecp256k1 (src/scalar_impl.h, secp256k1_const_lambda);
+    beta is computed here as a cube root of unity mod p.
+    """
+    from cipherlab.ec.curve import SECP256K1 as C
+
+    lam = 0x5363AD4CC05C30E0A5261C028812645A122E22EA20816678DF02967C1B23BD72
+    assert pow(lam, 3, C.n) == 1 and (lam * lam + lam + 1) % C.n == 0
+    roots = {pow(g, (C.p - 1) // 3, C.p) for g in range(2, 20)} - {1}
+    assert len(roots) == 2 and all(pow(b, 3, C.p) == 1 for b in roots)
+    G = C.generator
+    lG = jacobian_scalar_mult(lam, G)
+    betas = [b for b in roots if lG.x == b * G.x % C.p and lG.y == G.y]
+    assert len(betas) == 1
+    beta = betas[0]
+    rng = random.Random(43)
+    for _ in range(5):  # holds for every point, not just G
+        P = jacobian_scalar_mult(rng.randrange(1, C.n), G)
+        lP = jacobian_scalar_mult(lam, P)
+        assert (lP.x, lP.y) == (beta * P.x % C.p, P.y)

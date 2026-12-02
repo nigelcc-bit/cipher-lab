@@ -86,7 +86,7 @@ def test_pohlig_hellman_smooth(seed):
         Q = jacobian_scalar_mult(d, G)
         got, work, parts = ecdlp.pohlig_hellman(G, Q, f)
         assert got == d
-        assert [(q, e) for q, e, _ in parts] == sorted(f.items())
+        assert [(q, e) for q, e, _, _ in parts] == sorted(f.items())
 
 
 def test_scalar_mult_unchecked_matches_on_valid_points(curves):

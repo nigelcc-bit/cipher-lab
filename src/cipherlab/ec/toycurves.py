@@ -129,6 +129,34 @@ def point_order(P: Point, N: int, factors: dict[int, int]) -> int:
     return order
 
 
+def curve_with_order(p: int, N: int, factors: dict[int, int], rng: random.Random, *, name: str = "toy-j0"):
+    """A j=0 curve over F_p with group order N (one of ``j0_orders(p)``) and a generator of
+    the largest order found among random points. Returns ``(curve, factors of curve.n)``."""
+    for _ in range(500):
+        b = rng.randrange(1, p)
+        if order_of_curve(p, b, rng) == N:
+            break
+    else:
+        raise ArithmeticError(f"no b found with order {N}")
+    probe = _probe_curve(p, b, random_point(p, b, rng))
+    best, best_pt = 0, None
+    for _ in range(20):
+        P = Point(probe, *random_point(p, b, rng))
+        o = point_order(P, N, factors)
+        if o > best:
+            best, best_pt = o, P
+        if best == N:
+            break
+    n_factors = {}
+    rest = best
+    for q in factors:
+        while rest % q == 0:
+            n_factors[q] = n_factors.get(q, 0) + 1
+            rest //= q
+    curve = Curve(p=p, a=0, b=b, n=best, h=N // best, G=(best_pt.x, best_pt.y), name=name)
+    return curve, n_factors
+
+
 def make_smooth_order_curve(bits: int, max_prime_factor: int, rng: random.Random, *, tries: int = 100_000):
     """A random j=0 curve whose generator's order has every prime factor <= ``max_prime_factor``.
 
@@ -138,30 +166,8 @@ def make_smooth_order_curve(bits: int, max_prime_factor: int, rng: random.Random
     """
     for _ in range(tries):
         p = _random_j0_prime(bits, rng)
-        smooth = {}
-        for N in set(j0_orders(p)):
+        for N in sorted(set(j0_orders(p))):
             f, rest = factorize(N, rng, trial_bound=min(max_prime_factor, 1 << 20), rho_max_work=1 << 16)
             if not rest and max(f) <= max_prime_factor:
-                smooth[N] = f
-        if not smooth:
-            continue
-        for _ in range(200):
-            b = rng.randrange(1, p)
-            N = order_of_curve(p, b, rng)
-            if N not in smooth:
-                continue
-            f = smooth[N]
-            probe = _probe_curve(p, b, random_point(p, b, rng))
-            best, best_pt = 0, None
-            for _ in range(20):
-                P = Point(probe, *random_point(p, b, rng))
-                o = point_order(P, N, f)
-                if o > best:
-                    best, best_pt = o, P
-                if best == N:
-                    break
-            n_factors, _ = factorize(best, rng)
-            curve = Curve(p=p, a=0, b=b, n=best, h=N // best, G=(best_pt.x, best_pt.y),
-                          name=f"toy-j0-smooth-{bits}")
-            return curve, n_factors
+                return curve_with_order(p, N, f, rng, name=f"toy-j0-smooth-{bits}")
     raise ArithmeticError("no smooth-order curve found")
