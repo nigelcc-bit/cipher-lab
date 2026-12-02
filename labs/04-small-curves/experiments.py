@@ -197,7 +197,8 @@ def task_ph(args):
     assert got == d
     q = max(nf)
     return {"p": p, "log2n": round(math.log2(c.n), 4), "largest_q": q, "log2q": round(math.log2(q), 4),
-            "bucket": k, "work": work, "bsgs_work": sum(pt[3] for pt in parts)}
+            "bucket": k, "work": work, "bsgs_work": sum(pt[3] for pt in parts),
+            "largest_q_bsgs_work": next(pt[3] for pt in parts if pt[0] == q)}
 
 
 def task_twist(N):
@@ -297,11 +298,13 @@ def exp_pohlig_hellman(pool):
     x = [r["log2q"] for r in rows]
     fit_total = ols(x, [math.log2(r["work"]) for r in rows])
     fit_bsgs = ols(x, [math.log2(r["bsgs_work"]) for r in rows])
+    fit_lq = ols(x, [math.log2(r["largest_q_bsgs_work"]) for r in rows])
     res = {"curve_bits": PH_CURVE_BITS, "curves": len(rows), "buckets": PH_BUCKETS,
-           "total_work": fit_total, "bsgs_work": fit_bsgs, "slope_pred": 0.5,
+           "total_work": fit_total, "bsgs_work": fit_bsgs, "largest_q_bsgs_work": fit_lq, "slope_pred": 0.5,
            "median_log2n": round(statistics.median(r["log2n"] for r in rows), 2)}
     print(f"    total work slope {fit_total['slope']} [{fit_total['ci_lo']}, {fit_total['ci_hi']}]; "
-          f"BSGS part slope {fit_bsgs['slope']} [{fit_bsgs['ci_lo']}, {fit_bsgs['ci_hi']}] (predicted 0.5)")
+          f"BSGS part slope {fit_bsgs['slope']} [{fit_bsgs['ci_lo']}, {fit_bsgs['ci_hi']}]; "
+          f"BSGS on the largest factor alone slope {fit_lq['slope']} [{fit_lq['ci_lo']}, {fit_lq['ci_hi']}] (predicted 0.5)")
     return res, rows
 
 
@@ -310,30 +313,38 @@ def exp_invalid_curve(pool):
     rng = rng_for("invalid")
     curve = make_prime_order_curve(48, rng)
     d = rng.randrange(1, curve.n)
-    leak = ecdlp.invalid_curve_leak(curve, lambda P: ecdlp.scalar_mult_unchecked(d, P, curve), rng, max_q=1 << 20)
+    Q = jacobian_scalar_mult(d, curve.generator)
+    leak = ecdlp.invalid_curve_leak(curve, lambda P: ecdlp.scalar_mult_unchecked(d, P, curve), rng,
+                                    max_q=1 << 20, public_key=Q)
     toy = {"curve_bits": curve.n.bit_length(), "queries": leak["queries"], "primes": leak["moduli"],
-           "bits_leaked": round(leak["bits_leaked"], 2), "d_recovered": leak["d_mod_M"] == d,
-           "full_key": leak["modulus"] > curve.n}
+           "bits_leaked": round(leak["bits_leaked"], 2), "bits_left": round(max(0.0, math.log2(curve.n) - leak["bits_leaked"]), 2),
+           "finish_work": leak["finish_work"], "d_recovered": leak["d"] == d}
     print(f"    toy {toy['curve_bits']}-bit curve: {toy['queries']} queries leak {toy['bits_leaked']} bits; "
-          f"d recovered: {toy['d_recovered'] and toy['full_key']}")
+          f"{toy['bits_left']} bits left, finished with {toy['finish_work']} group operations using the public key; "
+          f"d recovered: {toy['d_recovered']}")
     # secp256k1: factor the five other j=0 orders (no attack is run).
     others = [N for N in j0_orders(SECP256K1.p) if N != SECP256K1.n]
     twists = []
+    usable: dict[int, int] = {}  # odd prime q <= 2^40 -> highest power seen in any twist order
     for N, f, rest in pool.map(task_twist, others, chunksize=1):
-        small = {q: e for q, e in f.items() if q.bit_length() <= TWIST_FEASIBLE_BITS}
-        small_bits = sum(e * math.log2(q) for q, e in small.items() if q > 2)
+        for q, e in f.items():
+            if q > 2 and q.bit_length() <= TWIST_FEASIBLE_BITS:
+                usable[q] = max(usable.get(q, 0), e)
         twists.append({"order_bits": N.bit_length(), "order_hex": f"{N:x}",
                        "factors": {str(q): e for q, e in f.items()},
                        "factor_bits": {str(q): q.bit_length() for q in f},
-                       "unfactored_bits": [r.bit_length() for r in rest],
-                       "leak_bits_from_factors_le_2^40": round(small_bits, 1)})
-    total = sum(t["leak_bits_from_factors_le_2^40"] for t in twists)
+                       "unfactored_bits": [r.bit_length() for r in rest]})
+    total = sum(e * math.log2(q) for q, e in usable.items())
     print("    secp256k1 twists (factors found; unfactored cofactor sizes):")
     for t in twists:
-        print(f"      {t['order_bits']} bits: factor bits {list(t['factor_bits'].values())}, "
-              f"unfactored {t['unfactored_bits']}, leak from q <= 2^40: {t['leak_bits_from_factors_le_2^40']} bits")
-    print(f"    total from factors found so far: {total:.1f} bits (an upper bound needs the unfactored parts)")
-    return {"toy": toy, "secp256k1_twists": twists, "secp256k1_leak_bits_found": round(total, 1),
+        print(f"      {t['order_bits']} bits: factor bits {list(t['factor_bits'].values())}, unfactored {t['unfactored_bits']}")
+    print(f"    distinct odd prime powers with q <= 2^40 across all five: {len(usable)}, "
+          f"together {total:.1f} bits of d (n has 256 bits); largest q {max(usable).bit_length()} bits")
+    return {"toy": toy, "secp256k1_twists": twists,
+            "secp256k1_usable_primes": {str(q): e for q, e in sorted(usable.items())},
+            "secp256k1_leak_bits_found": round(total, 1),
+            "secp256k1_bits_left": round(256 - total, 1),
+            "largest_usable_q_bits": max(usable).bit_length(),
             "twist_rho_work": TWIST_RHO_WORK}
 
 

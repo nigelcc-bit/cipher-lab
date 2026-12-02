@@ -379,7 +379,8 @@ def scalar_mult_unchecked(k: int, P: tuple[int, int], curve: Curve) -> Raw:
 
 
 def invalid_curve_leak(curve: Curve, oracle, rng: random.Random, *, max_q: int = 1 << 20,
-                       twists: dict[int, dict[int, int]] | None = None) -> dict:
+                       twists: dict[int, dict[int, int]] | None = None,
+                       public_key: Point | None = None) -> dict:
     """Run the invalid-curve attack against ``oracle(P) = d * P`` computed WITHOUT point validation.
 
     ``curve`` is a j=0 curve y^2 = x^3 + b. For each other order N' of
@@ -389,6 +390,10 @@ def invalid_curve_leak(curve: Curve, oracle, rng: random.Random, *, max_q: int =
     Combine the residues with CRT. Returns the moduli, residues, the number of
     bits of d learned (log2 of the combined modulus) and d mod that modulus.
     ``twists`` may pass in precomputed factorizations of the other orders.
+
+    With the victim's ``public_key`` Q = dG, finish the job when the leaked
+    modulus M is smaller than n: d = (d mod M) + k M with k < n / M, so a BSGS
+    over k recovers d with about sqrt(n / M) extra operations (``finish_work``).
     """
     from cipherlab.modmath.factor import factorize
 
@@ -429,11 +434,22 @@ def invalid_curve_leak(curve: Curve, oracle, rng: random.Random, *, max_q: int =
             residues[q] = bsgs(sub.generator, Rp, q)[0]
     moduli = sorted(residues)
     M = math.prod(moduli) if moduli else 1
-    return {
+    d_mod_M = crt([residues[q] for q in moduli], moduli) if moduli else 0
+    out = {
         "moduli": moduli,
         "residues": [residues[q] for q in moduli],
         "modulus": M,
         "bits_leaked": math.log2(M) if M > 1 else 0.0,
-        "d_mod_M": crt([residues[q] for q in moduli], moduli) if moduli else 0,
+        "d_mod_M": d_mod_M,
         "queries": queries,
+        "d": d_mod_M if M >= curve.n else None,
+        "finish_work": 0,
     }
+    if public_key is not None and M < curve.n:
+        G = curve.generator
+        K = -(-curve.n // M)  # k ranges over [0, ceil(n / M))
+        target = public_key - jacobian_scalar_mult(d_mod_M, G)
+        k, work, _ = bsgs(jacobian_scalar_mult(M, G), target, K)
+        out["d"] = (d_mod_M + k * M) % curve.n
+        out["finish_work"] = work
+    return out

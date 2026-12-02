@@ -113,3 +113,64 @@ def pohlig_hellman_work_model(n_factored: dict[int, int]) -> float:
     labs/04-small-curves checks that measured work grows as sqrt(largest q).
     """
     return float(sum(e * math.sqrt(q) for q, e in n_factored.items()))
+
+
+# ---------- Lab 4: measured generic ECDLP costs ----------
+# From labs/04-small-curves/out/results.json (seed 20261203), prime-order j=0 toy
+# curves with 16- to 40-bit orders, 60 trials per size.
+RHO_COLLISION_CONSTANT = 1.2435  # mean rho length / sqrt(n); ideal random walk: sqrt(pi/2) = 1.2533
+NEGATION_SPEEDUP = 1.335  # plain rho work / negation-map rho work (95% CI 1.221 to 1.463)
+RHO_VALID_BITS = (16, 40)
+
+
+def ecdlp_rho_work(order_bits: float, negation: bool = False) -> float:
+    """Expected Pollard rho group operations for a group of ``order_bits``-bit prime order.
+
+    RHO_COLLISION_CONSTANT * 2^(order_bits / 2): the measured number of walk
+    steps before the first repeated point (the birthday quantity that
+    parallel collision search also pays), 1.2435 sqrt(n) on toy curves against
+    sqrt(pi/2) = 1.2533 for an ideal random walk. With ``negation=True``,
+    divide by the measured negation-map speedup 1.335 (ideal sqrt(2)).
+    Brent's cycle detection, as run in Lab 4, spends about 1.97 sqrt(n) instead;
+    distinguished-point methods avoid most of that overhead.
+
+    Valid range checked: 16- to 40-bit orders. Anything larger, including
+    secp256k1's 256 bits, is an extrapolation (model output, not measured).
+    """
+    work = RHO_COLLISION_CONSTANT * 2.0 ** (order_bits / 2)
+    return work / NEGATION_SPEEDUP if negation else work
+
+
+def ecdlp_glv_factor() -> float:
+    """sqrt(3): the extra factor an efficiently computable order-3 endomorphism could give rho.
+
+    PRIOR ONLY, NOT MEASURED. secp256k1 has the endomorphism
+    lambda * (x, y) = (beta * x, y) with lambda and beta primitive cube roots of
+    unity (libsecp256k1, src/scalar_impl.h; checked in tests). Together with
+    negation, each point has an orbit of up to 6 equivalent points, so a walk on
+    orbits would need about sqrt(6) fewer steps in total; the extra factor
+    over negation alone is sqrt(3). Lab 4 does not implement or measure this.
+    """
+    return math.sqrt(3)
+
+
+def secp256k1_rho_extrapolation(ops_per_second: float = 1e12) -> dict:
+    """MODEL OUTPUT, NOT MEASURED: rho cost for secp256k1's 256-bit order.
+
+    ``ops_per_second`` is an ASSUMED rate of group operations per second
+    (illustrative default 1e12), not a benchmark of any real hardware.
+    Returns log2 of the expected group operations (plain, with the negation
+    map, and with negation plus the prior-only GLV factor) and years at the
+    assumed rate for the negation-map figure.
+    """
+    plain = ecdlp_rho_work(256)
+    neg = ecdlp_rho_work(256, negation=True)
+    glv = neg / ecdlp_glv_factor()
+    year = 365.25 * 24 * 3600
+    return {
+        "log2_ops_plain": math.log2(plain),
+        "log2_ops_negation": math.log2(neg),
+        "log2_ops_negation_glv_prior": math.log2(glv),
+        "assumed_ops_per_second": ops_per_second,
+        "years_negation": neg / ops_per_second / year,
+    }

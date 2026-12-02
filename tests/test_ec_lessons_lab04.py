@@ -68,3 +68,15 @@ def test_secp256k1_endomorphism():
         P = jacobian_scalar_mult(rng.randrange(1, C.n), G)
         lP = jacobian_scalar_mult(lam, P)
         assert (lP.x, lP.y) == (beta * P.x % C.p, P.y)
+
+
+def test_invalid_curve_finish_with_public_key():
+    rng = random.Random(44)
+    curve = make_prime_order_curve(48, rng)
+    d = rng.randrange(1, curve.n)
+    Q = jacobian_scalar_mult(d, curve.generator)
+    leak = ecdlp.invalid_curve_leak(curve, lambda P: ecdlp.scalar_mult_unchecked(d, P, curve), rng,
+                                    max_q=1 << 12, public_key=Q)  # small q bound: forces a partial leak
+    assert leak["d"] == d
+    if leak["modulus"] < curve.n:
+        assert leak["finish_work"] > 0
