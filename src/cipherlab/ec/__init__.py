@@ -8,11 +8,11 @@ DER lengths, NFS key-size heuristic).
 Learning code only. Not constant-time. Never use it for real keys.
 """
 
-from . import costs, curve, ecdsa, keys, schnorr
+from . import costs, curve, ecdlp, ecdsa, keys, schnorr, toycurves
 from .curve import SECP256K1, Curve, Point
 from .keys import decode_point, encode_point, keygen
 
 __all__ = [
-    "costs", "curve", "ecdsa", "keys", "schnorr",
+    "costs", "curve", "ecdlp", "ecdsa", "keys", "schnorr", "toycurves",
     "SECP256K1", "Curve", "Point", "decode_point", "encode_point", "keygen",
 ]
