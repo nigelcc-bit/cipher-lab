@@ -392,6 +392,8 @@ def plots(brute_xy, bsgs_xy, rho_xy, ph_rows, fits):
             label=f"total work (slope {fits['ph_total']:.3f})")
     ax.plot(x, [math.log2(r["bsgs_work"]) for r in ph_rows], "o", color=ORANGE, markersize=8,
             label=f"BSGS part (slope {fits['ph_bsgs']:.3f})")
+    ax.plot(x, [math.log2(r["largest_q_bsgs_work"]) for r in ph_rows], "o", color=AQUA, markersize=8,
+            label=f"BSGS on the largest factor only (slope {fits['ph_lq']:.3f})")
     ax.set_xlabel("log2(largest prime factor of n)")
     ax.set_ylabel("log2(group operations)")
     ax.set_title(f"Pohlig-Hellman on {PH_CURVE_BITS}-bit curves: cost follows the largest prime factor", loc="left")
@@ -418,7 +420,8 @@ def main() -> None:
         "brute": results["brute_force"]["slope"], "bsgs": results["bsgs"]["time"]["slope"],
         "rho": results["rho"]["rho_length"]["slope"]["slope"], "neg": results["rho"]["negation"]["slope"]["slope"],
         "ph_total": results["pohlig_hellman"]["total_work"]["slope"],
-        "ph_bsgs": results["pohlig_hellman"]["bsgs_work"]["slope"]})
+        "ph_bsgs": results["pohlig_hellman"]["bsgs_work"]["slope"],
+        "ph_lq": results["pohlig_hellman"]["largest_q_bsgs_work"]["slope"]})
     results["runtime_seconds"] = round(time.time() - t0, 1)
     (OUT / "results.json").write_text(json.dumps(results, indent=2) + "\n")
     print(f"\nDone in {results['runtime_seconds']} s on {WORKERS} workers. Outputs in {OUT}")

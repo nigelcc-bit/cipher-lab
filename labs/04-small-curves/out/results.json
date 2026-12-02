@@ -1,0 +1,306 @@
+{
+  "seed": 20261203,
+  "workers": 4,
+  "brute_force": {
+    "slope": 0.9788,
+    "intercept": -0.667,
+    "df": 5,
+    "ci_lo": 0.9411,
+    "ci_hi": 1.0166,
+    "bits": [
+      12,
+      14,
+      16,
+      18,
+      20,
+      22,
+      24
+    ],
+    "trials_per_size": 12,
+    "slope_pred": 1.0
+  },
+  "bsgs": {
+    "time": {
+      "slope": 0.497,
+      "intercept": 0.706,
+      "df": 5,
+      "ci_lo": 0.4924,
+      "ci_hi": 0.5016
+    },
+    "memory": {
+      "slope": 0.4998,
+      "intercept": 0.012,
+      "df": 5,
+      "ci_lo": 0.4996,
+      "ci_hi": 0.5
+    },
+    "work_per_sqrt_n": {
+      "mean": 1.5361,
+      "ci_lo": 1.4856,
+      "ci_hi": 1.5867,
+      "n": 140
+    },
+    "bits": [
+      16,
+      20,
+      24,
+      28,
+      32,
+      36,
+      40
+    ],
+    "trials_per_size": 20,
+    "slope_pred": 0.5,
+    "table_at_40_bits": 927857
+  },
+  "rho": {
+    "bits": [
+      16,
+      20,
+      24,
+      28,
+      32,
+      36,
+      40
+    ],
+    "trials_per_size": 60,
+    "rho_length": {
+      "slope": {
+        "slope": 0.5007,
+        "intercept": 0.305,
+        "df": 5,
+        "ci_lo": 0.4936,
+        "ci_hi": 0.5079
+      },
+      "per_sqrt_n": {
+        "mean": 1.2435,
+        "ci_lo": 1.1831,
+        "ci_hi": 1.304,
+        "n": 420
+      },
+      "pred": 1.2533,
+      "vs_ideal_pct": -0.8
+    },
+    "brent_work": {
+      "slope": {
+        "slope": 0.4934,
+        "intercept": 1.168,
+        "df": 5,
+        "ci_lo": 0.4812,
+        "ci_hi": 0.5055
+      },
+      "per_sqrt_n": {
+        "mean": 1.9686,
+        "ci_lo": 1.8547,
+        "ci_hi": 2.0824,
+        "n": 420
+      }
+    },
+    "negation": {
+      "slope": {
+        "slope": 0.4987,
+        "intercept": 0.597,
+        "df": 5,
+        "ci_lo": 0.4851,
+        "ci_hi": 0.5124
+      },
+      "per_sqrt_n": {
+        "mean": 1.4743,
+        "ci_lo": 1.3784,
+        "ci_hi": 1.5701,
+        "n": 420
+      },
+      "speedup": 1.335,
+      "speedup_ci": [
+        1.221,
+        1.463
+      ],
+      "pred": 1.414,
+      "fruitless_2": 2559495,
+      "fruitless_long": 65365,
+      "fruitless_2_per_1000_steps": 23.41,
+      "fruitless_long_per_1000_steps": 0.598,
+      "restarts": 0
+    },
+    "plain_restarts": 0
+  },
+  "pohlig_hellman": {
+    "curve_bits": 40,
+    "curves": 48,
+    "buckets": [
+      12,
+      16,
+      20,
+      24,
+      28,
+      32
+    ],
+    "total_work": {
+      "slope": 0.3435,
+      "intercept": 4.733,
+      "df": 46,
+      "ci_lo": 0.3205,
+      "ci_hi": 0.3664
+    },
+    "bsgs_work": {
+      "slope": 0.437,
+      "intercept": 2.147,
+      "df": 46,
+      "ci_lo": 0.4233,
+      "ci_hi": 0.4508
+    },
+    "largest_q_bsgs_work": {
+      "slope": 0.4871,
+      "intercept": 0.78,
+      "df": 46,
+      "ci_lo": 0.4765,
+      "ci_hi": 0.4978
+    },
+    "slope_pred": 0.5,
+    "median_log2n": 39.1
+  },
+  "invalid_curve": {
+    "toy": {
+      "curve_bits": 48,
+      "queries": 8,
+      "primes": [
+        3,
+        7,
+        13,
+        19,
+        37,
+        79,
+        181,
+        349
+      ],
+      "bits_leaked": 39.8,
+      "bits_left": 7.84,
+      "finish_work": 26,
+      "d_recovered": true
+    },
+    "secp256k1_twists": [
+      {
+        "order_bits": 256,
+        "order_hex": "fffffffffffffffffffffffffffffffe06f23032560e83e138ea6fc857fb4794",
+        "factors": {
+          "2": 2,
+          "3": 1,
+          "20412485227": 1
+        },
+        "factor_bits": {
+          "2": 2,
+          "3": 2,
+          "20412485227": 35
+        },
+        "unfactored_bits": [
+          219
+        ]
+      },
+      {
+        "order_bits": 256,
+        "order_hex": "ffffffffffffffffffffffffffffffff4c43534ba6c5e3a57918113a87c50283",
+        "factors": {
+          "109903": 1,
+          "12977017": 1,
+          "383229727": 1,
+          "211853322379233867315890044223858703031485253961775684523": 1
+        },
+        "factor_bits": {
+          "109903": 17,
+          "12977017": 24,
+          "383229727": 29,
+          "211853322379233867315890044223858703031485253961775684523": 188
+        },
+        "unfactored_bits": []
+      },
+      {
+        "order_bits": 257,
+        "order_hex": "100000000000000000000000000000000b3bcacb4593a1c5a86e7eec3783af5dd",
+        "factors": {
+          "3": 1,
+          "199": 1,
+          "18979": 1
+        },
+        "factor_bits": {
+          "3": 2,
+          "199": 8,
+          "18979": 15
+        },
+        "unfactored_bits": [
+          233
+        ]
+      },
+      {
+        "order_bits": 257,
+        "order_hex": "1000000000000000000000000000000014551231950b75fc4402da1712fc9b71f",
+        "factors": {
+          "3": 2,
+          "13": 2,
+          "3319": 1,
+          "22639": 1,
+          "1013176677300131846900870239606035638738100997248092069256697437031": 1
+        },
+        "factor_bits": {
+          "3": 2,
+          "13": 4,
+          "3319": 12,
+          "22639": 15,
+          "1013176677300131846900870239606035638738100997248092069256697437031": 220
+        },
+        "unfactored_bits": []
+      },
+      {
+        "order_bits": 257,
+        "order_hex": "100000000000000000000000000000001f90dcfcda9f17c1ec7159035a804b0cc",
+        "factors": {
+          "2": 2,
+          "7": 2,
+          "10903": 1,
+          "5290657": 1,
+          "10833080827": 1
+        },
+        "factor_bits": {
+          "2": 2,
+          "7": 3,
+          "10903": 14,
+          "5290657": 23,
+          "10833080827": 34
+        },
+        "unfactored_bits": [
+          180
+        ]
+      }
+    ],
+    "secp256k1_usable_primes": {
+      "3": 2,
+      "7": 2,
+      "13": 2,
+      "199": 1,
+      "3319": 1,
+      "10903": 1,
+      "18979": 1,
+      "22639": 1,
+      "109903": 1,
+      "5290657": 1,
+      "12977017": 1,
+      "383229727": 1,
+      "10833080827": 1,
+      "20412485227": 1
+    },
+    "secp256k1_leak_bits_found": 236.4,
+    "secp256k1_bits_left": 19.6,
+    "largest_usable_q_bits": 35,
+    "twist_rho_work": 8388608
+  },
+  "extrapolation": {
+    "label": "model output, not measured",
+    "rho_constant": 1.2435,
+    "negation_speedup": 1.335,
+    "log2_ops_plain": 128.31,
+    "log2_ops_negation": 127.9,
+    "log2_ops_negation_glv_prior": 127.11,
+    "assumed_ops_per_second": 1000000000000.0,
+    "years_negation_at_assumed_rate": 1e+19
+  },
+  "runtime_seconds": 213.1
+}
