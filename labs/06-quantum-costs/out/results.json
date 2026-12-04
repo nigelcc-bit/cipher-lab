@@ -1,0 +1,356 @@
+{
+  "seed": 20261205,
+  "rebuild": {
+    "windowed_additions": 28,
+    "low_qubit": {
+      "toffoli": 81105024,
+      "qubits": 1191,
+      "headline_toffoli": 90000000,
+      "headline_qubits": 1200,
+      "within_bound": true
+    },
+    "low_gate": {
+      "toffoli": 64305024,
+      "qubits": 1441,
+      "headline_toffoli": 70000000,
+      "headline_qubits": 1450,
+      "within_bound": true
+    },
+    "runtime_min": {
+      "70M": 17.5,
+      "70M_primed": 8.75,
+      "90M": 22.5,
+      "90M_primed": 11.25
+    },
+    "magic_states": {
+      "t_states_per_s_70M_9min": 518519,
+      "fast_from_half_million": 25000.0,
+      "slow_from_half_million": 2500000.0,
+      "fast_from_70M_9min": 25926,
+      "slow_from_70M_9min": 2592593
+    },
+    "scale_1024": {
+      "n": 1024,
+      "qubits": 4608.0,
+      "toffoli_ratio": 64.0,
+      "toffoli": 4480000000.0
+    },
+    "table": [
+      {
+        "quantity": "low_qubit Toffoli (A1)",
+        "paper": "at most 90,000,000",
+        "rebuilt": "81,105,024",
+        "consistent": true
+      },
+      {
+        "quantity": "low_qubit qubits (A2)",
+        "paper": "at most 1200",
+        "rebuilt": "1191",
+        "consistent": true
+      },
+      {
+        "quantity": "low_gate Toffoli (A1)",
+        "paper": "at most 70,000,000",
+        "rebuilt": "64,305,024",
+        "consistent": true
+      },
+      {
+        "quantity": "low_gate qubits (A2)",
+        "paper": "at most 1450",
+        "rebuilt": "1441",
+        "consistent": true
+      },
+      {
+        "quantity": "runtime, 70M / 90M Toffoli",
+        "paper": "18 or 23 min",
+        "rebuilt": "17.5 / 22.5 min",
+        "consistent": true
+      },
+      {
+        "quantity": "primed runtime",
+        "paper": "about 9 or 12 min",
+        "rebuilt": "8.75 / 11.25 min",
+        "consistent": true
+      },
+      {
+        "quantity": "T states per second, 70M in 9 min",
+        "paper": "about half a million",
+        "rebuilt": "518,519",
+        "consistent": true
+      },
+      {
+        "quantity": "magic-state qubits, 1 us rounds",
+        "paper": "about 25,000",
+        "rebuilt": "25,000 (from 0.5M/s); 25,926 (from 70M in 9 min)",
+        "consistent": true
+      },
+      {
+        "quantity": "magic-state qubits, 100 us rounds",
+        "paper": "about 2.5 million",
+        "rebuilt": "2,500,000; 2,592,593",
+        "consistent": true
+      },
+      {
+        "quantity": "qubits at n = 1024",
+        "paper": "almost five thousand",
+        "rebuilt": "4,608",
+        "consistent": true
+      },
+      {
+        "quantity": "Toffoli (run time) ratio, 1024 vs 256",
+        "paper": "roughly 64x",
+        "rebuilt": "64x",
+        "consistent": true
+      }
+    ]
+  },
+  "simulations": {
+    "shor_n15": {
+      "t": 8,
+      "m": 4,
+      "shots": 20000,
+      "phase_freq": {
+        "0/4": 0.2487,
+        "1/4": 0.2497,
+        "2/4": 0.2445,
+        "3/4": 0.2571
+      },
+      "success_rate": 0.5068,
+      "ci": [
+        0.49987,
+        0.51373
+      ],
+      "predicted": 0.5,
+      "factors": [
+        3,
+        5
+      ]
+    },
+    "shor_n21": {
+      "t": 10,
+      "m": 5,
+      "shots": 20000,
+      "success_rate": 0.3254,
+      "ci": [
+        0.31894,
+        0.33193
+      ],
+      "statevector_probability": 0.3223,
+      "factors": [
+        7,
+        3
+      ]
+    },
+    "grover": {
+      "N": 1024,
+      "k_opt": 25,
+      "statevector_success": 0.999461,
+      "formula": 0.999461,
+      "max_abs_diff_0_to_75": 8.215650382226158e-15,
+      "shots": 100000,
+      "shot_success": 0.9994,
+      "ci": [
+        0.99923,
+        0.99953
+      ],
+      "success_at_2k": 0.00023
+    }
+  },
+  "race": {
+    "slow_clock_multiple": 100,
+    "scenarios": {
+      "fast, primed, 70M (8.75 min)": {
+        "minutes": 8.75,
+        "k1": {
+          "Bitcoin": 0.4168620196785084,
+          "Litecoin": 0.0301973834223185,
+          "Zcash": 0.0009118819655545162,
+          "Dogecoin": 0.00015846132511575126
+        },
+        "bitcoin_k": {
+          "1": 0.4168620196785084,
+          "2": 0.7816162868972032,
+          "3": 0.9411962788053823
+        }
+      },
+      "fast, primed, 90M (11.25 min)": {
+        "minutes": 11.25,
+        "k1": {
+          "Bitcoin": 0.32465246735834974,
+          "Litecoin": 0.011108996538242306,
+          "Zcash": 0.00012340980408667956,
+          "Dogecoin": 1.300729765406762e-05
+        },
+        "bitcoin_k": {
+          "1": 0.32465246735834974,
+          "2": 0.6898864931364932,
+          "3": 0.8953306326366989
+        }
+      },
+      "paper's rounded 9 min": {
+        "minutes": 9.0,
+        "k1": {
+          "Bitcoin": 0.4065696597405991,
+          "Litecoin": 0.02732372244729256,
+          "Zcash": 0.0007465858083766792,
+          "Dogecoin": 0.00012340980408667956
+        },
+        "bitcoin_k": {
+          "1": 0.4065696597405991,
+          "2": 0.7724823535071383,
+          "3": 0.937143065702081
+        }
+      },
+      "paper's rounded 12 min": {
+        "minutes": 12.0,
+        "k1": {
+          "Bitcoin": 0.30119421191220214,
+          "Litecoin": 0.00822974704902003,
+          "Zcash": 6.77287364908539e-05,
+          "Dogecoin": 6.14421235332821e-06
+        },
+        "bitcoin_k": {
+          "1": 0.30119421191220214,
+          "2": 0.6626272662068446,
+          "3": 0.8794870987836302
+        }
+      },
+      "slow clock 100x, primed, 70M": {
+        "minutes": 875.0,
+        "k1": {
+          "Bitcoin": 9.982350930569248e-39,
+          "Litecoin": 9.92959039626498e-153,
+          "Zcash": 9.85967654375977e-305,
+          "Dogecoin": 0.0
+        },
+        "bitcoin_k": {
+          "1": 9.982350930569248e-39,
+          "2": 8.834380573553785e-37,
+          "3": 3.9097125213440783e-35
+        }
+      },
+      "slow clock 100x, primed, 90M": {
+        "minutes": 1125.0,
+        "k1": {
+          "Bitcoin": 1.3863432936411706e-49,
+          "Litecoin": 3.693883068487256e-196,
+          "Zcash": 0.0,
+          "Dogecoin": 0.0
+        },
+        "bitcoin_k": {
+          "1": 1.3863432936411706e-49,
+          "2": 1.5734996382827286e-47,
+          "3": 8.930303618901306e-46
+        }
+      }
+    }
+  },
+  "sensitivity": {
+    "70M": {
+      "1us_0pct": 0.583,
+      "1us_25pct": 0.729,
+      "1us_50pct": 0.875,
+      "1us_75pct": 1.021,
+      "1us_100pct": 1.167,
+      "2us_0pct": 1.167,
+      "2us_25pct": 1.458,
+      "2us_50pct": 1.75,
+      "2us_75pct": 2.042,
+      "2us_100pct": 2.333,
+      "5us_0pct": 2.917,
+      "5us_25pct": 3.646,
+      "5us_50pct": 4.375,
+      "5us_75pct": 5.104,
+      "5us_100pct": 5.833,
+      "10us_0pct": 5.833,
+      "10us_25pct": 7.292,
+      "10us_50pct": 8.75,
+      "10us_75pct": 10.208,
+      "10us_100pct": 11.667,
+      "20us_0pct": 11.667,
+      "20us_25pct": 14.583,
+      "20us_50pct": 17.5,
+      "20us_75pct": 20.417,
+      "20us_100pct": 23.333,
+      "50us_0pct": 29.167,
+      "50us_25pct": 36.458,
+      "50us_50pct": 43.75,
+      "50us_75pct": 51.042,
+      "50us_100pct": 58.333,
+      "100us_0pct": 58.333,
+      "100us_25pct": 72.917,
+      "100us_50pct": 87.5,
+      "100us_75pct": 102.083,
+      "100us_100pct": 116.667
+    },
+    "70M_crossing_us_times_1_plus_overhead": 17.14,
+    "90M": {
+      "1us_0pct": 0.75,
+      "1us_25pct": 0.938,
+      "1us_50pct": 1.125,
+      "1us_75pct": 1.312,
+      "1us_100pct": 1.5,
+      "2us_0pct": 1.5,
+      "2us_25pct": 1.875,
+      "2us_50pct": 2.25,
+      "2us_75pct": 2.625,
+      "2us_100pct": 3.0,
+      "5us_0pct": 3.75,
+      "5us_25pct": 4.687,
+      "5us_50pct": 5.625,
+      "5us_75pct": 6.562,
+      "5us_100pct": 7.5,
+      "10us_0pct": 7.5,
+      "10us_25pct": 9.375,
+      "10us_50pct": 11.25,
+      "10us_75pct": 13.125,
+      "10us_100pct": 15.0,
+      "20us_0pct": 15.0,
+      "20us_25pct": 18.75,
+      "20us_50pct": 22.5,
+      "20us_75pct": 26.25,
+      "20us_100pct": 30.0,
+      "50us_0pct": 37.5,
+      "50us_25pct": 46.875,
+      "50us_50pct": 56.25,
+      "50us_75pct": 65.625,
+      "50us_100pct": 75.0,
+      "100us_0pct": 75.0,
+      "100us_25pct": 93.75,
+      "100us_50pct": 112.5,
+      "100us_75pct": 131.25,
+      "100us_100pct": 150.0
+    },
+    "90M_crossing_us_times_1_plus_overhead": 13.33
+  },
+  "margins": [
+    {
+      "target": "secp256k1 (ECDSA, Schnorr)",
+      "classical_attack": "Pollard rho with the negation map",
+      "classical_cost": "2^127.9 group operations",
+      "classical_kind": "model (constants measured on 16- to 40-bit curves, Lab 4)",
+      "quantum_attack": "Shor",
+      "quantum_cost": "at most 70M Toffoli and 1450 logical qubits (or 90M and 1200); about 9 to 12 min primed on the paper's hardware",
+      "quantum_kind": "model rebuilt from cited formulas; hardware cited (assumption)"
+    },
+    {
+      "target": "RSA-2048",
+      "classical_attack": "number field sieve (heuristic, no o(1))",
+      "classical_cost": "2^116.9",
+      "classical_kind": "model, heuristic (Lab 3)",
+      "quantum_attack": "Shor (Gidney 2025)",
+      "quantum_cost": "under a week with fewer than one million noisy qubits",
+      "quantum_kind": "cited (Lab 2 README)"
+    },
+    {
+      "target": "SHA-256 preimage",
+      "classical_attack": "brute force",
+      "classical_cost": "2^256 hash evaluations",
+      "classical_kind": "model (slope measured on truncated hashes, Lab 1)",
+      "quantum_attack": "Grover",
+      "quantum_cost": "about 2^128 iterations, run in sequence",
+      "quantum_kind": "prior-only (Lab 1)"
+    }
+  ],
+  "runtime_seconds": 0.7
+}

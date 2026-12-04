@@ -1,0 +1,12 @@
+quantity,paper,rebuilt,consistent
+low_qubit Toffoli (A1),"at most 90,000,000","81,105,024",True
+low_qubit qubits (A2),at most 1200,1191,True
+low_gate Toffoli (A1),"at most 70,000,000","64,305,024",True
+low_gate qubits (A2),at most 1450,1441,True
+"runtime, 70M / 90M Toffoli",18 or 23 min,17.5 / 22.5 min,True
+primed runtime,about 9 or 12 min,8.75 / 11.25 min,True
+"T states per second, 70M in 9 min",about half a million,"518,519",True
+"magic-state qubits, 1 us rounds","about 25,000","25,000 (from 0.5M/s); 25,926 (from 70M in 9 min)",True
+"magic-state qubits, 100 us rounds",about 2.5 million,"2,500,000; 2,592,593",True
+qubits at n = 1024,almost five thousand,"4,608",True
+"Toffoli (run time) ratio, 1024 vs 256",roughly 64x,64x,True
