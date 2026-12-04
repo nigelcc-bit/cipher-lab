@@ -1,0 +1,35 @@
+{
+  "rebuild": {
+    "low_qubit": {
+      "toffoli": 81105024,
+      "qubits": 1191,
+      "bound": "<= 90M Toffoli, <= 1200 qubits"
+    },
+    "low_gate": {
+      "toffoli": 64305024,
+      "qubits": 1441,
+      "bound": "<= 70M Toffoli, <= 1450 qubits"
+    },
+    "runtime_min": {
+      "70M": 17.5,
+      "90M": 22.5,
+      "70M_primed": 8.75,
+      "90M_primed": 11.25,
+      "paper": "18 or 23 minutes; primed about 9 or 12"
+    },
+    "magic_state_qubits": {
+      "fast_1us": 25000,
+      "slow_100us": 2500000,
+      "paper": "about half a million T states per second, 50,000 qubit-rounds each"
+    },
+    "scale_1024": {
+      "qubits": 4608,
+      "toffoli_ratio": 64,
+      "paper": "almost five thousand logical qubits; roughly 64x"
+    }
+  },
+  "shor_n15": "phases k/4 for k = 0..3, each with probability 1/4; success per run exactly 0.5; factors 3 and 5",
+  "shor_n21": "no point prediction; report the measured success rate",
+  "grover": "optimal k = floor(pi/4 * sqrt(1024)) = 25, success sin^2(51 asin(1/32)) = 0.99946",
+  "race": "Bitcoin k = 1: 0.4066 at 9 min, exp(-1.2) = 0.3012 at 12 min; slow clock (100x) effectively zero"
+}

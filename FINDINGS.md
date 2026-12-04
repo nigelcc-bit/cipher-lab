@@ -1161,3 +1161,217 @@ Status: complete | Run: 2026-12-04 | Source: labs/05-bitcoin/README.md
   people: []
   caveat: "No real chain data here; the figure is the useless-data study's measurement."
 ```
+
+## labs/06-quantum-costs
+
+Status: complete | Run: 2026-12-04 | Source: labs/06-quantum-costs/README.md
+
+```yaml
+- id: cl-lab06-rebuild
+  study: labs/06-quantum-costs
+  type: quant
+  region: global
+  topic: quantum
+  hypothesis: The whitepaper's formulas A1 and A2, fed its zero-knowledge-proven point-addition costs, reproduce its headline bounds for breaking secp256k1.
+  verdict: supported
+  finding: Rebuilding the whitepaper's formulas gives 64,305,024 Toffoli and 1441 logical qubits for the low-gate circuit, inside its 70M and 1450 bounds; the low-qubit circuit fits too.
+  key_stats:
+    - "low-gate: 64,305,024 Toffoli, 1441 qubits"
+    - "low-qubit: 81,105,024 Toffoli, 1191 qubits"
+  confidence: null
+  numbers:
+    - "| Low-gate circuit, Toffoli (A1) | at most 70,000,000 | **64,305,024** | yes |"
+    - "| Low-gate circuit, logical qubits (A2) | at most 1450 | **1441** | yes |"
+    - "| Low-qubit circuit, Toffoli (A1) | at most 90,000,000 | **81,105,024** | yes |"
+    - "| Low-qubit circuit, logical qubits (A2) | at most 1200 | **1191** | yes |"
+    - "| Run time, 70M / 90M Toffoli (10 us, 50% overhead) |"
+  source_file: labs/06-quantum-costs/README.md
+  run_date: 2026-12-04
+  valid_until: null
+  owner: fx-117
+  links_to: [cl-lab03-shor]
+  people: []
+  caveat: "No circuit construction; A1 and A2 rest on the paper's zero-knowledge-proven point-addition costs."
+
+- id: cl-lab06-timing
+  study: labs/06-quantum-costs
+  type: quant
+  region: global
+  topic: quantum
+  hypothesis: At a 10 microsecond reaction time and 50% overhead per Toffoli the attack takes 18 or 23 minutes, and a primed state halves that to about 9 or 12.
+  verdict: supported
+  finding: At the paper's assumed 10 microsecond reaction time and 50% overhead, 70M and 90M Toffoli take 17.5 and 22.5 minutes, or 8.75 and 11.25 primed.
+  key_stats:
+    - "70M / 90M Toffoli: 17.5 / 22.5 minutes"
+    - "primed: 8.75 / 11.25 minutes"
+    - "paper: 18 or 23 minutes, primed about 9 or 12"
+  confidence: null
+  numbers:
+    - "| Run time, 70M / 90M Toffoli (10 us, 50% overhead) | 18 or 23 min | **17.5 / 22.5 min** | yes (rounding) |"
+    - "| Primed run time | about 9 or 12 min | **8.75 / 11.25 min** | yes (see below) |"
+    - "11.25 minutes, which rounds to 11"
+    - "its rounded 23 minutes halved (11.5)"
+  source_file: labs/06-quantum-costs/README.md
+  run_date: 2026-12-04
+  valid_until: null
+  owner: fx-117
+  links_to: [cl-lab06-rebuild, cl-lab06-quantum-race]
+  people: []
+  caveat: "11.25 minutes rounds to 11; the paper's about 12 appears to be its rounded 23 halved."
+
+- id: cl-lab06-magic-states
+  study: labs/06-quantum-costs
+  type: quant
+  region: global
+  topic: quantum
+  hypothesis: Feeding about half a million T states per second needs about 25,000 physical qubits on a fast clock and about 2.5 million on a slow one.
+  verdict: supported
+  finding: Making magic states for 70M Toffoli in 9 minutes takes about 25,000 physical qubits with 1 microsecond rounds but 2,500,000 with 100 microsecond rounds.
+  key_stats:
+    - "fast clock, 1 us rounds: 25,000 qubits"
+    - "slow clock, 100 us rounds: 2,500,000 qubits"
+    - "T states per second: 518,519"
+  confidence: null
+  numbers:
+    - "| Magic-state qubits, 1 us rounds | about 25,000 | **25,000** from 0.5M T/s; 25,926 from 70M in 9 min | yes |"
+    - "| Magic-state qubits, 100 us rounds | about 2.5 million | **2,500,000** from 0.5M T/s; 2,592,593 from 70M in 9 min | yes |"
+    - "| T states per second, 70M Toffoli in 9 min | about half a million | **518,519** (4 T per Toffoli) | yes |"
+    - "2,592,593 qubits, 3.7% higher"
+  source_file: labs/06-quantum-costs/README.md
+  run_date: 2026-12-04
+  valid_until: null
+  owner: fx-117
+  links_to: [cl-lab06-timing]
+  people: []
+  caveat: "From 70M Toffoli in 9 minutes exactly, with 4 T per Toffoli, the figures are 3.7% higher."
+
+- id: cl-lab06-shor-n15
+  study: labs/06-quantum-costs
+  type: quant
+  region: global
+  topic: quantum
+  hypothesis: Shor's order finding for N = 15, a = 7 measures phases k/4 with equal probability, so one run recovers the period with probability exactly 0.5.
+  verdict: supported
+  finding: Simulated Shor on 15 recovered the period in 0.5068 of 20,000 runs, matching the exact 0.5, and factored it as 3 and 5.
+  key_stats:
+    - "success 0.5068, 95% CI 0.49987 to 0.51373"
+    - "N = 21: 0.3254, statevector 0.3223"
+  confidence: null
+  numbers:
+    - "| Shor N = 15, success per run | exactly 0.5 | **0.5068** [0.49987, 0.51373]; statevector 0.5 exactly |"
+    - "| Shor N = 15, factors | 3 and 5 | **3 and 5** |"
+    - "0.2487, 0.2497, 0.2445, 0.2571 (20,000 shots)"
+    - "| Shor N = 21, a = 2 (10 counting + 5 work qubits), success per run | no point prediction | **0.3254** [0.31894, 0.33193]; statevector 0.3223; factors 7 and 3 |"
+    - "| Simulation | Prediction | Observed (95% CI) |"
+    - "12 and 15 qubits for Shor"
+  source_file: labs/06-quantum-costs/README.md
+  run_date: 2026-12-04
+  valid_until: null
+  owner: fx-117
+  links_to: [cl-lab02-shor]
+  people: []
+  caveat: "The simulations are tiny: 12 and 15 qubits for Shor, at exponential cost."
+
+- id: cl-lab06-grover
+  study: labs/06-quantum-costs
+  type: quant
+  region: global
+  topic: quantum
+  hypothesis: Grover search over 2^10 items succeeds with probability 0.99946 after floor(pi/4 sqrt(N)) = 25 iterations and overshoots if run longer.
+  verdict: supported
+  finding: Grover search over 2^10 items peaked at 25 iterations with success 0.999461, matching the formula, and fell to 0.00023 at 50 iterations.
+  key_stats:
+    - "optimal iterations: 25"
+    - "success 0.999461, formula 0.99946"
+    - "after 50 iterations: 0.00023"
+  confidence: null
+  numbers:
+    - "| Grover N = 2^10, optimal iterations | 25 | **25** |"
+    - "| Grover success at 25 iterations | 0.99946 | statevector **0.999461**; 0.9994 [0.99923, 0.99953] over 100,000 shots |"
+    - "| Grover success at 50 iterations (overshoot) | near 0 | **0.00023** |"
+  source_file: labs/06-quantum-costs/README.md
+  run_date: 2026-12-04
+  valid_until: null
+  owner: fx-117
+  links_to: [cl-lab01-grover-preimage]
+  people: []
+
+- id: cl-lab06-quantum-race
+  study: labs/06-quantum-costs
+  type: quant
+  region: global
+  topic: quantum
+  hypothesis: A fast-clock quantum computer can win on-spend races on Bitcoin a large share of the time, while a slow-clock one effectively cannot and can only attack coins at rest.
+  verdict: supported
+  finding: A fast-clock machine primed to 8.75 minutes wins a Bitcoin on-spend race 0.4169 of the time; a 100x slower machine wins with odds of about 1e-38.
+  key_stats:
+    - "Bitcoin at 8.75 min: 0.4169; at 11.25 min: 0.3247"
+    - "with 2 blocks of congestion at 8.75 min: 0.7816"
+    - "paper's rounded 12 min: 0.3012"
+  confidence: null
+  numbers:
+    - "| fast, primed, 70M: 8.75 min | **0.4169** |"
+    - "| fast, primed, 90M: 11.25 min | **0.3247** |"
+    - "| 0.0001585 | 0.7816 | 0.9412 |"
+    - "| paper's rounded 12 min | **0.3012** |"
+    - "**100x slower**"
+    - "about 1e-38 or less"
+    - "| Bitcoin, k = 2 |"
+  source_file: labs/06-quantum-costs/README.md
+  run_date: 2026-12-04
+  valid_until: null
+  owner: fx-117
+  links_to: [cl-lab05-race, cl-lab05-congestion, cl-lab06-timing]
+  people: []
+  caveat: "The hardware is hypothetical; reaction time and clock speed are the paper's assumptions."
+
+- id: cl-lab06-margins
+  study: labs/06-quantum-costs
+  type: quant
+  region: global
+  topic: quantum
+  hypothesis: A quantum computer collapses the security margin of secp256k1 and RSA-2048 but leaves SHA-256 preimages far out of reach.
+  verdict: prior-only
+  finding: Classical attacks need about 2^127.9 group operations on secp256k1 and 2^256 hashes for a SHA-256 preimage; Shor breaks secp256k1 in minutes, Grover only square-roots preimages.
+  key_stats:
+    - "secp256k1: 2^127.9 classical vs at most 70M Toffoli quantum"
+    - "RSA-2048: 2^116.9 heuristic vs under a week, cited"
+    - "SHA-256 preimage: 2^256 vs about 2^128 Grover iterations"
+  confidence: null
+  numbers:
+    - "| Pollard rho with the negation map | 2^127.9 group operations |"
+    - "at most 70M Toffoli and 1450 logical qubits"
+    - "| RSA-2048 | number field sieve (heuristic, no o(1)) | 2^116.9 |"
+    - "| SHA-256 preimage | brute force | 2^256 hash evaluations |"
+    - "about 2^128 iterations, run in sequence"
+    - "secp256k1"
+  source_file: labs/06-quantum-costs/README.md
+  run_date: 2026-12-04
+  valid_until: null
+  owner: fx-117
+  links_to: [cl-lab04-secp256k1-extrapolation, cl-lab03-equal-security, cl-lab01-grover-preimage]
+  people: []
+  caveat: "The hardware is hypothetical; the quantum costs are model or cited, not measured."
+
+- id: cl-lab06-grover-mining
+  study: labs/06-quantum-costs
+  type: quant
+  region: global
+  topic: quantum
+  hypothesis: Grover's algorithm gives no useful advantage in Bitcoin mining against today's ASICs.
+  verdict: prior-only
+  finding: Quoted from the whitepaper, even at one SHA-256 per 1 microsecond cycle a quantum miner reaches about 0.25 TH/s against about 110 TH/s for an S19 Pro ASIC.
+  key_stats:
+    - "quantum miner: about 0.25 TH/s"
+    - "S19 Pro ASIC: about 110 TH/s"
+  confidence: null
+  numbers:
+    - "one SHA-256 per 1 microsecond cycle"
+    - "miner reaches about 0.25 TH/s, against about 110 TH/s for an S19 Pro ASIC"
+  source_file: labs/06-quantum-costs/README.md
+  run_date: 2026-12-04
+  valid_until: null
+  owner: fx-117
+  links_to: [cl-lab06-margins]
+  people: []
+```

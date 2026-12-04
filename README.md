@@ -27,7 +27,7 @@ fits, opens up a study.
 | 3 | Elliptic curves and signatures | point addition, scalar multiplication, secp256k1, ECDSA, Schnorr, nonce-reuse attack | `ec` | classical vs quantum security margins | **done** |
 | 4 | Small-curve breaking | baby-step giant-step and Pollard rho on 20-50 bit curves | classical attack-cost model | security-margin study | **done** |
 | 5 | Bitcoin mechanics | script types, public-key exposure, block-time and difficulty simulators | script classifier, block-time model | quantum-exposed BTC supply | **done** |
-| 6 | Quantum cost models | Shor resource calculator, Grover vs ASIC hashrate, tiny period-finding sim | attack-cost and timing calculator | time-to-break scenarios by chain | planned |
+| 6 | Quantum cost models | Shor resource calculator, Grover vs ASIC hashrate, tiny period-finding sim | attack-cost and timing calculator | time-to-break scenarios by chain | **done** |
 | 7 | Commitments and zero-knowledge | Pedersen, Schnorr identification, Fiat-Shamir, Shamir secret sharing | Fiat-Shamir seeded RNG | proof of reserves | planned |
 | 8 | Post-quantum | Lamport, Merkle signatures, toy LWE | signature size and throughput model | block-space cost of migrating Bitcoin | planned |
 | 9 | Market layer | mempool fee auction, front-running and MEV, commit-reveal auctions | agent-based auction simulator | on-spend fee wars, MEV vs HFT | planned |
