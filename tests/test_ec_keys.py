@@ -43,7 +43,8 @@ def test_sqrt_mod_p():
         r = sqrt_mod_p(y * y % C.p, C.p)
         assert r in (y, C.p - y)
     with pytest.raises(ValueError):
-        sqrt_mod_p(7, 13)  # 13 = 1 mod 4
+        sqrt_mod_p(7, 13)  # 13 = 1 mod 4 and 7 is not a square mod 13
+    assert sqrt_mod_p(10, 13) ** 2 % 13 == 10  # p = 1 mod 4 uses Tonelli-Shanks
 
 
 def test_decode_rejects_garbage():

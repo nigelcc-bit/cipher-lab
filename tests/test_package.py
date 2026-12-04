@@ -2,7 +2,7 @@ import cipherlab
 
 
 def test_version():
-    assert cipherlab.__version__ == "0.6.0"
+    assert cipherlab.__version__ == "0.7.0"
 
 
 def test_modmath_import():
@@ -32,3 +32,10 @@ def test_quantum_import():
 
     assert quantum.ecdlp_toffoli(256, 2_100_000, 16) == 64_305_024
     assert quantum.sim.grover_optimal_iterations(1024) == 25
+
+
+def test_zk_import():
+    from cipherlab import zk
+
+    assert zk.shamir.combine(zk.shamir.split(7, 2, 3, 257), 257) == 7
+    assert zk.costs.tests_needed(0.01, 128) == 8828

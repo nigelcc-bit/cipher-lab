@@ -1,0 +1,22 @@
+{
+  "soundness": {
+    "1": 0.5,
+    "4": 0.0625,
+    "8": 0.00390625,
+    "rounds": "2^(-c_bits * t)"
+  },
+  "zero_knowledge": "real and simulated transcripts have the same distribution: s uniform on [0, n), R uniform over the group; chi-square tests not rejected. Leaky provers (k in [0, n/4), or k reused) are rejected.",
+  "zero_knowledge_replication": "added after the first run rejected one of six tests (s, real vs simulated, p about 0.014): an independent replication with seed SEED + 1, same sizes and the same prediction",
+  "shamir": "with t - 1 = 2 shares fixed, the secret over all 257 completions is uniform on GF(257): each value exactly once; chi-square not rejected",
+  "fuzz": {
+    "rule": "(1 - f)^N",
+    "whitepaper_log2": -130.84,
+    "tests_needed_128": 8828,
+    "label": "computed, not simulated"
+  },
+  "reserves": {
+    "p=0.01, m=10": 0.0956,
+    "p=0.05, m=10": 0.4013,
+    "p=0.01, m=100": 0.634
+  }
+}
