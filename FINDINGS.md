@@ -1375,3 +1375,231 @@ Status: complete | Run: 2026-12-04 | Source: labs/06-quantum-costs/README.md
   links_to: [cl-lab06-margins]
   people: []
 ```
+
+## labs/07-zero-knowledge
+
+Status: complete | Run: 2026-12-04 | Source: labs/07-zero-knowledge/README.md
+
+```yaml
+- id: cl-lab07-soundness
+  study: labs/07-zero-knowledge
+  type: quant
+  region: global
+  topic: zero-knowledge
+  hypothesis: A prover without the secret passes Schnorr identification only by guessing the challenge, with probability 2^-c_bits per round.
+  verdict: supported
+  finding: A cheating prover passed 0.06229 of 4-bit challenges and 0.003853 of 8-bit ones, matching the predicted 0.0625 and 0.003906.
+  key_stats:
+    - "1 bit: 0.4997, 95% CI 0.4966 to 0.5028"
+    - "8 bits: 0.003853, 95% CI 0.003665 to 0.004049"
+    - "repeated 1-bit rounds: 7 of 8 CIs cover 2^(-t)"
+  confidence: null
+  numbers:
+    - "| 1 bit | 100,000 | 0.5 | **0.4997** [0.4966, 0.5028] |"
+    - "| 4 bits | 200,000 | 0.0625 | **0.06229** [0.06123, 0.06335] |"
+    - "| 8 bits | 400,000 | 0.003906 | **0.003853** [0.003665, 0.004049] |"
+    - "7 of 8 CIs cover 2^(-t)"
+    - "| Challenge space | Trials | Predicted success | Observed (95% CI) |"
+    - "t = 4 gave 0.06062 (0.0625)"
+  source_file: labs/07-zero-knowledge/README.md
+  run_date: 2026-12-04
+  valid_until: null
+  owner: fx-117
+  links_to: []
+  people: []
+  caveat: "One of eight multi-round CIs missed, t = 4 at 0.06062 against 0.0625, within chance."
+
+- id: cl-lab07-simulator
+  study: labs/07-zero-knowledge
+  type: quant
+  region: global
+  topic: zero-knowledge
+  hypothesis: Simulated Schnorr transcripts, made without the secret, have the same distribution as real ones, so a transcript reveals nothing.
+  verdict: supported
+  finding: Over 200,000 real and 200,000 simulated transcripts the replication rejected none of six tests, while both leaky provers were rejected by a wide margin.
+  key_stats:
+    - "replication: s real vs simulated chi2 3610.1, p 0.3699"
+    - "biased-k control: chi2 24573.3 against 3722.3"
+    - "reused-k control: chi2 39988.0, 1 distinct R"
+  confidence: null
+  numbers:
+    - "200,000 real and"
+    - "| s, real vs simulated | **3768.6 (0.0137): rejected** | 3610.1 (0.3699): not rejected |"
+    - "| Control: k in [0, n/4), R vs simulated | **24573.3: rejected** | **24490.4: rejected** |"
+    - "| Control: k reused, R vs simulated | **39988.0: rejected** (1 distinct R in 20,000) | **39960.0: rejected** |"
+    - "5% critical\nvalue 3722.3"
+    - "rejected none of the six (smallest p 0.3699)"
+    - "| Test | First run: chi2 (p) | Replication, seed + 1: chi2 (p) |"
+  source_file: labs/07-zero-knowledge/README.md
+  run_date: 2026-12-04
+  valid_until: null
+  owner: fx-117
+  links_to: [cl-lab07-soundness]
+  people: []
+  caveat: "The first run rejected one of six tests, s at p 0.0137; the replication was added after it."
+
+- id: cl-lab07-shamir
+  study: labs/07-zero-knowledge
+  type: quant
+  region: global
+  topic: zero-knowledge
+  hypothesis: In Shamir secret sharing, t - 1 shares are consistent with every possible secret equally, so they reveal nothing.
+  verdict: supported
+  finding: With 2 of 3 shares fixed over GF(257), the 257 possible third shares gave every secret exactly once, in each of 200 random share sets.
+  key_stats:
+    - "every secret exactly once over 257 completions"
+    - "random completions: chi2 246.0 against 294.3"
+  confidence: null
+  numbers:
+    - "(p = 257, t = 3)"
+    - "Fixing 2 shares and trying\nall 257 values"
+    - "200 random share sets (chi2 0.0)"
+    - "246.0 against a critical value of 294.3 (df 256)"
+  source_file: labs/07-zero-knowledge/README.md
+  run_date: 2026-12-04
+  valid_until: null
+  owner: fx-117
+  links_to: []
+  people: []
+
+- id: cl-lab07-fuzz-bound
+  study: labs/07-zero-knowledge
+  type: quant
+  region: global
+  topic: zero-knowledge
+  hypothesis: A circuit wrong on 1% of inputs passes 9024 independent random tests with probability about 2^-130, as the whitepaper states.
+  verdict: prior-only
+  finding: Computed, f = 0.01 and N = 9024 give a pass probability of 2^-130.84, and 8,828 tests reach 2^-128; simulations matched (1 - f)^N in 15 of 15 cases.
+  key_stats:
+    - "log2 pass probability -130.84"
+    - "tests needed for 2^-128: 8,828"
+    - "simulated cases covered: 15 of 15"
+  confidence: null
+  numbers:
+    - "log2(0.99^9024) = **-130.84**"
+    - "is **8,828**"
+    - "**15 of 15** cases"
+    - "f = 0.01 and N = 9024 give"
+    - "reaching 2^-128 at f = 0.01"
+    - "have CIs covering (1 - f)^N"
+  source_file: labs/07-zero-knowledge/README.md
+  run_date: 2026-12-04
+  valid_until: null
+  owner: fx-117
+  links_to: []
+  people: []
+
+- id: cl-lab07-reserves-audit
+  study: labs/07-zero-knowledge
+  type: quant
+  region: global
+  topic: zero-knowledge
+  hypothesis: If an exchange leaves out m accounts and each customer checks with probability p, the omission is caught with probability 1 - (1 - p)^m.
+  verdict: supported
+  finding: With 10 accounts left out and each customer checking with probability 0.05, the omission was caught 0.4003 of the time, matching the predicted 0.4013.
+  key_stats:
+    - "p 0.01, m 10: 0.09595, predicted 0.0956"
+    - "p 0.01, m 100: 0.6331, predicted 0.634"
+    - "real tree: 0.408, predicted 0.4013"
+  confidence: null
+  numbers:
+    - "| 0.05 | 10 | 0.4013 | **0.4003** [0.3981, 0.4024] |"
+    - "| 0.01 | 10 | 0.0956 | **0.09595** [0.09467, 0.09725] |"
+    - "| 0.01 | 100 | 0.634 | **0.6331** [0.631, 0.6352] |"
+    - "detection was 0.408 [0.3779, 0.4388] against 0.4013"
+    - "p = 0.05"
+  source_file: labs/07-zero-knowledge/README.md
+  run_date: 2026-12-04
+  valid_until: null
+  owner: fx-117
+  links_to: [cl-lab07-negative-balance]
+  people: []
+  caveat: "Proof of reserves shows liabilities, not that assets are controlled, and says nothing about off-book debts."
+
+- id: cl-lab07-pedersen-trapdoor
+  study: labs/07-zero-knowledge
+  type: quant
+  region: global
+  topic: commitments
+  hypothesis: Whoever knows log_G(H) can open one Pedersen commitment to any value, so H must be generated with no known discrete log.
+  verdict: supported
+  finding: Knowing the trapdoor t with H = tG, the committer opened one commitment to a different value; hashing to H removes the trapdoor.
+  key_stats:
+    - "openings per commitment with the trapdoor: any value"
+    - "defence: H made by hashing a fixed tag"
+  confidence: null
+  numbers: []
+  source_file: labs/07-zero-knowledge/README.md
+  run_date: 2026-12-04
+  valid_until: null
+  owner: fx-117
+  links_to: [cl-lab07-quantum-flip]
+  people: []
+
+- id: cl-lab07-quantum-flip
+  study: labs/07-zero-knowledge
+  type: quant
+  region: global
+  topic: commitments
+  hypothesis: Pedersen commitments are perfectly hiding but only computationally binding, so a discrete-log solver breaks binding; Lab 1's hash commitments are the reverse.
+  verdict: supported
+  finding: On a 24-bit toy curve, solving log_G(H) with baby-step giant-step let one commitment open to two values; Shor would do this at full size.
+  key_stats:
+    - "openings per message on a 10-bit curve: exactly one"
+    - "discrete-log solver: BSGS standing in for Shor"
+  confidence: null
+  numbers:
+    - "On a 24-bit toy curve, Lab 4's BSGS finds t = log_G(H)"
+    - "on a 10-bit curve every message has exactly one opening r"
+  source_file: labs/07-zero-knowledge/README.md
+  run_date: 2026-12-04
+  valid_until: null
+  owner: fx-117
+  links_to: [cl-lab07-pedersen-trapdoor, cl-lab01-unsalted-commit, cl-lab06-margins]
+  people: []
+
+- id: cl-lab07-weak-fiat-shamir
+  study: labs/07-zero-knowledge
+  type: quant
+  region: global
+  topic: zero-knowledge
+  hypothesis: If the Fiat-Shamir challenge hashes only R and not the statement X, a forger can prove knowledge of a secret nobody knows.
+  verdict: supported
+  finding: With the challenge hashing only R, a forged proof verified for a key whose secret nobody knows; hashing the statement made the verifier reject it.
+  key_stats:
+    - "weak Fiat-Shamir: forgery accepted"
+    - "strong Fiat-Shamir: forgery rejected"
+    - "real-world survey: 36 weak implementations across 12 proof systems"
+  confidence: null
+  numbers:
+    - "found 36 weak Fiat-Shamir implementations\naffecting 12 proof systems"
+  source_file: labs/07-zero-knowledge/README.md
+  run_date: 2026-12-04
+  valid_until: null
+  owner: fx-117
+  links_to: [cl-lab03-bip340-vectors]
+  people: []
+
+- id: cl-lab07-negative-balance
+  study: labs/07-zero-knowledge
+  type: quant
+  region: global
+  topic: zero-knowledge
+  hypothesis: A Merkle sum tree that accepts negative leaves lets an exchange cut its reported liabilities while every real customer's inclusion proof still verifies.
+  verdict: supported
+  finding: A fake account at -10,000 cut reported liabilities by 10,000 and passed every naive check; strict path checks caught it for 3 of 7 customers.
+  key_stats:
+    - "liabilities hidden: 10,000"
+    - "strict checks that caught it: 3 of 7"
+  confidence: null
+  numbers:
+    - "A fake account with a balance of -10,000 cuts reported liabilities by 10,000"
+    - "with strict checks 3 of 7 customers catch it"
+  source_file: labs/07-zero-knowledge/README.md
+  run_date: 2026-12-04
+  valid_until: null
+  owner: fx-117
+  links_to: [cl-lab07-reserves-audit, cl-lab01-merkle-duplicate-root]
+  people: []
+  caveat: "No range proofs here; real systems prove non-negative balances privately with Pedersen commitments plus range proofs."
+```

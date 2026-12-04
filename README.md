@@ -28,7 +28,7 @@ fits, opens up a study.
 | 4 | Small-curve breaking | baby-step giant-step and Pollard rho on 20-50 bit curves | classical attack-cost model | security-margin study | **done** |
 | 5 | Bitcoin mechanics | script types, public-key exposure, block-time and difficulty simulators | script classifier, block-time model | quantum-exposed BTC supply | **done** |
 | 6 | Quantum cost models | Shor resource calculator, Grover vs ASIC hashrate, tiny period-finding sim | attack-cost and timing calculator | time-to-break scenarios by chain | **done** |
-| 7 | Commitments and zero-knowledge | Pedersen, Schnorr identification, Fiat-Shamir, Shamir secret sharing | Fiat-Shamir seeded RNG | proof of reserves | planned |
+| 7 | Commitments and zero-knowledge | Pedersen, Schnorr identification, Fiat-Shamir, Shamir secret sharing | Fiat-Shamir seeded RNG | proof of reserves | **done** |
 | 8 | Post-quantum | Lamport, Merkle signatures, toy LWE | signature size and throughput model | block-space cost of migrating Bitcoin | planned |
 | 9 | Market layer | mempool fee auction, front-running and MEV, commit-reveal auctions | agent-based auction simulator | on-spend fee wars, MEV vs HFT | planned |
 
@@ -91,7 +91,7 @@ machine-readable file, using the same schema and checker as
   section, never adds a second one;
 - every finding has `owner: fx-117`, `region: global`, and a `topic` of
   `hashing`, `commitments`, `merkle`, `quantum`, `number-theory`,
-  `elliptic-curves` or `bitcoin`;
+  `elliptic-curves`, `bitcoin` or `zero-knowledge`;
 - `finding` is at most 30 words, `key_stats` holds 1-3 speakable stats, and
   every string in `numbers` is copied verbatim from the lab README or
   `out/results.json`, with every number spoken elsewhere present in `numbers`;
