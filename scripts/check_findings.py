@@ -5,7 +5,7 @@ Copied from nigelcc-bit/useless-data scripts/check_findings.py, with the same
 schema. cipher-lab differences: section headings are "## labs/<NN-name>",
 ids start with "cl-", every owner is fx-117, region is global, topic is one of
 hashing / commitments / merkle / quantum / number-theory /
-elliptic-curves, and each finding may carry one
+elliptic-curves / bitcoin, and each finding may carry one
 optional `caveat` (max 20 words; numbers in it must be in `numbers`).
 
 Usage:
@@ -45,7 +45,7 @@ OPTIONAL = ["caveat"]
 ENUMS = {
     "type": {"quant"},
     "region": {"global"},
-    "topic": {"hashing", "commitments", "merkle", "quantum", "number-theory", "elliptic-curves"},
+    "topic": {"hashing", "commitments", "merkle", "quantum", "number-theory", "elliptic-curves", "bitcoin"},
     "verdict": {"supported", "killed", "weak", "prior-only", "inconclusive", "interim"},
 }
 OWNER_RE = re.compile(r"^(?:fx|cx)-\d{3}$")

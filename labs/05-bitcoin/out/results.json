@@ -1,0 +1,185 @@
+{
+  "seed": 20261204,
+  "T_attack_min": 9.0,
+  "race": {
+    "Bitcoin": {
+      "mean_block_min": 10.0,
+      "blocks": 1000000,
+      "observed": 0.407,
+      "ci": [
+        0.406,
+        0.4079
+      ],
+      "predicted": 0.4066,
+      "covered": true
+    },
+    "Litecoin": {
+      "mean_block_min": 2.5,
+      "blocks": 1000000,
+      "observed": 0.0274,
+      "ci": [
+        0.02708,
+        0.02772
+      ],
+      "predicted": 0.02732,
+      "covered": true
+    },
+    "Zcash": {
+      "mean_block_min": 1.25,
+      "blocks": 1000000,
+      "observed": 0.000735,
+      "ci": [
+        0.0006838,
+        0.0007901
+      ],
+      "predicted": 0.0007466,
+      "covered": true
+    },
+    "Dogecoin": {
+      "mean_block_min": 1.0,
+      "blocks": 1000000,
+      "observed": 0.000109,
+      "ci": [
+        9.037e-05,
+        0.0001315
+      ],
+      "predicted": 0.0001234,
+      "covered": true
+    }
+  },
+  "congestion": {
+    "1": {
+      "observed": 0.4067,
+      "ci": [
+        0.4058,
+        0.4077
+      ],
+      "predicted": 0.4066,
+      "covered": true
+    },
+    "2": {
+      "observed": 0.7729,
+      "ci": [
+        0.7721,
+        0.7737
+      ],
+      "predicted": 0.7725,
+      "covered": true
+    },
+    "3": {
+      "observed": 0.9367,
+      "ci": [
+        0.9362,
+        0.9372
+      ],
+      "predicted": 0.9371,
+      "covered": true
+    },
+    "4": {
+      "observed": 0.9864,
+      "ci": [
+        0.9861,
+        0.9866
+      ],
+      "predicted": 0.9865,
+      "covered": true
+    },
+    "5": {
+      "observed": 0.9977,
+      "ci": [
+        0.9976,
+        0.9978
+      ],
+      "predicted": 0.9977,
+      "covered": true
+    },
+    "6": {
+      "observed": 0.9997,
+      "ci": [
+        0.9996,
+        0.9997
+      ],
+      "predicted": 0.9997,
+      "covered": true
+    }
+  },
+  "difficulty": {
+    "0.0": {
+      "mean_block_s": 600.596,
+      "ci": [
+        600.592,
+        600.601
+      ],
+      "predicted_exact": 600.596,
+      "predicted_prompt": 599.702,
+      "exact_covered": true,
+      "prompt_covered": false,
+      "blocks": 201398400
+    },
+    "0.02": {
+      "mean_block_s": 588.82,
+      "ci": [
+        588.815,
+        588.825
+      ],
+      "predicted_exact": 588.819,
+      "predicted_prompt": 587.944,
+      "exact_covered": true,
+      "prompt_covered": false,
+      "blocks": 201398400
+    },
+    "0.05": {
+      "mean_block_s": 571.997,
+      "ci": [
+        571.993,
+        572.002
+      ],
+      "predicted_exact": 571.996,
+      "predicted_prompt": 571.145,
+      "exact_covered": true,
+      "prompt_covered": false,
+      "blocks": 201398400
+    },
+    "0.1": {
+      "mean_block_s": 545.995,
+      "ci": [
+        545.99,
+        546.0
+      ],
+      "predicted_exact": 545.996,
+      "predicted_prompt": 545.184,
+      "exact_covered": true,
+      "prompt_covered": false,
+      "blocks": 201398400
+    },
+    "clamp": {
+      "periods": {
+        "198": 620.4,
+        "199": 587.4,
+        "200": 117.1,
+        "201": 468.3,
+        "202": 607.9,
+        "203": 611.2
+      }
+    }
+  },
+  "synthetic_exposure": {
+    "outputs": 200000,
+    "unspent": 187682,
+    "reuse_p": 0.3,
+    "late_p": 0.1,
+    "planted_share": {
+      "structural": 0.156032,
+      "operational": 0.245813,
+      "not_exposed": 0.598156
+    },
+    "recovered_share": {
+      "structural": 0.156032,
+      "operational": 0.245813,
+      "not_exposed": 0.598156
+    },
+    "exact_match": true,
+    "classifier_all_correct": true
+  },
+  "runtime_seconds": 4.1
+}

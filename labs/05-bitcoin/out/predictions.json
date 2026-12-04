@@ -1,0 +1,46 @@
+{
+  "race": {
+    "Bitcoin": 0.40657,
+    "Litecoin": 0.027324,
+    "Zcash": 0.000747,
+    "Dogecoin": 0.000123
+  },
+  "race_rule": "attack succeeds if the next block takes longer than T = 9 min: exp(-T / mean)",
+  "congestion": {
+    "1": 0.40657,
+    "2": 0.772482,
+    "3": 0.937143,
+    "4": 0.986541,
+    "5": 0.997656,
+    "6": 0.999657
+  },
+  "congestion_rule": "Bitcoin, confirmation after k blocks: Erlang survival sum_{i<k} exp(-T/mu) (T/mu)^i / i!",
+  "difficulty": {
+    "prompt_prediction_s": 599.7,
+    "prompt_reasoning": "600 * 2015/2016 (the timespan spans 2015 intervals)",
+    "first_order_from_pow_cpp_s": 600.3,
+    "first_order_reasoning": "at 600 s per block the window measures 2015 * 600 = 1,209,000 s < 1,209,600 s, so Core raises difficulty: blocks settle near 600 * 2016/2015",
+    "exact_s": 600.6,
+    "exact_reasoning": "next mean = 1,209,600 / G with G a sum of 2015 unit exponentials; E[1/G] = 1/2014",
+    "growth": {
+      "0.0": {
+        "prompt": 599.7,
+        "exact": 600.6
+      },
+      "0.02": {
+        "prompt": 587.94,
+        "exact": 588.82
+      },
+      "0.05": {
+        "prompt": 571.15,
+        "exact": 572.0
+      },
+      "0.1": {
+        "prompt": 545.18,
+        "exact": 546.0
+      }
+    },
+    "clamp": "a 5x hashrate jump: that period ~600.6/5 = 120 s; next retarget is clamped at 4x, so the following period ~480 s, then back near 600 s"
+  },
+  "synthetic_exposure": "exposure() recovers the planted structural and operational shares exactly"
+}
