@@ -2,7 +2,7 @@ import cipherlab
 
 
 def test_version():
-    assert cipherlab.__version__ == "0.5.0"
+    assert cipherlab.__version__ == "0.6.0"
 
 
 def test_modmath_import():
@@ -25,3 +25,10 @@ def test_btc_import():
 
     assert btc.classify(bytes.fromhex("0014" + "00" * 20)) == "witness_v0_keyhash"
     assert btc.subsidy(0) == 50 * 100_000_000
+
+
+def test_quantum_import():
+    from cipherlab import quantum
+
+    assert quantum.ecdlp_toffoli(256, 2_100_000, 16) == 64_305_024
+    assert quantum.sim.grover_optimal_iterations(1024) == 25
