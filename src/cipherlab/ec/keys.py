@@ -29,9 +29,15 @@ def keygen(rng=None, curve: Curve = SECP256K1) -> tuple[int, Point]:
 
 
 def sqrt_mod_p(c: int, p: int) -> int:
-    """A square root of c mod p for p = 3 mod 4. Raises ValueError if c is not a square."""
+    """A square root of c mod an odd prime p. Raises ValueError if c is not a square.
+
+    For p = 3 mod 4 (secp256k1) it is c^((p+1)/4); otherwise Tonelli-Shanks
+    (modmath.sqrt_mod, added in Lab 4 for toy curves).
+    """
     if p % 4 != 3:
-        raise ValueError("this square root needs p = 3 mod 4")
+        from cipherlab.modmath.arith import sqrt_mod
+
+        return sqrt_mod(c, p)
     y = pow(c, (p + 1) // 4, p)
     if y * y % p != c % p:
         raise ValueError("not a square mod p")
