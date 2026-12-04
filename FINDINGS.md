@@ -1,6 +1,6 @@
 # Findings: cipher-lab
 
-Last updated: 2026-12-02
+Last updated: 2026-12-04
 
 Nothing here is a trading recommendation. Learning code only; not audited.
 
@@ -957,4 +957,207 @@ Status: complete | Run: 2026-12-02 | Source: labs/04-small-curves/README.md
   links_to: [cl-lab04-secp256k1-extrapolation]
   people: []
   caveat: "The GLV factor is not measured, only the endomorphism behind it is checked."
+```
+
+## labs/05-bitcoin
+
+Status: complete | Run: 2026-12-04 | Source: labs/05-bitcoin/README.md
+
+```yaml
+- id: cl-lab05-race
+  study: labs/05-bitcoin
+  type: quant
+  region: global
+  topic: bitcoin
+  hypothesis: An on-spend attacker who needs T minutes beats the victim's next block with probability exp(-T / mean block time).
+  verdict: supported
+  finding: Over 1,000,000 simulated Bitcoin blocks a 9-minute on-spend attack beat the next block 0.407 of the time, matching the predicted 0.4066.
+  key_stats:
+    - "Bitcoin: 0.407 observed, 0.4066 predicted"
+    - "Litecoin: 0.0274 observed, 0.0273 predicted"
+    - "Dogecoin: 0.000109 observed, 0.000123 predicted"
+  confidence: null
+  numbers:
+    - "| Bitcoin | 10 min | 0.4066 | **0.407** [0.406, 0.4079] |"
+    - "| Litecoin | 2.5 min | 0.0273 | **0.0274** [0.02708, 0.02772] |"
+    - "| Dogecoin | 1 min | 0.000123 | **0.000109** [9.037e-05, 0.0001315] |"
+    - "1,000,000 simulated"
+    - "T = 9 minutes"
+  source_file: labs/05-bitcoin/README.md
+  run_date: 2026-12-04
+  valid_until: null
+  owner: fx-117
+  links_to: [cl-lab05-congestion]
+  people: []
+  caveat: "The race model ignores fee bidding and network propagation."
+
+- id: cl-lab05-congestion
+  study: labs/05-bitcoin
+  type: quant
+  region: global
+  topic: bitcoin
+  hypothesis: If the victim's transaction confirms only after k blocks, the attacker wins when k block times exceed T, given by the Erlang survival function.
+  verdict: supported
+  finding: With two blocks of congestion a 9-minute on-spend attack on Bitcoin succeeded 0.7729 of the time, matching the Erlang 0.7725 and up from 0.4066.
+  key_stats:
+    - "k = 2: 0.7729, 95% CI 0.7721 to 0.7737"
+    - "k = 6: 0.9997"
+  confidence: null
+  numbers:
+    - "| 2 | 0.7725 | **0.7729** [0.7721, 0.7737] |"
+    - "| 6 | 0.9997 | **0.9997** [0.9996, 0.9997] |"
+    - "| k blocks | Predicted (Erlang) | Observed (95% CI) |"
+    - "With two blocks of congestion the success chance on Bitcoin goes from 0.4066"
+    - "T = 9 minutes"
+  source_file: labs/05-bitcoin/README.md
+  run_date: 2026-12-04
+  valid_until: null
+  owner: fx-117
+  links_to: [cl-lab05-race]
+  people: []
+  caveat: "The race model ignores fee bidding and network propagation."
+
+- id: cl-lab05-difficulty
+  study: labs/05-bitcoin
+  type: quant
+  region: global
+  topic: bitcoin
+  hypothesis: Because Bitcoin Core's retarget measures only 2,015 intervals, the mean block time settles at 600 x 2015/2016 = 599.70 seconds with constant hashrate.
+  verdict: killed
+  finding: Simulated retargets settled at 600.596 seconds, not 599.70; the off-by-one makes blocks slower, exactly as 1,209,600 / 2014 predicts.
+  key_stats:
+    - "mean block time 600.596 s, 95% CI 600.592 to 600.601"
+    - "599.70 and 600.30 both fall outside the CI"
+    - "10% growth: 545.995 s observed, 545.996 s predicted"
+  confidence: null
+  numbers:
+    - "| 0% | 599.70 s | 600.596 s | **600.596 s** [600.592, 600.601] |"
+    - "1,209,600 / 2014 = 600.596 s"
+    - "599.70 and 600.30 are outside it"
+    - "| 10% | 545.18 s | 545.996 s | **545.995 s** [545.99, 546.0] |"
+    - "Observed mean block time (95% CI)"
+  source_file: labs/05-bitcoin/README.md
+  run_date: 2026-12-04
+  valid_until: null
+  owner: fx-117
+  links_to: []
+  people: []
+  caveat: "All three predictions were written down before the run; only the exact 600.596 s lies inside the CI."
+
+- id: cl-lab05-synthetic-exposure
+  study: labs/05-bitcoin
+  type: quant
+  region: global
+  topic: bitcoin
+  hypothesis: The exposure rules copied from the useless-data study recover planted structural and operational shares exactly on a ledger where the truth is known.
+  verdict: supported
+  finding: On a synthetic ledger of 200,000 outputs, the exposure rules recovered the planted structural share 0.156032 and operational share 0.245813 exactly.
+  key_stats:
+    - "structural share 0.156032"
+    - "operational share 0.245813, not exposed 0.598156"
+  confidence: null
+  numbers:
+    - "200,000 outputs"
+    - "structural 0.156032"
+    - "operational 0.245813, not exposed 0.598156"
+  source_file: labs/05-bitcoin/README.md
+  run_date: 2026-12-04
+  valid_until: null
+  owner: fx-117
+  links_to: [cl-lab05-p2pk-supply]
+  people: []
+  caveat: "No real chain data; the real measurement needs BigQuery and is the useless-data study's job."
+
+- id: cl-lab05-vectors
+  study: labs/05-bitcoin
+  type: quant
+  region: global
+  topic: bitcoin
+  hypothesis: The address code reproduces every official BIP-173, BIP-350 and BIP-341 test vector, including every expected failure.
+  verdict: supported
+  finding: All official vectors passed, including 7 of 7 BIP-341 Taproot cases and every valid and invalid BIP-173 and BIP-350 checksum and address vector.
+  key_stats:
+    - "BIP-341 Taproot cases: 7 of 7"
+    - "BIP-350 addresses: 8 of 8 valid, 15 of 15 invalid rejected"
+    - "RIPEMD-160: 9 of 9 Bitcoin Core vectors"
+  confidence: null
+  numbers:
+    - "| BIP-341 wallet vectors (`scriptPubKey` cases) | 7 of 7: leaf hashes"
+    - "| BIP-350 SegWit addresses | 8 of 8 valid, 15 of 15 invalid rejected |"
+    - "| BIP-173 Bech32 checksum vectors | 7 of 7 valid decode, 12 of 12 invalid rejected |"
+    - "| RIPEMD-160 | 9 of 9 vectors"
+    - "The 3 v1+ addresses use Bech32 and are rejected under BIP-350"
+  source_file: labs/05-bitcoin/README.md
+  run_date: 2026-12-04
+  valid_until: null
+  owner: fx-117
+  links_to: [cl-lab03-bip340-vectors]
+  people: []
+  caveat: "BIP-173's 3 v1+ examples are rejected under BIP-350, which moved them to Bech32m."
+
+- id: cl-lab05-genesis-p2pk
+  study: labs/05-bitcoin
+  type: quant
+  region: global
+  topic: bitcoin
+  hypothesis: The genesis block, rebuilt from Bitcoin Core's source, hashes to the known block hash, and its coinbase output is P2PK, so its public key is exposed by design.
+  verdict: supported
+  finding: Rebuilt from Bitcoin Core's source, the genesis block hashes correctly and its coinbase output is P2PK, so its public key has been exposed since 2009.
+  key_stats:
+    - "output type: pubkey (P2PK)"
+    - "header hash 000000000019d6689c085ae165831e934ff763ae46a2a6c172b3f1b60a8ce26f"
+  confidence: null
+  numbers:
+    - "000000000019d6689c085ae165831e934ff763ae46a2a6c172b3f1b60a8ce26f"
+    - "since 3 January 2009"
+  source_file: labs/05-bitcoin/README.md
+  run_date: 2026-12-04
+  valid_until: null
+  owner: fx-117
+  links_to: [cl-lab05-p2pk-supply, cl-lab03-pubkey-recovery]
+  people: []
+
+- id: cl-lab05-supply-cap
+  study: labs/05-bitcoin
+  type: quant
+  region: global
+  topic: bitcoin
+  hypothesis: Bitcoin Core's subsidy rule, 50 BTC halved by integer right shift every 210,000 blocks, sums to 2,099,999,997,690,000 satoshis.
+  verdict: supported
+  finding: Core's subsidy rule sums to exactly 2,099,999,997,690,000 satoshis, and the supply issued to height 974,043 matches the useless-data study.
+  key_stats:
+    - "cap 2,099,999,997,690,000 satoshis"
+    - "issued to height 974,043: 20,106,387.50 BTC"
+  confidence: null
+  numbers:
+    - "| Supply cap | 2,099,999,997,690,000 satoshis, from Core's `GetBlockSubsidy` right shifts; issued supply to height 974,043 = 20,106,387.50 BTC, matching the useless-data study |"
+  source_file: labs/05-bitcoin/README.md
+  run_date: 2026-12-04
+  valid_until: null
+  owner: fx-117
+  links_to: []
+  people: []
+
+- id: cl-lab05-p2pk-supply
+  study: labs/05-bitcoin
+  type: quant
+  region: global
+  topic: bitcoin
+  hypothesis: About 1.7M BTC sits in P2PK outputs, whose public keys are on-chain by design.
+  verdict: prior-only
+  finding: The useless-data study measured 1,714,619 BTC in P2PK outputs on 2026-10-31, consistent with the whitepaper's about 1.7M BTC; quoted here, not measured by this lab.
+  key_stats:
+    - "P2PK on 2026-10-31: 1,714,619 BTC"
+    - "whitepaper figure: about 1.7M BTC"
+  confidence: null
+  numbers:
+    - "**1,714,619 BTC** on 2026-10-31"
+    - "about 1.7M BTC in P2PK"
+  source_file: labs/05-bitcoin/README.md
+  run_date: 2026-12-04
+  valid_until: null
+  owner: fx-117
+  links_to: [cl-lab05-genesis-p2pk]
+  people: []
+  caveat: "No real chain data here; the figure is the useless-data study's measurement."
 ```

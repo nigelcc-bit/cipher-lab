@@ -2,7 +2,7 @@ import cipherlab
 
 
 def test_version():
-    assert cipherlab.__version__ == "0.4.0"
+    assert cipherlab.__version__ == "0.5.0"
 
 
 def test_modmath_import():
@@ -18,3 +18,10 @@ def test_ec_import():
     G = ec.SECP256K1.generator
     assert ec.decode_point(ec.encode_point(G)) == G
     assert ec.schnorr.verify(ec.schnorr.pubkey(3), b"", ec.schnorr.sign(3, b"", bytes(32)))
+
+
+def test_btc_import():
+    from cipherlab import btc
+
+    assert btc.classify(bytes.fromhex("0014" + "00" * 20)) == "witness_v0_keyhash"
+    assert btc.subsidy(0) == 50 * 100_000_000
