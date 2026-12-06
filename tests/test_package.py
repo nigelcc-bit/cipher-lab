@@ -2,7 +2,7 @@ import cipherlab
 
 
 def test_version():
-    assert cipherlab.__version__ == "0.7.0"
+    assert cipherlab.__version__ == "0.8.0"
 
 
 def test_modmath_import():
@@ -39,3 +39,10 @@ def test_zk_import():
 
     assert zk.shamir.combine(zk.shamir.split(7, 2, 3, 257), 257) == 7
     assert zk.costs.tests_needed(0.01, 128) == 8828
+
+
+def test_pq_import():
+    from cipherlab import pq
+
+    assert pq.costs.xmss_sig_bytes(10) == 2500
+    assert pq.costs.migration_tx_vbytes(64) == 111

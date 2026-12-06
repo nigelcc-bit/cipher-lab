@@ -303,14 +303,14 @@ def test_region_must_be_global(tmp_path):
     assert any("region" in e for e in errors)
 
 
-@pytest.mark.parametrize("topic", ["hashing", "commitments", "merkle", "quantum", "number-theory", "elliptic-curves", "bitcoin", "zero-knowledge"])
+@pytest.mark.parametrize("topic", ["hashing", "commitments", "merkle", "quantum", "number-theory", "elliptic-curves", "bitcoin", "zero-knowledge", "post-quantum"])
 def test_allowed_topics_pass(tmp_path, topic):
     root = make_repo(tmp_path, section("01-alpha", finding(topic=topic)))
     errors, _ = run(root)
     assert errors == []
 
 
-@pytest.mark.parametrize("topic", ["rates", "methods", "Hashing", "number_theory", "number theory", "elliptic_curves", "ec", "Bitcoin", "btc", "zk", "zero_knowledge"])
+@pytest.mark.parametrize("topic", ["rates", "methods", "Hashing", "number_theory", "number theory", "elliptic_curves", "ec", "Bitcoin", "btc", "zk", "zero_knowledge", "pq", "post_quantum"])
 def test_other_topics_fail(tmp_path, topic):
     root = make_repo(tmp_path, section("01-alpha", finding(topic=topic)))
     errors, _ = run(root)

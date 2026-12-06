@@ -1,6 +1,6 @@
 # Findings: cipher-lab
 
-Last updated: 2026-12-04
+Last updated: 2026-12-06
 
 Nothing here is a trading recommendation. Learning code only; not audited.
 
@@ -1602,4 +1602,285 @@ Status: complete | Run: 2026-12-04 | Source: labs/07-zero-knowledge/README.md
   links_to: [cl-lab07-reserves-audit, cl-lab01-merkle-duplicate-root]
   people: []
   caveat: "No range proofs here; real systems prove non-negative balances privately with Pedersen commitments plus range proofs."
+```
+
+## labs/08-post-quantum
+
+Status: complete | Run: 2026-12-06 | Source: labs/08-post-quantum/README.md
+
+```yaml
+- id: cl-lab08-sizes
+  study: labs/08-post-quantum
+  type: quant
+  region: global
+  topic: post-quantum
+  hypothesis: The built hash-based signatures have exactly the sizes the formulas predict, including the XMSS-style signature at h = 10 and w = 16.
+  verdict: supported
+  finding: Every built signature matched its formula exactly; Lamport is 8,192 bytes, WOTS with w = 16 is 2,144, and the XMSS-style signature is 2,500.
+  key_stats:
+    - "Lamport signature 8,192 bytes, public key 16,384"
+    - "WOTS: 4,256 bytes at w = 4, 2,144 at w = 16, 1,088 at w = 256"
+    - "XMSS-style, h = 10: 2,500 bytes"
+  confidence: null
+  numbers:
+    - "| Lamport signature / public key | 8,192 / 16,384 | **8,192 / 16,384** |"
+    - "| WOTS w = 4 | 133 chains, 4,256 | **133, 4,256** |"
+    - "| WOTS w = 16 | 67 chains, 2,144 | **67, 2,144** |"
+    - "| WOTS w = 256 | 34 chains, 1,088 | **34, 1,088** |"
+    - "| XMSS-style, h = 10, w = 16 | 2,500 | **2,500** (key generation: 1,029,120 hashes) |"
+    - "not RFC 8391 byte-compatible"
+  source_file: labs/08-post-quantum/README.md
+  run_date: 2026-12-06
+  valid_until: null
+  owner: fx-117
+  links_to: [cl-lab01-merkle-duplicate-root]
+  people: []
+  caveat: "WOTS+-style only, not RFC 8391 byte-compatible; same sizes, different bytes."
+
+- id: cl-lab08-standard-sizes
+  study: labs/08-post-quantum
+  type: quant
+  region: global
+  topic: post-quantum
+  hypothesis: Standardised post-quantum signatures are far larger than Bitcoin's 64-byte Schnorr signatures.
+  verdict: prior-only
+  finding: Quoted from the standards, not implemented; ML-DSA-44 signs with 2420 bytes and SLH-DSA-SHA2-128s with 7856, against 64 for BIP-340 Schnorr.
+  key_stats:
+    - "ML-DSA-44: public key 1312, signature 2420 (FIPS 204)"
+    - "SLH-DSA-SHA2-128s: public key 32, signature 7856 (FIPS 205)"
+    - "Schnorr BIP-340: public key 32, signature 64"
+  confidence: null
+  numbers:
+    - "| ML-DSA-44 | 1312 | 2420 | FIPS 204 |"
+    - "| SLH-DSA-SHA2-128s | 32 | 7856 | FIPS 205 |"
+    - "| Schnorr (BIP-340) | 32 | 64 | Lab 3 |"
+  source_file: labs/08-post-quantum/README.md
+  run_date: 2026-12-06
+  valid_until: null
+  owner: fx-117
+  links_to: [cl-lab03-bip340-vectors]
+  people: []
+  caveat: "No ML-DSA, SLH-DSA or Falcon implementation; sizes are quoted only."
+
+- id: cl-lab08-winternitz
+  study: labs/08-post-quantum
+  type: quant
+  region: global
+  topic: post-quantum
+  hypothesis: A WOTS key costs len times (w - 1) hashes to make, sign plus verify costs the same, and signing alone costs about half.
+  verdict: supported
+  finding: Key generation and sign plus verify matched the formula exactly for every w; raising w from 4 to 256 shrank signatures about 4x and multiplied hashing about 22x.
+  key_stats:
+    - "w = 16: 1,005 hashes for key generation and for sign plus verify"
+    - "w = 256: 8,670 hashes, signature 1,088 bytes"
+    - "signing alone: share 0.5026 of chain work at w = 16"
+  confidence: null
+  numbers:
+    - "| 4 | 4,256 | **399** (399) | **399** every time | 198.8 (share 0.4982) |"
+    - "| 16 | 2,144 | **1,005** (1,005) | **1,005** every time | 505.1 (share 0.5026) |"
+    - "| 256 | 1,088 | **8,670** (8,670) | **8,670** every time | 4211.0 (share 0.4857) |"
+    - "Going from w = 4 to w = 256 shrinks the signature about 4x and multiplies\nthe hashing about 22x."
+  source_file: labs/08-post-quantum/README.md
+  run_date: 2026-12-06
+  valid_until: null
+  owner: fx-117
+  links_to: []
+  people: []
+  caveat: "Signing is below half at w = 256, share 0.4857, because checksum digits are not uniform."
+
+- id: cl-lab08-lwe-failure
+  study: labs/08-post-quantum
+  type: quant
+  region: global
+  topic: post-quantum
+  hypothesis: The toy LWE decryption-failure rate equals the exact rate from convolving the noise distribution.
+  verdict: supported
+  finding: All three noise widths matched the exact prediction; at B = 16 decryption failed 0.2329 of the time against a predicted 0.2323.
+  key_stats:
+    - "B = 8: 0.02105, 95% CI 0.02043 to 0.02169, predicted 0.02055"
+    - "B = 16: 0.2329, 95% CI 0.2311 to 0.2348, predicted 0.2323"
+    - "B = 4: 2 failures in 200,000"
+  confidence: null
+  numbers:
+    - "| 4 | 1.211e-05 | 2 | **1e-05** [2.742e-06, 3.646e-05] |"
+    - "| 8 | 0.02055 | 4210 | **0.02105** [0.02043, 0.02169] |"
+    - "| 16 | 0.2323 | 46588 | **0.2329** [0.2311, 0.2348] |"
+    - "200,000 encryptions per noise width"
+    - "| Noise B | Predicted | Failures | Observed (95% CI) |"
+    - "n = 16, q = 257, m = 64 samples"
+  source_file: labs/08-post-quantum/README.md
+  run_date: 2026-12-06
+  valid_until: null
+  owner: fx-117
+  links_to: []
+  people: []
+  caveat: "Toy parameters, n = 16 and q = 257; insecure and not ML-DSA."
+
+- id: cl-lab08-lamport-reuse
+  study: labs/08-post-quantum
+  type: quant
+  region: global
+  topic: post-quantum
+  hypothesis: After q signatures with one Lamport key, a fresh random message is forgeable with probability (1 - 2^-q)^256.
+  verdict: supported
+  finding: Forgeable messages appeared at the predicted rates; after 8 signatures 0.3685 of random messages could be forged, against 0.3672 predicted.
+  key_stats:
+    - "6 signatures: 0.01737, predicted 0.01775"
+    - "8 signatures: 0.3685, predicted 0.3672"
+    - "10 signatures: 0.7787, predicted 0.7787"
+  confidence: null
+  numbers:
+    - "(1 - 2^-q)^256"
+    - "| 6 | 0.01775 | **0.01737** [0.01658, 0.0182] |"
+    - "| 8 | 0.3672 | **0.3685** [0.3655, 0.3715] |"
+    - "| 10 | 0.7787 | **0.7787** [0.7761, 0.7812] |"
+  source_file: labs/08-post-quantum/README.md
+  run_date: 2026-12-06
+  valid_until: null
+  owner: fx-117
+  links_to: []
+  people: []
+
+- id: cl-lab08-wots-reuse
+  study: labs/08-post-quantum
+  type: quant
+  region: global
+  topic: post-quantum
+  hypothesis: After a WOTS key with w = 16 signs several messages, the checksum keeps forgery far rarer than it would be without a checksum.
+  verdict: killed
+  finding: The checksum barely helped; after 4 signatures 93 of 20,000,000 random targets were forgeable with it, against 122 without, and none after 2.
+  key_stats:
+    - "2 signatures: 0 of 20,000,000"
+    - "4 signatures: 4.65e-06, 95% CI 3.796e-06 to 5.696e-06"
+    - "16 signatures: 0.1133"
+  confidence: null
+  numbers:
+    - "| 2 | **0** of 20,000,000 [0, 1.921e-07] | 0 | 9.495e-11 |"
+    - "| 4 | **93** of 20,000,000: 4.65e-06 [3.796e-06, 5.696e-06] | 6.1e-06 | 6.596e-06 |"
+    - "| 16 (context) | 0.1133 [0.1119, 0.1147] | 0.1187 | 0.119 |"
+    - "(93 against 122)"
+    - "| Signatures q | With checksum (95% CI) | Without checksum | Predicted without checksum |"
+  source_file: labs/08-post-quantum/README.md
+  run_date: 2026-12-06
+  valid_until: null
+  owner: fx-117
+  links_to: [cl-lab08-wots-checksum]
+  people: []
+  caveat: "No closed form for the checksum case, so no exact prediction was made."
+
+- id: cl-lab08-migration
+  study: labs/08-post-quantum
+  type: quant
+  region: global
+  topic: post-quantum
+  hypothesis: Migrating Bitcoin UTXOs to post-quantum keys takes far longer than with Schnorr-sized spends, because the signatures use far more block space.
+  verdict: prior-only
+  finding: In the model, 100M UTXOs at full block space take 77.1 days with Schnorr, 714.8 with ML-DSA-44 and 1,435.9 with SLH-DSA-SHA2-128s.
+  key_stats:
+    - "migration transaction: 111 vbytes Schnorr, 1029.25 ML-DSA-44, 2067.75 SLH-DSA-SHA2-128s"
+    - "100M UTXOs at 25% of block space: 2,859.0 days with ML-DSA-44"
+  confidence: null
+  numbers:
+    - "| Schnorr (Taproot key path) | 64 + none | 444 | **111** |"
+    - "| ML-DSA-44 | 2420 + 1312 | 4117 | **1029.25** |"
+    - "| SLH-DSA-SHA2-128s | 7856 + 32 | 8271 | **2067.75** |"
+    - "| ML-DSA-44 | 357.4 | 714.8 | 1,429.5 | **714.8** | 1,429.5 | 2,859.0 | 1,429.5 | 2,859.0 | 5,718.1 |"
+    - "Schnorr-sized transactions at 100M UTXOs and 100%\nof block space take 77.1 days"
+    - "SLH-DSA-SHA2-128s 1,435.9 days"
+    - "| 100M, 100% | 100M, 50% | 100M, 25% |"
+  source_file: labs/08-post-quantum/README.md
+  run_date: 2026-12-06
+  valid_until: null
+  owner: fx-117
+  links_to: [cl-lab06-quantum-race]
+  people: []
+  caveat: "Model ignores fees, mempool, batching and aggregation; UTXO counts are scenarios."
+
+- id: cl-lab08-lamport-lesson
+  study: labs/08-post-quantum
+  type: quant
+  region: global
+  topic: post-quantum
+  hypothesis: A Lamport key that signs several messages lets a forger sign a new message from the revealed secrets.
+  verdict: supported
+  finding: After 10 signatures with one key, a covered new message was found and its forged signature verified; with a real key and 8 signatures it worked too.
+  key_stats:
+    - "lesson test: forgery after 10 signatures"
+    - "end to end: 8 signatures, the 8th candidate message was forgeable"
+  confidence: null
+  numbers:
+    - "After 10 signatures with one key"
+    - "End to end with a real key and 8 signatures, the 8th candidate message was\nforgeable"
+  source_file: labs/08-post-quantum/README.md
+  run_date: 2026-12-06
+  valid_until: null
+  owner: fx-117
+  links_to: [cl-lab08-lamport-reuse]
+  people: []
+
+- id: cl-lab08-wots-checksum
+  study: labs/08-post-quantum
+  type: quant
+  region: global
+  topic: post-quantum
+  hypothesis: Without the WOTS checksum one signature lets a forger raise a digit and sign a new message; the checksum blocks it.
+  verdict: supported
+  finding: Without the checksum, one signature was enough to forge a new message; with the checksum the same forgery was impossible.
+  key_stats:
+    - "no checksum: forgery from one signature verifies"
+    - "with checksum: no forgery"
+  confidence: null
+  numbers:
+    - "Without the checksum, one signature lets a forger raise a digit and sign a new message"
+  source_file: labs/08-post-quantum/README.md
+  run_date: 2026-12-06
+  valid_until: null
+  owner: fx-117
+  links_to: [cl-lab08-wots-reuse]
+  people: []
+
+- id: cl-lab08-state-loss
+  study: labs/08-post-quantum
+  type: quant
+  region: global
+  topic: post-quantum
+  hypothesis: A stateful Merkle signer restored from an old backup reuses one-time leaves, which can lead to forgery.
+  verdict: supported
+  finding: The restored signer signed again with leaf 0; restored 8 times, the reused leaf gave a forged Merkle signature that verified.
+  key_stats:
+    - "one restore: leaf 0 used twice"
+    - "8 restores: forged signature verifies"
+  confidence: null
+  numbers:
+    - "Restoring the signer from an old backup signs again with leaf 0; restored 8 times"
+  source_file: labs/08-post-quantum/README.md
+  run_date: 2026-12-06
+  valid_until: null
+  owner: fx-117
+  links_to: [cl-lab08-wots-reuse]
+  people: []
+  caveat: "Stateful risks are real; the defence is careful state handling or stateless SLH-DSA."
+
+- id: cl-lab08-lwe-noise
+  study: labs/08-post-quantum
+  type: quant
+  region: global
+  topic: post-quantum
+  hypothesis: Without noise, Gaussian elimination mod q recovers the LWE secret; with noise it does not.
+  verdict: supported
+  finding: With zero noise, elimination recovered the secret every time; with noise B = 4 it returned a wrong secret for 10 of 10 keys.
+  key_stats:
+    - "zero noise: secret recovered"
+    - "noise B = 4: wrong secret in 10 of 10 keys"
+  confidence: null
+  numbers:
+    - "with noise B = 4 it returns a wrong secret in 10 of 10 keys"
+    - "n = 16, q = 257, m = 64 samples"
+  source_file: labs/08-post-quantum/README.md
+  run_date: 2026-12-06
+  valid_until: null
+  owner: fx-117
+  links_to: [cl-lab08-lwe-failure]
+  people: []
+  caveat: "Toy parameters, n = 16 and q = 257; insecure."
 ```
