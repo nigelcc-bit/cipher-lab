@@ -10,8 +10,16 @@ from math import ceil, floor, log2
 
 from .migration import migration_days, migration_tx_vbytes, migration_tx_weight
 
-__all__ = ["wots_len", "wots_sig_bytes", "xmss_sig_bytes", "lamport_forge_prob",
-           "migration_tx_vbytes", "migration_tx_weight", "migration_days", "PQ_SIZES"]
+__all__ = [
+    "PQ_SIZES",
+    "lamport_forge_prob",
+    "migration_days",
+    "migration_tx_vbytes",
+    "migration_tx_weight",
+    "wots_len",
+    "wots_sig_bytes",
+    "xmss_sig_bytes",
+]
 
 
 def wots_len(n: int = 32, w: int = 16) -> int:

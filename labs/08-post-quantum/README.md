@@ -211,6 +211,11 @@ known here.
   2,000,000 at q = 4; this run measured 93 of 20,000,000, 4.65e-06. The pilot's
   five events are too few to call this a disagreement. No closed form for the
   checksum case was derived, so experiment 5 has no exact prediction.
+- **The checksum prediction was wrong.** `out/predictions.json` expected
+  reuse forgeries with the checksum to be far below the no-checksum figures;
+  they were not (93 against 122 at q = 4). Once several signatures have
+  revealed low digits, the checksum chains are just as exposed as the message
+  chains.
 - **Falcon rows are underestimates**: the public key size could not be
   verified, so it is left out of the witness.
 - **LWE B = 4** saw 2 failures in 200,000 (1e-05 against 1.211e-05); the

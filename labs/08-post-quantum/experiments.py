@@ -22,11 +22,11 @@ from pathlib import Path
 import matplotlib
 
 matplotlib.use("Agg")
-import matplotlib.pyplot as plt  # noqa: E402
-import numpy as np  # noqa: E402
+import matplotlib.pyplot as plt
+import numpy as np
 
-from cipherlab.pq import lwe  # noqa: E402
-from cipherlab.pq.costs import (  # noqa: E402
+from cipherlab.pq import lwe
+from cipherlab.pq.costs import (
     PQ_SIZES,
     lamport_forge_prob,
     migration_days,
@@ -36,8 +36,8 @@ from cipherlab.pq.costs import (  # noqa: E402
     wots_sig_bytes,
     xmss_sig_bytes,
 )
-from cipherlab.pq.merkle_sig import MerkleSigner, verify  # noqa: E402
-from cipherlab.pq.ots import (  # noqa: E402
+from cipherlab.pq.merkle_sig import MerkleSigner, verify
+from cipherlab.pq.ots import (
     HashCounter,
     lamport_keygen,
     lamport_sign,

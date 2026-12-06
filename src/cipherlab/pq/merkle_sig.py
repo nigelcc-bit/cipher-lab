@@ -25,7 +25,13 @@ from dataclasses import dataclass
 
 from cipherlab.hashing.merkle import MerkleTree
 
-from .ots import HashCounter, wots_compress_public, wots_keygen, wots_public_from_sig, wots_sign
+from .ots import (
+    HashCounter,
+    wots_compress_public,
+    wots_keygen,
+    wots_public_from_sig,
+    wots_sign,
+)
 
 
 def _digest(r: bytes, root: bytes, index: int, message: bytes) -> bytes:
