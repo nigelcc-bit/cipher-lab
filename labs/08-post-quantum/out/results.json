@@ -1,0 +1,638 @@
+{
+  "seed": 20261206,
+  "sizes": {
+    "lamport": {
+      "sig": 8192,
+      "pk": 16384
+    },
+    "wots": {
+      "4": {
+        "chains": 133,
+        "sig": 4256
+      },
+      "16": {
+        "chains": 67,
+        "sig": 2144
+      },
+      "256": {
+        "chains": 34,
+        "sig": 1088
+      }
+    },
+    "xmss_h10_w16": 2500,
+    "xmss_h10_keygen_hashes": 1029120,
+    "xmss_h10_keygen_seconds": 0.6,
+    "migration": {
+      "Schnorr (Taproot key path)": {
+        "weight": 444,
+        "vbytes": 111.0,
+        "vsize_ceil": 111
+      },
+      "Falcon, signature only": {
+        "weight": 1662,
+        "vbytes": 415.5,
+        "vsize_ceil": 416
+      },
+      "ML-DSA-44": {
+        "weight": 4117,
+        "vbytes": 1029.25,
+        "vsize_ceil": 1030
+      },
+      "ML-DSA-65": {
+        "weight": 5646,
+        "vbytes": 1411.5,
+        "vsize_ceil": 1412
+      },
+      "SLH-DSA-SHA2-128s": {
+        "weight": 8271,
+        "vbytes": 2067.75,
+        "vsize_ceil": 2068
+      }
+    },
+    "standard_sizes": {
+      "ML-DSA-44": {
+        "pk": 1312,
+        "sig": 2420,
+        "source": "FIPS 204"
+      },
+      "ML-DSA-65": {
+        "pk": 1952,
+        "sig": 3309,
+        "source": "FIPS 204"
+      },
+      "ML-DSA-87": {
+        "pk": 2592,
+        "sig": 4627,
+        "source": "FIPS 204"
+      },
+      "SLH-DSA-SHA2-128s": {
+        "pk": 32,
+        "sig": 7856,
+        "source": "FIPS 205"
+      },
+      "SLH-DSA-SHA2-128f": {
+        "pk": 32,
+        "sig": 17088,
+        "source": "FIPS 205"
+      },
+      "Falcon (Algorand)": {
+        "pk": null,
+        "sig": 1280,
+        "source": "whitepaper text, about 1280 bytes; public key not verified, left out"
+      },
+      "ECDSA (Bitcoin)": {
+        "pk": 33,
+        "sig": [
+          64,
+          73
+        ],
+        "source": "whitepaper; Lab 3 measured 70-71 byte DER without sighash"
+      },
+      "Schnorr (BIP-340)": {
+        "pk": 32,
+        "sig": 64,
+        "source": "BIP-340, Lab 3"
+      },
+      "XMSS-SHA2_10_256": {
+        "pk": null,
+        "sig": 2500,
+        "source": "RFC 8391 layout 4 + 32 + 2144 + 320 (this lab's scheme matches the size)"
+      }
+    }
+  },
+  "winternitz": {
+    "4": {
+      "sig_bytes": 4256,
+      "keygen": [
+        399
+      ],
+      "sign_plus_verify": [
+        399
+      ],
+      "sign_mean": 198.8,
+      "sign_message_digits_mean": 191.7,
+      "verify_mean": 200.2,
+      "signatures": 200,
+      "sign_share_of_chain_work": 0.4982
+    },
+    "16": {
+      "sig_bytes": 2144,
+      "keygen": [
+        1005
+      ],
+      "sign_plus_verify": [
+        1005
+      ],
+      "sign_mean": 505.1,
+      "sign_message_digits_mean": 485.3,
+      "verify_mean": 499.9,
+      "signatures": 200,
+      "sign_share_of_chain_work": 0.5026
+    },
+    "256": {
+      "sig_bytes": 1088,
+      "keygen": [
+        8670
+      ],
+      "sign_plus_verify": [
+        8670
+      ],
+      "sign_mean": 4211.0,
+      "sign_message_digits_mean": 4065.0,
+      "verify_mean": 4459.0,
+      "signatures": 200,
+      "sign_share_of_chain_work": 0.4857
+    },
+    "lamport": {
+      "sig_bytes": 8192,
+      "keygen": 512,
+      "sign": 0,
+      "verify": 256,
+      "note": "plus one message hash in sign and verify, not counted"
+    }
+  },
+  "lwe": {
+    "params": {
+      "n": 16,
+      "q": 257,
+      "m": 64
+    },
+    "B=4": {
+      "predicted": 1.211e-05,
+      "failures": 2,
+      "trials": 200000,
+      "rate": 1e-05,
+      "ci95": [
+        2.742e-06,
+        3.646e-05
+      ],
+      "predicted_in_ci": true
+    },
+    "B=8": {
+      "predicted": 0.02055,
+      "failures": 4210,
+      "trials": 200000,
+      "rate": 0.02105,
+      "ci95": [
+        0.02043,
+        0.02169
+      ],
+      "predicted_in_ci": true
+    },
+    "B=16": {
+      "predicted": 0.2323,
+      "failures": 46588,
+      "trials": 200000,
+      "rate": 0.2329,
+      "ci95": [
+        0.2311,
+        0.2348
+      ],
+      "predicted_in_ci": true
+    }
+  },
+  "lamport_reuse": {
+    "q=4": {
+      "predicted": 6.678e-08,
+      "note": "computed only"
+    },
+    "q=6": {
+      "predicted": 0.01775,
+      "forgeable": 1737,
+      "trials": 100000,
+      "rate": 0.01737,
+      "ci95": [
+        0.01658,
+        0.0182
+      ],
+      "predicted_in_ci": true
+    },
+    "q=8": {
+      "predicted": 0.3672,
+      "forgeable": 36848,
+      "trials": 100000,
+      "rate": 0.3685,
+      "ci95": [
+        0.3655,
+        0.3715
+      ],
+      "predicted_in_ci": true
+    },
+    "q=10": {
+      "predicted": 0.7787,
+      "forgeable": 77868,
+      "trials": 100000,
+      "rate": 0.7787,
+      "ci95": [
+        0.7761,
+        0.7812
+      ],
+      "predicted_in_ci": true
+    },
+    "end_to_end_q8": {
+      "candidates_tried": 8,
+      "forgery_verifies": true
+    }
+  },
+  "wots_reuse": {
+    "q=2": {
+      "trials": 20000000,
+      "with_checksum": 0,
+      "rate": 0.0,
+      "ci95": [
+        0.0,
+        1.921e-07
+      ],
+      "no_checksum": 0,
+      "no_checksum_rate": 0.0,
+      "no_checksum_ci95": [
+        0.0,
+        1.921e-07
+      ],
+      "no_checksum_predicted": 9.495e-11,
+      "no_checksum_predicted_in_ci": true,
+      "role": "main"
+    },
+    "q=4": {
+      "trials": 20000000,
+      "with_checksum": 93,
+      "rate": 4.65e-06,
+      "ci95": [
+        3.796e-06,
+        5.696e-06
+      ],
+      "no_checksum": 122,
+      "no_checksum_rate": 6.1e-06,
+      "no_checksum_ci95": [
+        5.109e-06,
+        7.283e-06
+      ],
+      "no_checksum_predicted": 6.596e-06,
+      "no_checksum_predicted_in_ci": true,
+      "role": "main"
+    },
+    "q=8": {
+      "trials": 200000,
+      "with_checksum": 754,
+      "rate": 0.00377,
+      "ci95": [
+        0.003511,
+        0.004048
+      ],
+      "no_checksum": 843,
+      "no_checksum_rate": 0.004215,
+      "no_checksum_ci95": [
+        0.00394,
+        0.004509
+      ],
+      "no_checksum_predicted": 0.004056,
+      "no_checksum_predicted_in_ci": true,
+      "role": "context"
+    },
+    "q=16": {
+      "trials": 200000,
+      "with_checksum": 22665,
+      "rate": 0.1133,
+      "ci95": [
+        0.1119,
+        0.1147
+      ],
+      "no_checksum": 23748,
+      "no_checksum_rate": 0.1187,
+      "no_checksum_ci95": [
+        0.1173,
+        0.1202
+      ],
+      "no_checksum_predicted": 0.119,
+      "no_checksum_predicted_in_ci": true,
+      "role": "context"
+    },
+    "end_to_end": {
+      "q": 8,
+      "attempts": 203,
+      "forgery_verifies": true
+    }
+  },
+  "migration": {
+    "model": "1-in-1-out segwit transaction; days = UTXOs x vbytes / (1,000,000 x share x 144)",
+    "label": "model, not measurement; UTXO counts are scenarios",
+    "rows": [
+      {
+        "scheme": "Schnorr (Taproot key path)",
+        "vbytes": 111.0,
+        "utxos": 50000000,
+        "share": 1.0,
+        "days": 38.5
+      },
+      {
+        "scheme": "Schnorr (Taproot key path)",
+        "vbytes": 111.0,
+        "utxos": 50000000,
+        "share": 0.5,
+        "days": 77.1
+      },
+      {
+        "scheme": "Schnorr (Taproot key path)",
+        "vbytes": 111.0,
+        "utxos": 50000000,
+        "share": 0.25,
+        "days": 154.2
+      },
+      {
+        "scheme": "Schnorr (Taproot key path)",
+        "vbytes": 111.0,
+        "utxos": 100000000,
+        "share": 1.0,
+        "days": 77.1
+      },
+      {
+        "scheme": "Schnorr (Taproot key path)",
+        "vbytes": 111.0,
+        "utxos": 100000000,
+        "share": 0.5,
+        "days": 154.2
+      },
+      {
+        "scheme": "Schnorr (Taproot key path)",
+        "vbytes": 111.0,
+        "utxos": 100000000,
+        "share": 0.25,
+        "days": 308.3
+      },
+      {
+        "scheme": "Schnorr (Taproot key path)",
+        "vbytes": 111.0,
+        "utxos": 200000000,
+        "share": 1.0,
+        "days": 154.2
+      },
+      {
+        "scheme": "Schnorr (Taproot key path)",
+        "vbytes": 111.0,
+        "utxos": 200000000,
+        "share": 0.5,
+        "days": 308.3
+      },
+      {
+        "scheme": "Schnorr (Taproot key path)",
+        "vbytes": 111.0,
+        "utxos": 200000000,
+        "share": 0.25,
+        "days": 616.7
+      },
+      {
+        "scheme": "Falcon, signature only",
+        "vbytes": 415.5,
+        "utxos": 50000000,
+        "share": 1.0,
+        "days": 144.3
+      },
+      {
+        "scheme": "Falcon, signature only",
+        "vbytes": 415.5,
+        "utxos": 50000000,
+        "share": 0.5,
+        "days": 288.5
+      },
+      {
+        "scheme": "Falcon, signature only",
+        "vbytes": 415.5,
+        "utxos": 50000000,
+        "share": 0.25,
+        "days": 577.1
+      },
+      {
+        "scheme": "Falcon, signature only",
+        "vbytes": 415.5,
+        "utxos": 100000000,
+        "share": 1.0,
+        "days": 288.5
+      },
+      {
+        "scheme": "Falcon, signature only",
+        "vbytes": 415.5,
+        "utxos": 100000000,
+        "share": 0.5,
+        "days": 577.1
+      },
+      {
+        "scheme": "Falcon, signature only",
+        "vbytes": 415.5,
+        "utxos": 100000000,
+        "share": 0.25,
+        "days": 1154.2
+      },
+      {
+        "scheme": "Falcon, signature only",
+        "vbytes": 415.5,
+        "utxos": 200000000,
+        "share": 1.0,
+        "days": 577.1
+      },
+      {
+        "scheme": "Falcon, signature only",
+        "vbytes": 415.5,
+        "utxos": 200000000,
+        "share": 0.5,
+        "days": 1154.2
+      },
+      {
+        "scheme": "Falcon, signature only",
+        "vbytes": 415.5,
+        "utxos": 200000000,
+        "share": 0.25,
+        "days": 2308.3
+      },
+      {
+        "scheme": "ML-DSA-44",
+        "vbytes": 1029.25,
+        "utxos": 50000000,
+        "share": 1.0,
+        "days": 357.4
+      },
+      {
+        "scheme": "ML-DSA-44",
+        "vbytes": 1029.25,
+        "utxos": 50000000,
+        "share": 0.5,
+        "days": 714.8
+      },
+      {
+        "scheme": "ML-DSA-44",
+        "vbytes": 1029.25,
+        "utxos": 50000000,
+        "share": 0.25,
+        "days": 1429.5
+      },
+      {
+        "scheme": "ML-DSA-44",
+        "vbytes": 1029.25,
+        "utxos": 100000000,
+        "share": 1.0,
+        "days": 714.8
+      },
+      {
+        "scheme": "ML-DSA-44",
+        "vbytes": 1029.25,
+        "utxos": 100000000,
+        "share": 0.5,
+        "days": 1429.5
+      },
+      {
+        "scheme": "ML-DSA-44",
+        "vbytes": 1029.25,
+        "utxos": 100000000,
+        "share": 0.25,
+        "days": 2859.0
+      },
+      {
+        "scheme": "ML-DSA-44",
+        "vbytes": 1029.25,
+        "utxos": 200000000,
+        "share": 1.0,
+        "days": 1429.5
+      },
+      {
+        "scheme": "ML-DSA-44",
+        "vbytes": 1029.25,
+        "utxos": 200000000,
+        "share": 0.5,
+        "days": 2859.0
+      },
+      {
+        "scheme": "ML-DSA-44",
+        "vbytes": 1029.25,
+        "utxos": 200000000,
+        "share": 0.25,
+        "days": 5718.1
+      },
+      {
+        "scheme": "ML-DSA-65",
+        "vbytes": 1411.5,
+        "utxos": 50000000,
+        "share": 1.0,
+        "days": 490.1
+      },
+      {
+        "scheme": "ML-DSA-65",
+        "vbytes": 1411.5,
+        "utxos": 50000000,
+        "share": 0.5,
+        "days": 980.2
+      },
+      {
+        "scheme": "ML-DSA-65",
+        "vbytes": 1411.5,
+        "utxos": 50000000,
+        "share": 0.25,
+        "days": 1960.4
+      },
+      {
+        "scheme": "ML-DSA-65",
+        "vbytes": 1411.5,
+        "utxos": 100000000,
+        "share": 1.0,
+        "days": 980.2
+      },
+      {
+        "scheme": "ML-DSA-65",
+        "vbytes": 1411.5,
+        "utxos": 100000000,
+        "share": 0.5,
+        "days": 1960.4
+      },
+      {
+        "scheme": "ML-DSA-65",
+        "vbytes": 1411.5,
+        "utxos": 100000000,
+        "share": 0.25,
+        "days": 3920.8
+      },
+      {
+        "scheme": "ML-DSA-65",
+        "vbytes": 1411.5,
+        "utxos": 200000000,
+        "share": 1.0,
+        "days": 1960.4
+      },
+      {
+        "scheme": "ML-DSA-65",
+        "vbytes": 1411.5,
+        "utxos": 200000000,
+        "share": 0.5,
+        "days": 3920.8
+      },
+      {
+        "scheme": "ML-DSA-65",
+        "vbytes": 1411.5,
+        "utxos": 200000000,
+        "share": 0.25,
+        "days": 7841.7
+      },
+      {
+        "scheme": "SLH-DSA-SHA2-128s",
+        "vbytes": 2067.75,
+        "utxos": 50000000,
+        "share": 1.0,
+        "days": 718.0
+      },
+      {
+        "scheme": "SLH-DSA-SHA2-128s",
+        "vbytes": 2067.75,
+        "utxos": 50000000,
+        "share": 0.5,
+        "days": 1435.9
+      },
+      {
+        "scheme": "SLH-DSA-SHA2-128s",
+        "vbytes": 2067.75,
+        "utxos": 50000000,
+        "share": 0.25,
+        "days": 2871.9
+      },
+      {
+        "scheme": "SLH-DSA-SHA2-128s",
+        "vbytes": 2067.75,
+        "utxos": 100000000,
+        "share": 1.0,
+        "days": 1435.9
+      },
+      {
+        "scheme": "SLH-DSA-SHA2-128s",
+        "vbytes": 2067.75,
+        "utxos": 100000000,
+        "share": 0.5,
+        "days": 2871.9
+      },
+      {
+        "scheme": "SLH-DSA-SHA2-128s",
+        "vbytes": 2067.75,
+        "utxos": 100000000,
+        "share": 0.25,
+        "days": 5743.8
+      },
+      {
+        "scheme": "SLH-DSA-SHA2-128s",
+        "vbytes": 2067.75,
+        "utxos": 200000000,
+        "share": 1.0,
+        "days": 2871.9
+      },
+      {
+        "scheme": "SLH-DSA-SHA2-128s",
+        "vbytes": 2067.75,
+        "utxos": 200000000,
+        "share": 0.5,
+        "days": 5743.8
+      },
+      {
+        "scheme": "SLH-DSA-SHA2-128s",
+        "vbytes": 2067.75,
+        "utxos": 200000000,
+        "share": 0.25,
+        "days": 11487.5
+      }
+    ]
+  },
+  "runtime_seconds": 69.8
+}

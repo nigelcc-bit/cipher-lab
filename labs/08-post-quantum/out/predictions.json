@@ -1,0 +1,82 @@
+{
+  "sizes": {
+    "lamport": {
+      "sig": 8192,
+      "pk": 16384
+    },
+    "wots": {
+      "4": {
+        "chains": 133,
+        "sig": 4256
+      },
+      "16": {
+        "chains": 67,
+        "sig": 2144
+      },
+      "256": {
+        "chains": 34,
+        "sig": 1088
+      }
+    },
+    "xmss_h10_w16": 2500,
+    "migration_vbytes": {
+      "Schnorr (Taproot key path)": 111.0,
+      "Falcon, signature only": 415.5,
+      "ML-DSA-44": 1029.25,
+      "ML-DSA-65": 1411.5,
+      "SLH-DSA-SHA2-128s": 2067.75
+    },
+    "prompt_checks": {
+      "taproot": 111,
+      "ml_dsa_44": "about 1029",
+      "slh_dsa_128s": "about 2068"
+    }
+  },
+  "winternitz": {
+    "4": {
+      "keygen": 399,
+      "sign_plus_verify": 399,
+      "sign_mean": "about half: 199.5",
+      "sign_message_digits_mean": 192.0
+    },
+    "16": {
+      "keygen": 1005,
+      "sign_plus_verify": 1005,
+      "sign_mean": "about half: 502.5",
+      "sign_message_digits_mean": 480.0
+    },
+    "256": {
+      "keygen": 8670,
+      "sign_plus_verify": 8670,
+      "sign_mean": "about half: 4335.0",
+      "sign_message_digits_mean": 4080.0
+    }
+  },
+  "lwe": {
+    "params": {
+      "n": 16,
+      "q": 257,
+      "m": 64,
+      "noise": "uniform on [-B, B]"
+    },
+    "B=4": 1.2106552706443112e-05,
+    "B=8": 0.020552219791986917,
+    "B=16": 0.23229671282910952
+  },
+  "lamport_reuse": {
+    "4": 6.678005283720385e-08,
+    "6": 0.017746279621051256,
+    "8": 0.36715975489153624,
+    "10": 0.7787056584873919
+  },
+  "wots_reuse": {
+    "no_checksum_exact": {
+      "2": 9.494854822926918e-11,
+      "4": 6.595849484755154e-06,
+      "8": 0.004055606714741732,
+      "16": 0.11900918406975051
+    },
+    "with_checksum": "no closed form here; a development pilot measured 0 of 2,000,000 at q = 2 and 5 of 2,000,000 at q = 4; expected far below the no-checksum figures"
+  },
+  "migration": "model: days = UTXOs x vbytes / (1,000,000 x share x 144); computed, not simulated"
+}
