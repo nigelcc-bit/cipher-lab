@@ -1,0 +1,1215 @@
+{
+  "seed": 20261210,
+  "packing": {
+    "small": {
+      "mempools": 500,
+      "mean": 0.9993,
+      "min": 0.9953,
+      "p5": 0.9976,
+      "median": 0.9995,
+      "share_at_least_0.99": 1.0,
+      "share_exactly_optimal": 0.326
+    },
+    "large": {
+      "mempools": 500,
+      "mean": 0.9901,
+      "min": 0.814,
+      "p5": 0.9314,
+      "median": 1.0,
+      "share_at_least_0.99": 0.814,
+      "share_exactly_optimal": 0.732
+    }
+  },
+  "waiting_paradox": {
+    "random_moments": {
+      "n": 1000000,
+      "mean_wait_s": 600.6,
+      "ci95": [
+        599.4,
+        601.8
+      ],
+      "mean_block_interval_s": 600.1,
+      "mean_interval_containing_moment_s": 1203.0
+    },
+    "simulator_top_bucket": {
+      "n": 28382,
+      "mean_wait_s": 607.4,
+      "ci95": [
+        600.1,
+        614.6
+      ],
+      "share_mined": 0.9977
+    }
+  },
+  "overload": {
+    "load 0.8": {
+      "arrival_vbps_target": 1333.0,
+      "arrival_vbps_realised": 1333.0,
+      "predicted_slope_vbps": 0.0,
+      "predicted_slope_from_realised_arrivals": 0.0,
+      "fitted_slope_vbps": 1.882,
+      "blocks": 1004,
+      "slope_from_realised_arrivals_and_blocks": 5.737,
+      "mean_block_fill_vb": 793400.0,
+      "final_backlog_vb": 1756000.0,
+      "by_feerate_bucket_sat_per_vb": {
+        "0-1": {
+          "txs": 28580,
+          "share_mined": 0.9837,
+          "mean_wait_s": 11460.0
+        },
+        "1-2": {
+          "txs": 115147,
+          "share_mined": 0.9835,
+          "mean_wait_s": 9458.0
+        },
+        "2-5": {
+          "txs": 506010,
+          "share_mined": 0.9904,
+          "mean_wait_s": 4229.0
+        },
+        "5-10": {
+          "txs": 683046,
+          "share_mined": 0.9979,
+          "mean_wait_s": 1370.0
+        },
+        "10-20": {
+          "txs": 682129,
+          "share_mined": 0.9979,
+          "mean_wait_s": 738.2
+        },
+        "20-50": {
+          "txs": 508585,
+          "share_mined": 0.998,
+          "mean_wait_s": 611.5
+        },
+        "50-100": {
+          "txs": 114877,
+          "share_mined": 0.998,
+          "mean_wait_s": 607.3
+        },
+        "100+": {
+          "txs": 28447,
+          "share_mined": 0.9977,
+          "mean_wait_s": 607.4
+        }
+      }
+    },
+    "load 1.2": {
+      "arrival_vbps_target": 2000.0,
+      "arrival_vbps_realised": 1999.0,
+      "predicted_slope_vbps": 333.3,
+      "predicted_slope_from_realised_arrivals": 332.5,
+      "fitted_slope_vbps": 336.6,
+      "blocks": 1009,
+      "slope_from_realised_arrivals_and_blocks": 320.3,
+      "mean_block_fill_vb": 998300.0,
+      "final_backlog_vb": 191600000.0,
+      "by_feerate_bucket_sat_per_vb": {
+        "0-1": {
+          "txs": 42285,
+          "share_mined": 0.03072,
+          "mean_wait_s": 3637.0
+        },
+        "1-2": {
+          "txs": 171517,
+          "share_mined": 0.0309,
+          "mean_wait_s": 3463.0
+        },
+        "2-5": {
+          "txs": 761589,
+          "share_mined": 0.4538,
+          "mean_wait_s": 69210.0
+        },
+        "5-10": {
+          "txs": 1022457,
+          "share_mined": 0.9839,
+          "mean_wait_s": 6808.0
+        },
+        "10-20": {
+          "txs": 1023334,
+          "share_mined": 0.9995,
+          "mean_wait_s": 1089.0
+        },
+        "20-50": {
+          "txs": 761943,
+          "share_mined": 0.9995,
+          "mean_wait_s": 618.6
+        },
+        "50-100": {
+          "txs": 172178,
+          "share_mined": 0.9995,
+          "mean_wait_s": 592.7
+        },
+        "100+": {
+          "txs": 42513,
+          "share_mined": 0.9996,
+          "mean_wait_s": 591.9
+        }
+      }
+    },
+    "load 1.5": {
+      "arrival_vbps_target": 2500.0,
+      "arrival_vbps_realised": 2497.0,
+      "predicted_slope_vbps": 833.3,
+      "predicted_slope_from_realised_arrivals": 830.5,
+      "fitted_slope_vbps": 922.9,
+      "blocks": 958,
+      "slope_from_realised_arrivals_and_blocks": 903.7,
+      "mean_block_fill_vb": 998000.0,
+      "final_backlog_vb": 539500000.0,
+      "by_feerate_bucket_sat_per_vb": {
+        "0-1": {
+          "txs": 52997,
+          "share_mined": 0.0008114,
+          "mean_wait_s": 215.2
+        },
+        "1-2": {
+          "txs": 215759,
+          "share_mined": 0.0008806,
+          "mean_wait_s": 228.2
+        },
+        "2-5": {
+          "txs": 950815,
+          "share_mined": 0.005026,
+          "mean_wait_s": 3741.0
+        },
+        "5-10": {
+          "txs": 1278060,
+          "share_mined": 0.5397,
+          "mean_wait_s": 109700.0
+        },
+        "10-20": {
+          "txs": 1278057,
+          "share_mined": 0.9982,
+          "mean_wait_s": 3354.0
+        },
+        "20-50": {
+          "txs": 950347,
+          "share_mined": 0.9982,
+          "mean_wait_s": 693.0
+        },
+        "50-100": {
+          "txs": 215529,
+          "share_mined": 0.9981,
+          "mean_wait_s": 622.2
+        },
+        "100+": {
+          "txs": 53389,
+          "share_mined": 0.9983,
+          "mean_wait_s": 620.2
+        }
+      }
+    }
+  },
+  "overload_replications": {
+    "load 1.2": {
+      "runs": 10,
+      "mean_slope_vbps": 328.9,
+      "ci95": [
+        280.3,
+        377.4
+      ],
+      "predicted": 333.3,
+      "in_ci": true,
+      "slope_sd": 67.85,
+      "blocks_min_max": [
+        936,
+        1036
+      ]
+    },
+    "load 1.5": {
+      "runs": 10,
+      "mean_slope_vbps": 810.8,
+      "ci95": [
+        775.6,
+        845.9
+      ],
+      "predicted": 833.3,
+      "in_ci": true,
+      "slope_sd": 49.14,
+      "blocks_min_max": [
+        957,
+        1058
+      ]
+    }
+  },
+  "eip1559": {
+    "base_fee0_gwei": 19.62,
+    "peak_base_fee_gwei": 35.14,
+    "peak_block": 138,
+    "mean_base_fee_gwei_last_25_of_shock": 33.57,
+    "mean_base_fee_gwei_last_50": 19.88,
+    "largest_rise": 0.125,
+    "largest_fall": 0.07,
+    "blocks_at_max_rise": 0,
+    "blocks_to_target_after_shock_start": 20,
+    "blocks_to_target_after_shock_end": 22,
+    "mean_gas_used_over_target": {
+      "before": 0.9977,
+      "shock_first_5": 1.629,
+      "shock_last_25": 0.9968,
+      "after_first_5": 0.6067,
+      "last_50": 1.003
+    }
+  },
+  "sandwich": {
+    "pool": {
+      "x": 1000000.0,
+      "y": 1000000.0,
+      "fee": 0.003
+    },
+    "grid": [
+      {
+        "trade_share": 0.001,
+        "slippage": 0.001,
+        "front_run_x": 0.0,
+        "profit_x": 0.0,
+        "profit_pct_of_trade": 0.0,
+        "victim_loss_y": 0.0,
+        "victim_loss_pct": 0.0,
+        "batch_profit_x_f0003": 0.0,
+        "batch_profit_x_f0": 0.0
+      },
+      {
+        "trade_share": 0.001,
+        "slippage": 0.005,
+        "front_run_x": 0.0,
+        "profit_x": 0.0,
+        "profit_pct_of_trade": 0.0,
+        "victim_loss_y": 0.0,
+        "victim_loss_pct": 0.0,
+        "batch_profit_x_f0003": 0.0,
+        "batch_profit_x_f0": 0.0
+      },
+      {
+        "trade_share": 0.001,
+        "slippage": 0.01,
+        "front_run_x": 0.0,
+        "profit_x": 0.0,
+        "profit_pct_of_trade": 0.0,
+        "victim_loss_y": 0.0,
+        "victim_loss_pct": 0.0,
+        "batch_profit_x_f0003": 0.0,
+        "batch_profit_x_f0": 0.0
+      },
+      {
+        "trade_share": 0.001,
+        "slippage": 0.02,
+        "front_run_x": 0.0,
+        "profit_x": 0.0,
+        "profit_pct_of_trade": 0.0,
+        "victim_loss_y": 0.0,
+        "victim_loss_pct": 0.0,
+        "batch_profit_x_f0003": 0.0,
+        "batch_profit_x_f0": 0.0
+      },
+      {
+        "trade_share": 0.001,
+        "slippage": 0.05,
+        "front_run_x": 0.0,
+        "profit_x": 0.0,
+        "profit_pct_of_trade": 0.0,
+        "victim_loss_y": 0.0,
+        "victim_loss_pct": 0.0,
+        "batch_profit_x_f0003": 0.0,
+        "batch_profit_x_f0": 0.0
+      },
+      {
+        "trade_share": 0.005,
+        "slippage": 0.001,
+        "front_run_x": 502.4,
+        "profit_x": 1.987,
+        "profit_pct_of_trade": 0.03973,
+        "victim_loss_y": 4.96,
+        "victim_loss_pct": 0.1,
+        "batch_profit_x_f0003": -3.016,
+        "batch_profit_x_f0": 0.0
+      },
+      {
+        "trade_share": 0.005,
+        "slippage": 0.005,
+        "front_run_x": 2519.0,
+        "profit_x": 9.918,
+        "profit_pct_of_trade": 0.1984,
+        "victim_loss_y": 24.8,
+        "victim_loss_pct": 0.5,
+        "batch_profit_x_f0003": -15.11,
+        "batch_profit_x_f0": 0.0
+      },
+      {
+        "trade_share": 0.005,
+        "slippage": 0.01,
+        "front_run_x": 5058.0,
+        "profit_x": 19.8,
+        "profit_pct_of_trade": 0.3959,
+        "victim_loss_y": 49.6,
+        "victim_loss_pct": 1.0,
+        "batch_profit_x_f0003": -30.3,
+        "batch_profit_x_f0": 0.0
+      },
+      {
+        "trade_share": 0.005,
+        "slippage": 0.02,
+        "front_run_x": 10190.0,
+        "profit_x": 39.44,
+        "profit_pct_of_trade": 0.7888,
+        "victim_loss_y": 99.21,
+        "victim_loss_pct": 2.0,
+        "batch_profit_x_f0003": -60.91,
+        "batch_profit_x_f0": 0.0
+      },
+      {
+        "trade_share": 0.005,
+        "slippage": 0.05,
+        "front_run_x": 26080.0,
+        "profit_x": 97.42,
+        "profit_pct_of_trade": 1.948,
+        "victim_loss_y": 248.0,
+        "victim_loss_pct": 5.0,
+        "batch_profit_x_f0003": -154.7,
+        "batch_profit_x_f0": 0.0
+      },
+      {
+        "trade_share": 0.01,
+        "slippage": 0.001,
+        "front_run_x": 503.6,
+        "profit_x": 7.024,
+        "profit_pct_of_trade": 0.07024,
+        "victim_loss_y": 9.872,
+        "victim_loss_pct": 0.1,
+        "batch_profit_x_f0003": -3.031,
+        "batch_profit_x_f0": 0.0
+      },
+      {
+        "trade_share": 0.01,
+        "slippage": 0.005,
+        "front_run_x": 2526.0,
+        "profit_x": 35.1,
+        "profit_pct_of_trade": 0.351,
+        "victim_loss_y": 49.36,
+        "victim_loss_pct": 0.5,
+        "batch_profit_x_f0003": -15.19,
+        "batch_profit_x_f0": 0.0
+      },
+      {
+        "trade_share": 0.01,
+        "slippage": 0.01,
+        "front_run_x": 5070.0,
+        "profit_x": 70.16,
+        "profit_pct_of_trade": 0.7016,
+        "victim_loss_y": 98.72,
+        "victim_loss_pct": 1.0,
+        "batch_profit_x_f0003": -30.45,
+        "batch_profit_x_f0": 0.0
+      },
+      {
+        "trade_share": 0.01,
+        "slippage": 0.02,
+        "front_run_x": 10220.0,
+        "profit_x": 140.2,
+        "profit_pct_of_trade": 1.402,
+        "victim_loss_y": 197.4,
+        "victim_loss_pct": 2.0,
+        "batch_profit_x_f0003": -61.21,
+        "batch_profit_x_f0": 0.0
+      },
+      {
+        "trade_share": 0.01,
+        "slippage": 0.05,
+        "front_run_x": 26150.0,
+        "profit_x": 349.1,
+        "profit_pct_of_trade": 3.491,
+        "victim_loss_y": 493.6,
+        "victim_loss_pct": 5.0,
+        "batch_profit_x_f0003": -155.5,
+        "batch_profit_x_f0": 0.0
+      },
+      {
+        "trade_share": 0.02,
+        "slippage": 0.001,
+        "front_run_x": 506.1,
+        "profit_x": 17.25,
+        "profit_pct_of_trade": 0.08623,
+        "victim_loss_y": 19.55,
+        "victim_loss_pct": 0.1,
+        "batch_profit_x_f0003": -3.061,
+        "batch_profit_x_f0": 0.0
+      },
+      {
+        "trade_share": 0.02,
+        "slippage": 0.005,
+        "front_run_x": 2538.0,
+        "profit_x": 86.21,
+        "profit_pct_of_trade": 0.4311,
+        "victim_loss_y": 97.75,
+        "victim_loss_pct": 0.5,
+        "batch_profit_x_f0003": -15.34,
+        "batch_profit_x_f0": 0.0
+      },
+      {
+        "trade_share": 0.02,
+        "slippage": 0.01,
+        "front_run_x": 5095.0,
+        "profit_x": 172.4,
+        "profit_pct_of_trade": 0.8618,
+        "victim_loss_y": 195.5,
+        "victim_loss_pct": 1.0,
+        "batch_profit_x_f0003": -30.75,
+        "batch_profit_x_f0": 0.0
+      },
+      {
+        "trade_share": 0.02,
+        "slippage": 0.02,
+        "front_run_x": 10270.0,
+        "profit_x": 344.5,
+        "profit_pct_of_trade": 1.723,
+        "victim_loss_y": 391.0,
+        "victim_loss_pct": 2.0,
+        "batch_profit_x_f0003": -61.81,
+        "batch_profit_x_f0": 0.0
+      },
+      {
+        "trade_share": 0.02,
+        "slippage": 0.05,
+        "front_run_x": 26270.0,
+        "profit_x": 859.6,
+        "profit_pct_of_trade": 4.298,
+        "victim_loss_y": 977.5,
+        "victim_loss_pct": 5.0,
+        "batch_profit_x_f0003": -156.9,
+        "batch_profit_x_f0": 0.0
+      },
+      {
+        "trade_share": 0.05,
+        "slippage": 0.001,
+        "front_run_x": 513.3,
+        "profit_x": 49.11,
+        "profit_pct_of_trade": 0.09821,
+        "victim_loss_y": 47.48,
+        "victim_loss_pct": 0.1,
+        "batch_profit_x_f0003": -3.151,
+        "batch_profit_x_f0": 0.0
+      },
+      {
+        "trade_share": 0.05,
+        "slippage": 0.005,
+        "front_run_x": 2574.0,
+        "profit_x": 245.5,
+        "profit_pct_of_trade": 0.4909,
+        "victim_loss_y": 237.4,
+        "victim_loss_pct": 0.5,
+        "batch_profit_x_f0003": -15.79,
+        "batch_profit_x_f0": 0.0
+      },
+      {
+        "trade_share": 0.05,
+        "slippage": 0.01,
+        "front_run_x": 5168.0,
+        "profit_x": 490.8,
+        "profit_pct_of_trade": 0.9815,
+        "victim_loss_y": 474.8,
+        "victim_loss_pct": 1.0,
+        "batch_profit_x_f0003": -31.65,
+        "batch_profit_x_f0": 0.0
+      },
+      {
+        "trade_share": 0.05,
+        "slippage": 0.02,
+        "front_run_x": 10420.0,
+        "profit_x": 980.9,
+        "profit_pct_of_trade": 1.962,
+        "victim_loss_y": 949.7,
+        "victim_loss_pct": 2.0,
+        "batch_profit_x_f0003": -63.6,
+        "batch_profit_x_f0": 0.0
+      },
+      {
+        "trade_share": 0.05,
+        "slippage": 0.05,
+        "front_run_x": 26650.0,
+        "profit_x": 2448.0,
+        "profit_pct_of_trade": 4.895,
+        "victim_loss_y": 2374.0,
+        "victim_loss_pct": 5.0,
+        "batch_profit_x_f0003": -161.4,
+        "batch_profit_x_f0": 0.0
+      }
+    ],
+    "batch_max_attacker_profit": {
+      "f=0.003": 0.0,
+      "f=0": 0.0
+    },
+    "batch_max_abs_profit_plus_fees": 9.351e-12,
+    "batch_lowest_profit_x_f0003": -161.4,
+    "cells_with_profitable_sandwich": 20,
+    "zero_slippage_profit": 0.0
+  },
+  "auctions": {
+    "n=2": {
+      "predicted": 0.3333,
+      "first_price": 0.3341,
+      "first_price_ci95": [
+        0.3335,
+        0.3346
+      ],
+      "first_in_ci": false,
+      "second_price": 0.333,
+      "second_price_ci95": [
+        0.3319,
+        0.334
+      ],
+      "second_in_ci": true,
+      "open_sniping_revenue": 0.2499,
+      "open_sniping_ci95": [
+        0.2493,
+        0.2505
+      ],
+      "sniper_win_rate": 0.7503,
+      "sniper_win_ci95": [
+        0.7484,
+        0.7522
+      ],
+      "fair_share_1_over_n": 0.5
+    },
+    "n=5": {
+      "predicted": 0.6667,
+      "first_price": 0.6666,
+      "first_price_ci95": [
+        0.6661,
+        0.6671
+      ],
+      "first_in_ci": true,
+      "second_price": 0.6669,
+      "second_price_ci95": [
+        0.6661,
+        0.6677
+      ],
+      "second_in_ci": true,
+      "open_sniping_revenue": 0.6399,
+      "open_sniping_ci95": [
+        0.6393,
+        0.6404
+      ],
+      "sniper_win_rate": 0.3596,
+      "sniper_win_ci95": [
+        0.3575,
+        0.3617
+      ],
+      "fair_share_1_over_n": 0.2
+    },
+    "n=10": {
+      "predicted": 0.8182,
+      "first_price": 0.8181,
+      "first_price_ci95": [
+        0.8178,
+        0.8185
+      ],
+      "first_in_ci": true,
+      "second_price": 0.8181,
+      "second_price_ci95": [
+        0.8176,
+        0.8186
+      ],
+      "second_in_ci": true,
+      "open_sniping_revenue": 0.8103,
+      "open_sniping_ci95": [
+        0.81,
+        0.8107
+      ],
+      "sniper_win_rate": 0.1887,
+      "sniper_win_ci95": [
+        0.187,
+        0.1904
+      ],
+      "fair_share_1_over_n": 0.1
+    },
+    "protocol_n5_second_price": {
+      "auctions": 2000,
+      "mean_revenue": 0.6651,
+      "ci95": [
+        0.6572,
+        0.6731
+      ],
+      "identical_to_direct": true
+    }
+  },
+  "auctions_replication": {
+    "n=2": {
+      "predicted": 0.3333,
+      "first_price": 0.3332,
+      "first_price_ci95": [
+        0.3327,
+        0.3337
+      ],
+      "first_in_ci": true,
+      "second_price": 0.3331,
+      "second_price_ci95": [
+        0.332,
+        0.3341
+      ],
+      "second_in_ci": true,
+      "open_sniping_revenue": 0.2498,
+      "open_sniping_ci95": [
+        0.2492,
+        0.2504
+      ],
+      "sniper_win_rate": 0.7501,
+      "sniper_win_ci95": [
+        0.7482,
+        0.752
+      ],
+      "fair_share_1_over_n": 0.5
+    },
+    "n=5": {
+      "predicted": 0.6667,
+      "first_price": 0.6665,
+      "first_price_ci95": [
+        0.666,
+        0.667
+      ],
+      "first_in_ci": true,
+      "second_price": 0.6666,
+      "second_price_ci95": [
+        0.6658,
+        0.6674
+      ],
+      "second_in_ci": true,
+      "open_sniping_revenue": 0.6397,
+      "open_sniping_ci95": [
+        0.6391,
+        0.6402
+      ],
+      "sniper_win_rate": 0.3599,
+      "sniper_win_ci95": [
+        0.3578,
+        0.362
+      ],
+      "fair_share_1_over_n": 0.2
+    },
+    "n=10": {
+      "predicted": 0.8182,
+      "first_price": 0.8182,
+      "first_price_ci95": [
+        0.8178,
+        0.8185
+      ],
+      "first_in_ci": true,
+      "second_price": 0.8186,
+      "second_price_ci95": [
+        0.8181,
+        0.8191
+      ],
+      "second_in_ci": true,
+      "open_sniping_revenue": 0.8103,
+      "open_sniping_ci95": [
+        0.8099,
+        0.8106
+      ],
+      "sniper_win_rate": 0.189,
+      "sniper_win_ci95": [
+        0.1873,
+        0.1907
+      ],
+      "fair_share_1_over_n": 0.1
+    }
+  },
+  "fee_war": {
+    "label": "model; fees and response times are assumptions",
+    "cells": [
+      {
+        "attack": "8.75 min (primed, 70M Toffoli)",
+        "response_s": 5,
+        "online": 0.0,
+        "predicted_profit": 0.4164,
+        "profit": 0.4176,
+        "ci95": [
+          0.4154,
+          0.4197
+        ],
+        "in_ci": true,
+        "miner_share": 0.0,
+        "predicted_miner": 0.0,
+        "victim_keeps": 0.582
+      },
+      {
+        "attack": "8.75 min (primed, 70M Toffoli)",
+        "response_s": 5,
+        "online": 0.5,
+        "predicted_profit": 0.21,
+        "profit": 0.2101,
+        "ci95": [
+          0.2083,
+          0.2119
+        ],
+        "in_ci": true,
+        "miner_share": 0.206,
+        "predicted_miner": 0.2067,
+        "victim_keeps": 0.5837
+      },
+      {
+        "attack": "8.75 min (primed, 70M Toffoli)",
+        "response_s": 5,
+        "online": 0.9,
+        "predicted_profit": 0.04475,
+        "profit": 0.04494,
+        "ci95": [
+          0.04403,
+          0.04585
+        ],
+        "in_ci": true,
+        "miner_share": 0.3724,
+        "predicted_miner": 0.3721,
+        "victim_keeps": 0.5826
+      },
+      {
+        "attack": "8.75 min (primed, 70M Toffoli)",
+        "response_s": 5,
+        "online": 1.0,
+        "predicted_profit": 0.003456,
+        "profit": 0.003586,
+        "ci95": [
+          0.003325,
+          0.003848
+        ],
+        "in_ci": true,
+        "miner_share": 0.4118,
+        "predicted_miner": 0.4134,
+        "victim_keeps": 0.5846
+      },
+      {
+        "attack": "8.75 min (primed, 70M Toffoli)",
+        "response_s": 30,
+        "online": 0.0,
+        "predicted_profit": 0.4164,
+        "profit": 0.4169,
+        "ci95": [
+          0.4147,
+          0.419
+        ],
+        "in_ci": true,
+        "miner_share": 0.0,
+        "predicted_miner": 0.0,
+        "victim_keeps": 0.5827
+      },
+      {
+        "attack": "8.75 min (primed, 70M Toffoli)",
+        "response_s": 30,
+        "online": 0.5,
+        "predicted_profit": 0.2184,
+        "profit": 0.2184,
+        "ci95": [
+          0.2165,
+          0.2202
+        ],
+        "in_ci": true,
+        "miner_share": 0.1969,
+        "predicted_miner": 0.1983,
+        "victim_keeps": 0.5845
+      },
+      {
+        "attack": "8.75 min (primed, 70M Toffoli)",
+        "response_s": 30,
+        "online": 0.9,
+        "predicted_profit": 0.05992,
+        "profit": 0.0592,
+        "ci95": [
+          0.05816,
+          0.06023
+        ],
+        "in_ci": true,
+        "miner_share": 0.3567,
+        "predicted_miner": 0.3569,
+        "victim_keeps": 0.584
+      },
+      {
+        "attack": "8.75 min (primed, 70M Toffoli)",
+        "response_s": 30,
+        "online": 1.0,
+        "predicted_profit": 0.02031,
+        "profit": 0.02011,
+        "ci95": [
+          0.01949,
+          0.02072
+        ],
+        "in_ci": true,
+        "miner_share": 0.3961,
+        "predicted_miner": 0.3965,
+        "victim_keeps": 0.5838
+      },
+      {
+        "attack": "8.75 min (primed, 70M Toffoli)",
+        "response_s": 120,
+        "online": 0.0,
+        "predicted_profit": 0.4164,
+        "profit": 0.4171,
+        "ci95": [
+          0.415,
+          0.4193
+        ],
+        "in_ci": true,
+        "miner_share": 0.0,
+        "predicted_miner": 0.0,
+        "victim_keeps": 0.5825
+      },
+      {
+        "attack": "8.75 min (primed, 70M Toffoli)",
+        "response_s": 120,
+        "online": 0.5,
+        "predicted_profit": 0.246,
+        "profit": 0.2462,
+        "ci95": [
+          0.2443,
+          0.2481
+        ],
+        "in_ci": true,
+        "miner_share": 0.1703,
+        "predicted_miner": 0.1706,
+        "victim_keeps": 0.5833
+      },
+      {
+        "attack": "8.75 min (primed, 70M Toffoli)",
+        "response_s": 120,
+        "online": 0.9,
+        "predicted_profit": 0.1096,
+        "profit": 0.11,
+        "ci95": [
+          0.1086,
+          0.1114
+        ],
+        "in_ci": true,
+        "miner_share": 0.3072,
+        "predicted_miner": 0.3072,
+        "victim_keeps": 0.5827
+      },
+      {
+        "attack": "8.75 min (primed, 70M Toffoli)",
+        "response_s": 120,
+        "online": 1.0,
+        "predicted_profit": 0.07549,
+        "profit": 0.07464,
+        "ci95": [
+          0.07349,
+          0.07579
+        ],
+        "in_ci": true,
+        "miner_share": 0.3427,
+        "predicted_miner": 0.3413,
+        "victim_keeps": 0.5826
+      },
+      {
+        "attack": "8.75 min (primed, 70M Toffoli)",
+        "response_s": 600,
+        "online": 0.0,
+        "predicted_profit": 0.4164,
+        "profit": 0.4166,
+        "ci95": [
+          0.4144,
+          0.4188
+        ],
+        "in_ci": true,
+        "miner_share": 0.0,
+        "predicted_miner": 0.0,
+        "victim_keeps": 0.583
+      },
+      {
+        "attack": "8.75 min (primed, 70M Toffoli)",
+        "response_s": 600,
+        "online": 0.5,
+        "predicted_profit": 0.3398,
+        "profit": 0.3402,
+        "ci95": [
+          0.3381,
+          0.3423
+        ],
+        "in_ci": true,
+        "miner_share": 0.07667,
+        "predicted_miner": 0.07668,
+        "victim_keeps": 0.5828
+      },
+      {
+        "attack": "8.75 min (primed, 70M Toffoli)",
+        "response_s": 600,
+        "online": 0.9,
+        "predicted_profit": 0.2786,
+        "profit": 0.2788,
+        "ci95": [
+          0.2769,
+          0.2808
+        ],
+        "in_ci": true,
+        "miner_share": 0.1386,
+        "predicted_miner": 0.138,
+        "victim_keeps": 0.5823
+      },
+      {
+        "attack": "8.75 min (primed, 70M Toffoli)",
+        "response_s": 600,
+        "online": 1.0,
+        "predicted_profit": 0.2632,
+        "profit": 0.2619,
+        "ci95": [
+          0.2599,
+          0.2638
+        ],
+        "in_ci": true,
+        "miner_share": 0.1535,
+        "predicted_miner": 0.1534,
+        "victim_keeps": 0.5844
+      },
+      {
+        "attack": "11.25 min (primed, 90M Toffoli)",
+        "response_s": 5,
+        "online": 0.0,
+        "predicted_profit": 0.3243,
+        "profit": 0.3233,
+        "ci95": [
+          0.3212,
+          0.3253
+        ],
+        "in_ci": true,
+        "miner_share": 0.0,
+        "predicted_miner": 0.0,
+        "victim_keeps": 0.6764
+      },
+      {
+        "attack": "11.25 min (primed, 90M Toffoli)",
+        "response_s": 5,
+        "online": 0.5,
+        "predicted_profit": 0.1635,
+        "profit": 0.1641,
+        "ci95": [
+          0.1625,
+          0.1657
+        ],
+        "in_ci": true,
+        "miner_share": 0.1588,
+        "predicted_miner": 0.161,
+        "victim_keeps": 0.6769
+      },
+      {
+        "attack": "11.25 min (primed, 90M Toffoli)",
+        "response_s": 5,
+        "online": 0.9,
+        "predicted_profit": 0.03486,
+        "profit": 0.03493,
+        "ci95": [
+          0.03412,
+          0.03573
+        ],
+        "in_ci": true,
+        "miner_share": 0.2894,
+        "predicted_miner": 0.2898,
+        "victim_keeps": 0.6756
+      },
+      {
+        "attack": "11.25 min (primed, 90M Toffoli)",
+        "response_s": 5,
+        "online": 1.0,
+        "predicted_profit": 0.002692,
+        "profit": 0.002812,
+        "ci95": [
+          0.00258,
+          0.003044
+        ],
+        "in_ci": true,
+        "miner_share": 0.3226,
+        "predicted_miner": 0.322,
+        "victim_keeps": 0.6746
+      },
+      {
+        "attack": "11.25 min (primed, 90M Toffoli)",
+        "response_s": 30,
+        "online": 0.0,
+        "predicted_profit": 0.3243,
+        "profit": 0.3266,
+        "ci95": [
+          0.3246,
+          0.3287
+        ],
+        "in_ci": false,
+        "miner_share": 0.0,
+        "predicted_miner": 0.0,
+        "victim_keeps": 0.6731
+      },
+      {
+        "attack": "11.25 min (primed, 90M Toffoli)",
+        "response_s": 30,
+        "online": 0.5,
+        "predicted_profit": 0.1701,
+        "profit": 0.1701,
+        "ci95": [
+          0.1685,
+          0.1718
+        ],
+        "in_ci": true,
+        "miner_share": 0.1545,
+        "predicted_miner": 0.1544,
+        "victim_keeps": 0.6752
+      },
+      {
+        "attack": "11.25 min (primed, 90M Toffoli)",
+        "response_s": 30,
+        "online": 0.9,
+        "predicted_profit": 0.04667,
+        "profit": 0.04716,
+        "ci95": [
+          0.04623,
+          0.04809
+        ],
+        "in_ci": true,
+        "miner_share": 0.2766,
+        "predicted_miner": 0.2779,
+        "victim_keeps": 0.6762
+      },
+      {
+        "attack": "11.25 min (primed, 90M Toffoli)",
+        "response_s": 30,
+        "online": 1.0,
+        "predicted_profit": 0.01582,
+        "profit": 0.01611,
+        "ci95": [
+          0.01556,
+          0.01667
+        ],
+        "in_ci": true,
+        "miner_share": 0.3067,
+        "predicted_miner": 0.3088,
+        "victim_keeps": 0.6772
+      },
+      {
+        "attack": "11.25 min (primed, 90M Toffoli)",
+        "response_s": 120,
+        "online": 0.0,
+        "predicted_profit": 0.3243,
+        "profit": 0.3251,
+        "ci95": [
+          0.323,
+          0.3272
+        ],
+        "in_ci": true,
+        "miner_share": 0.0,
+        "predicted_miner": 0.0,
+        "victim_keeps": 0.6746
+      },
+      {
+        "attack": "11.25 min (primed, 90M Toffoli)",
+        "response_s": 120,
+        "online": 0.5,
+        "predicted_profit": 0.1916,
+        "profit": 0.1916,
+        "ci95": [
+          0.1899,
+          0.1933
+        ],
+        "in_ci": true,
+        "miner_share": 0.1344,
+        "predicted_miner": 0.1329,
+        "victim_keeps": 0.6738
+      },
+      {
+        "attack": "11.25 min (primed, 90M Toffoli)",
+        "response_s": 120,
+        "online": 0.9,
+        "predicted_profit": 0.08534,
+        "profit": 0.08442,
+        "ci95": [
+          0.0832,
+          0.08563
+        ],
+        "in_ci": true,
+        "miner_share": 0.2405,
+        "predicted_miner": 0.2392,
+        "victim_keeps": 0.675
+      },
+      {
+        "attack": "11.25 min (primed, 90M Toffoli)",
+        "response_s": 120,
+        "online": 1.0,
+        "predicted_profit": 0.05879,
+        "profit": 0.05918,
+        "ci95": [
+          0.05815,
+          0.06021
+        ],
+        "in_ci": true,
+        "miner_share": 0.2657,
+        "predicted_miner": 0.2658,
+        "victim_keeps": 0.6751
+      },
+      {
+        "attack": "11.25 min (primed, 90M Toffoli)",
+        "response_s": 600,
+        "online": 0.0,
+        "predicted_profit": 0.3243,
+        "profit": 0.3238,
+        "ci95": [
+          0.3218,
+          0.3259
+        ],
+        "in_ci": true,
+        "miner_share": 0.0,
+        "predicted_miner": 0.0,
+        "victim_keeps": 0.6758
+      },
+      {
+        "attack": "11.25 min (primed, 90M Toffoli)",
+        "response_s": 600,
+        "online": 0.5,
+        "predicted_profit": 0.2647,
+        "profit": 0.2644,
+        "ci95": [
+          0.2625,
+          0.2663
+        ],
+        "in_ci": true,
+        "miner_share": 0.05899,
+        "predicted_miner": 0.05972,
+        "victim_keeps": 0.6764
+      },
+      {
+        "attack": "11.25 min (primed, 90M Toffoli)",
+        "response_s": 600,
+        "online": 0.9,
+        "predicted_profit": 0.2169,
+        "profit": 0.2168,
+        "ci95": [
+          0.215,
+          0.2186
+        ],
+        "in_ci": true,
+        "miner_share": 0.1084,
+        "predicted_miner": 0.1075,
+        "victim_keeps": 0.6745
+      },
+      {
+        "attack": "11.25 min (primed, 90M Toffoli)",
+        "response_s": 600,
+        "online": 1.0,
+        "predicted_profit": 0.205,
+        "profit": 0.2036,
+        "ci95": [
+          0.2018,
+          0.2053
+        ],
+        "in_ci": true,
+        "miner_share": 0.1189,
+        "predicted_miner": 0.1194,
+        "victim_keeps": 0.6773
+      }
+    ],
+    "8.75 min (primed, 70M Toffoli)": {
+      "on_spend_success": 0.4169,
+      "never_responds_profit": 0.4164,
+      "never_responds_profit_given_a_chance": 0.999
+    },
+    "11.25 min (primed, 90M Toffoli)": {
+      "on_spend_success": 0.3247,
+      "never_responds_profit": 0.3243,
+      "never_responds_profit_given_a_chance": 0.999
+    },
+    "cells_in_ci": 31,
+    "cells_total": 32
+  },
+  "runtime_seconds": 14.7
+}
