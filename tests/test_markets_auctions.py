@@ -5,8 +5,8 @@ from cipherlab.markets.auctions import (
     SealedBidAuction,
     first_price_revenue,
     open_sniping,
-    second_price_revenue,
     seal_bid,
+    second_price_revenue,
     snipe,
 )
 

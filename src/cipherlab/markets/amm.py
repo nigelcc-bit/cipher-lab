@@ -131,7 +131,7 @@ class SealedOrder:
     commitment: bytes
 
     @staticmethod
-    def seal(order: Order) -> tuple["SealedOrder", bytes]:
+    def seal(order: Order) -> tuple[SealedOrder, bytes]:
         c, salt = commit(f"{order.side}:{order.amount!r}".encode())
         return SealedOrder(order.owner, c), salt
 

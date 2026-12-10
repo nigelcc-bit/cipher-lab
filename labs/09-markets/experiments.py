@@ -21,23 +21,27 @@ from pathlib import Path
 import matplotlib
 
 matplotlib.use("Agg")
-import matplotlib.pyplot as plt  # noqa: E402
-import numpy as np  # noqa: E402
+import matplotlib.pyplot as plt
+import numpy as np
 
-from cipherlab.btc.timing import TARGET_SPACING, on_spend_success  # noqa: E402
-from cipherlab.markets.amm import Order, Pool, batch_clear, sandwich  # noqa: E402
-from cipherlab.markets.auctions import (  # noqa: E402
+from cipherlab.btc.timing import TARGET_SPACING, on_spend_success
+from cipherlab.markets.amm import Order, Pool, batch_clear, sandwich
+from cipherlab.markets.auctions import (
     SealedBidAuction,
     first_price_revenue,
     open_sniping,
-    second_price_revenue,
     seal_bid,
+    second_price_revenue,
 )
-from cipherlab.markets.blocks import Tx, build_greedy, build_optimal  # noqa: E402
-from cipherlab.markets.costs import auction_revenue, backlog_slope  # noqa: E402
-from cipherlab.markets.eip1559 import simulate_demand  # noqa: E402
-from cipherlab.markets.feewar import expected_miner_share, expected_profit_share, fee_war_batch  # noqa: E402
-from cipherlab.markets.mempool import CAPACITY_VBPS, simulate  # noqa: E402
+from cipherlab.markets.blocks import Tx, build_greedy, build_optimal
+from cipherlab.markets.costs import auction_revenue, backlog_slope
+from cipherlab.markets.eip1559 import simulate_demand
+from cipherlab.markets.feewar import (
+    expected_miner_share,
+    expected_profit_share,
+    fee_war_batch,
+)
+from cipherlab.markets.mempool import CAPACITY_VBPS, simulate
 
 SEED = 20261210
 OUT = Path(__file__).resolve().parent / "out"
@@ -45,8 +49,8 @@ OUT = Path(__file__).resolve().parent / "out"
 # 1. block packing
 PACK_MEMPOOLS = 500
 PACK_BLOCK = 10_000
-PACK_SMALL = dict(n=60, lo=100, hi=400)
-PACK_LARGE = dict(n=12, lo=1_000, hi=5_000)
+PACK_SMALL = {"n": 60, "lo": 100, "hi": 400}
+PACK_LARGE = {"n": 12, "lo": 1_000, "hi": 5_000}
 # 2-3. mempool
 SIM_BLOCKS = 1_000
 SIZE_RANGE = (150, 450)  # mean 300 vB
@@ -151,7 +155,7 @@ def exp_packing(rng: np.random.Generator) -> dict:
         for _ in range(PACK_MEMPOOLS):
             sizes = rng.integers(cfg["lo"], cfg["hi"] + 1, cfg["n"])
             rates = np.exp(rng.normal(np.log(10), 1.0, cfg["n"]))
-            mp = [Tx(str(i), int(s), max(1, int(round(s * fr)))) for i, (s, fr) in enumerate(zip(sizes, rates))]
+            mp = [Tx(str(i), int(s), max(1, round(float(s * fr)))) for i, (s, fr) in enumerate(zip(sizes, rates))]
             g, o = build_greedy(mp, PACK_BLOCK), build_optimal(mp, PACK_BLOCK)
             assert g.vsize <= PACK_BLOCK and o.vsize <= PACK_BLOCK and g.fee <= o.fee
             r.append(g.fee / o.fee)
@@ -195,7 +199,7 @@ def exp_paradox(rng: np.random.Generator, normal) -> dict:
     out = {"random_moments": {"n": PARADOX_MOMENTS, "mean_wait_s": m, "ci95": ci,
                               "mean_block_interval_s": sig(gaps.mean()),
                               "mean_interval_containing_moment_s": sig(containing.mean())},
-           "simulator_top_bucket": {"n": int(len(tw)), "mean_wait_s": m2, "ci95": ci2,
+           "simulator_top_bucket": {"n": len(tw), "mean_wait_s": m2, "ci95": ci2,
                                     "share_mined": sig(float((~np.isnan(normal.wait[top])).mean()))}}
     print(f"    {out}")
     return out
@@ -223,7 +227,7 @@ def exp_overload(sims: dict) -> dict:
         out[f"load {lv}"] = {"arrival_vbps_target": sig(arrival_vbps), "arrival_vbps_realised": sig(observed_arrival),
                              "predicted_slope_vbps": sig(pred),
                              "predicted_slope_from_realised_arrivals": sig(max(0.0, backlog_slope(observed_arrival))),
-                             "fitted_slope_vbps": sig(slope), "blocks": int(len(r.block_times)),
+                             "fitted_slope_vbps": sig(slope), "blocks": len(r.block_times),
                              "slope_from_realised_arrivals_and_blocks": sig(
                                  observed_arrival - r.mined_vbytes.sum() / (SIM_BLOCKS * TARGET_SPACING)),
                              "mean_block_fill_vb": sig(float(r.mined_vbytes.mean())),
@@ -344,7 +348,7 @@ def exp_sandwich() -> dict:
             alone = pool.copy().swap_x(vdx)
             r = sandwich(pool, vdx, alone * (1 - s), 100 * POOL_DEPTH)
             bp, bfees, _ = _batch_attack_profit(FEE, vdx, r.front_dx) if r.front_dx > 0 else (0.0, 0.0, 0.0)
-            bp0, _, v0 = _batch_attack_profit(0.0, vdx, r.front_dx) if r.front_dx > 0 else (0.0, 0.0, 0.0)
+            bp0, _, _v0 = _batch_attack_profit(0.0, vdx, r.front_dx) if r.front_dx > 0 else (0.0, 0.0, 0.0)
             worst_batch["f=0.003"] = max(worst_batch["f=0.003"], bp)
             lowest_batch = min(lowest_batch, bp)
             worst_batch["f=0"] = max(worst_batch["f=0"], bp0)

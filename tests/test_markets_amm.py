@@ -3,7 +3,16 @@ import itertools
 import numpy as np
 import pytest
 
-from cipherlab.markets.amm import Order, Pool, SealedOrder, _run, amm_out, attacker_plan, batch_clear, sandwich
+from cipherlab.markets.amm import (
+    Order,
+    Pool,
+    SealedOrder,
+    _run,
+    amm_out,
+    attacker_plan,
+    batch_clear,
+    sandwich,
+)
 
 
 def test_amm_checks():
@@ -51,7 +60,7 @@ def test_lesson_batch_clearing_removes_the_sandwich():
 
 def test_batch_single_order_matches_amm():
     pool = Pool(1000, 1000, 0.003)
-    p, out = batch_clear(pool, [Order("v", "x", 100)])
+    _p, out = batch_clear(pool, [Order("v", "x", 100)])
     assert out["v"][1] == pytest.approx(amm_out(1000, 1000, 100, 0.003))
     assert pool.x * pool.y >= 1000 * 1000 - 1e-6
 

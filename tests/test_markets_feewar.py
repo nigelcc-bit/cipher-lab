@@ -2,7 +2,12 @@ import numpy as np
 import pytest
 
 from cipherlab.btc.timing import on_spend_success
-from cipherlab.markets.feewar import expected_miner_share, expected_profit_share, fee_war, fee_war_batch
+from cipherlab.markets.feewar import (
+    expected_miner_share,
+    expected_profit_share,
+    fee_war,
+    fee_war_batch,
+)
 
 
 def test_single_war_outcomes():

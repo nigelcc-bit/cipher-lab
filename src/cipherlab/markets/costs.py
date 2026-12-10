@@ -10,8 +10,15 @@ from .blocks import Tx, build_greedy, build_optimal
 from .eip1559 import next_base_fee
 from .feewar import expected_profit_share
 
-__all__ = ["greedy_efficiency", "backlog_slope", "eip1559_next", "amm_out", "sandwich_profit",
-           "auction_revenue", "fee_war_expected_profit"]
+__all__ = [
+    "amm_out",
+    "auction_revenue",
+    "backlog_slope",
+    "eip1559_next",
+    "fee_war_expected_profit",
+    "greedy_efficiency",
+    "sandwich_profit",
+]
 
 
 def greedy_efficiency(mempool: list[Tx], block_vbytes: int) -> float:
