@@ -304,6 +304,8 @@ about 0.58 of the time at 8.75 minutes and 0.68 at 11.25.
 - **The fee-war model ignores network propagation**, assumes the victim
   jumps straight to paying V, and its fees and response times are
   assumptions.
+- **Bidders in the open auction follow an assumed rule**, (n - 1)/n x value,
+  not an equilibrium of the open game.
 - **The AMM is one constant-product pool**: no routing, no concentrated
   liquidity, no gas costs.
 

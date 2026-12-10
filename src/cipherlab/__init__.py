@@ -4,4 +4,4 @@ Learning code only. Nothing here is audited. Never use it to generate,
 store or sign with real keys.
 """
 
-__version__ = "0.8.0"
+__version__ = "0.9.0"

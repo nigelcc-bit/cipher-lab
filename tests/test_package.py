@@ -2,7 +2,7 @@ import cipherlab
 
 
 def test_version():
-    assert cipherlab.__version__ == "0.8.0"
+    assert cipherlab.__version__ == "0.9.0"
 
 
 def test_modmath_import():
@@ -46,3 +46,10 @@ def test_pq_import():
 
     assert pq.costs.xmss_sig_bytes(10) == 2500
     assert pq.costs.migration_tx_vbytes(64) == 111
+
+
+def test_markets_import():
+    from cipherlab import markets
+
+    assert markets.costs.eip1559_next(8_000, 30_000_000, 15_000_000) == 9_000
+    assert round(markets.costs.auction_revenue(10), 4) == 0.8182

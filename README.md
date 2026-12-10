@@ -30,11 +30,11 @@ fits, opens up a study.
 | 6 | Quantum cost models | Shor resource calculator, Grover vs ASIC hashrate, tiny period-finding sim | attack-cost and timing calculator | time-to-break scenarios by chain | **done** |
 | 7 | Commitments and zero-knowledge | Pedersen, Schnorr identification, Fiat-Shamir, Shamir secret sharing | Fiat-Shamir seeded RNG | proof of reserves | **done** |
 | 8 | Post-quantum | Lamport, Merkle signatures, toy LWE | signature size and throughput model | block-space cost of migrating Bitcoin | **done** |
-| 9 | Market layer | mempool fee auction, front-running and MEV, commit-reveal auctions | agent-based auction simulator | on-spend fee wars, MEV vs HFT | planned |
+| 9 | Market layer | mempool fee auction, front-running and MEV, commit-reveal auctions | agent-based auction simulator | on-spend fee wars, MEV vs HFT | **done** |
 
 If time is short, the core path is 1, 3, 5, 6, 8.
 
-The core path (Labs 1, 3, 5, 6, 8) is complete.
+The core path (Labs 1, 3, 5, 6, 8) is complete, and every lab in the ladder is now done.
 
 ## Layout
 
@@ -93,7 +93,7 @@ machine-readable file, using the same schema and checker as
   section, never adds a second one;
 - every finding has `owner: fx-117`, `region: global`, and a `topic` of
   `hashing`, `commitments`, `merkle`, `quantum`, `number-theory`,
-  `elliptic-curves`, `bitcoin`, `zero-knowledge` or `post-quantum`;
+  `elliptic-curves`, `bitcoin`, `zero-knowledge`, `post-quantum` or `markets`;
 - `finding` is at most 30 words, `key_stats` holds 1-3 speakable stats, and
   every string in `numbers` is copied verbatim from the lab README or
   `out/results.json`, with every number spoken elsewhere present in `numbers`;

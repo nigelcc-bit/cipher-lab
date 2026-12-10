@@ -1,6 +1,6 @@
 # Findings: cipher-lab
 
-Last updated: 2026-12-06
+Last updated: 2026-12-10
 
 Nothing here is a trading recommendation. Learning code only; not audited.
 
@@ -1883,4 +1883,285 @@ Status: complete | Run: 2026-12-06 | Source: labs/08-post-quantum/README.md
   links_to: [cl-lab08-lwe-failure]
   people: []
   caveat: "Toy parameters, n = 16 and q = 257; insecure."
+```
+
+## labs/09-markets
+
+Status: complete | Run: 2026-12-10 | Source: labs/09-markets/README.md
+
+```yaml
+- id: cl-lab09-greedy-packing
+  study: labs/09-markets
+  type: quant
+  region: global
+  topic: markets
+  hypothesis: Greedy fee-rate packing reaches at least 0.99 of the optimal block fee when transactions are small next to the block.
+  verdict: supported
+  finding: Greedy packing averaged 0.9993 of the optimal fee with small transactions, every mempool above 0.99; with large transactions the worst block fell to 0.814.
+  key_stats:
+    - "small transactions: mean 0.9993, minimum 0.9953"
+    - "large transactions: mean 0.9901, 5th percentile 0.9314, minimum 0.814"
+  confidence: null
+  numbers:
+    - "| small, 60 of 100-400 vB | **0.9993** | 0.9976 | 0.9953 | **1.0** | 0.326 |"
+    - "| large, 12 of 1,000-5,000 vB | **0.9901** | 0.9314 | **0.814** | 0.814 | 0.732 |"
+    - "every one of 500 mempools\nreached at least 0.99"
+    - "(5th percentile 0.9314)"
+  source_file: labs/09-markets/README.md
+  run_date: 2026-12-10
+  valid_until: null
+  owner: fx-117
+  links_to: []
+  people: []
+  caveat: "Simulated demand, not real mempool data."
+
+- id: cl-lab09-waiting-paradox
+  study: labs/09-markets
+  type: quant
+  region: global
+  topic: markets
+  hypothesis: A top-fee transaction arriving at a random moment waits a full mean block interval, 600 seconds, not half of it.
+  verdict: supported
+  finding: A top-fee transaction arriving at a random moment waited 600.6 seconds on average, not 300, because the gap it lands in averages 1203.0 seconds.
+  key_stats:
+    - "random moments: 600.6 s, 95% CI 599.4 to 601.8"
+    - "simulator top fee bucket: 607.4 s, 95% CI 600.1 to 614.6"
+  confidence: null
+  numbers:
+    - "| random moments in a pure block process | 1,000,000 | **600.6 s** [599.4, 601.8] |"
+    - "| top fee bucket (100+ sat/vB) in the simulator, load 0.8 | 28,382 | **607.4 s** [600.1, 614.6] |"
+    - "| Measurement | n | Mean wait (95% CI) |"
+    - "averaged **1203.0 s**"
+    - "**600 s**, not 300"
+  source_file: labs/09-markets/README.md
+  run_date: 2026-12-10
+  valid_until: null
+  owner: fx-117
+  links_to: [cl-lab05-race]
+  people: []
+
+- id: cl-lab09-overload
+  study: labs/09-markets
+  type: quant
+  region: global
+  topic: markets
+  hypothesis: When arrivals exceed 1,666.7 vB per second the backlog grows linearly at arrivals minus capacity.
+  verdict: supported
+  finding: Over 10 runs per level the backlog grew 328.9 and 810.8 vB/s against predicted 333.3 and 833.3; at load 1.2 only 0.03072 of the cheapest bids got in.
+  key_stats:
+    - "load 1.2: 328.9 vB/s, 95% CI 280.3 to 377.4, predicted 333.3"
+    - "load 1.5: 810.8 vB/s, 95% CI 775.6 to 845.9, predicted 833.3"
+    - "load 1.2: 0.03072 of the 0-1 sat/vB bucket ever mined"
+  confidence: null
+  numbers:
+    - "| 1.2 | 2,000 | **333.3** | 336.6 | 1009 | **328.9** [280.3, 377.4] |"
+    - "| 1.5 | 2,500 | **833.3** | **922.9** | 958 | **810.8** [775.6, 845.9] |"
+    - "capacity 1,000,000 / 600 = 1,666.7 vB/s"
+    - "| Load | Arrivals (vB/s) | Predicted slope | Fitted slope, first run | Blocks in run | 10 more runs: mean (95% CI) |"
+    - "| 0-1 | 0.9837 | 11460 s | **0.03072** | 3637 s |"
+    - "pins the slope only to about plus or minus 50 to 70 vB/s"
+    - "One run of 1,000"
+  source_file: labs/09-markets/README.md
+  run_date: 2026-12-10
+  valid_until: null
+  owner: fx-117
+  links_to: []
+  people: []
+  caveat: "One 1,000-block run pins the slope only to about 50 to 70 vB/s; replications were added after."
+
+- id: cl-lab09-eip1559
+  study: labs/09-markets
+  type: quant
+  region: global
+  topic: markets
+  hypothesis: Under a demand shock the EIP-1559 base fee rises by at most 12.5% per block and gas used returns to the target once the fee catches up.
+  verdict: supported
+  finding: Doubled demand lifted the base fee from 19.62 to a peak of 35.14 gwei; no block moved it more than 12.5%, and gas used settled at target within 20 blocks.
+  key_stats:
+    - "largest rise 0.125, largest fall 0.07"
+    - "mean base fee in the last 25 shock blocks 33.57 gwei, equilibrium 33.48"
+  confidence: null
+  numbers:
+    - "| largest per-block rise | at most 12.5% | **0.125** (12.4999999996%) |"
+    - "| largest per-block fall | at most 12.5% | 0.07 |"
+    - "| base fee before the shock | about 19.62 gwei (equilibrium) | 19.62 at the start |"
+    - "| base fee during the shock | about 33.48 gwei (equilibrium) | mean of the last 25 shock blocks **33.57**; peak **35.14** at block 138 |"
+    - "| blocks to climb | at least 5 | 20 blocks until the 10-block mean of gas used is within 5% of target |"
+    - "EIP-1559"
+  source_file: labs/09-markets/README.md
+  run_date: 2026-12-10
+  valid_until: null
+  owner: fx-117
+  links_to: []
+  people: []
+  caveat: "Toy demand; the fee overshot to 35.14 gwei against a 33.48 equilibrium."
+
+- id: cl-lab09-sandwich
+  study: labs/09-markets
+  type: quant
+  region: global
+  topic: markets
+  hypothesis: Sandwich profit grows with the victim's trade size and slippage tolerance, and is zero beyond fees under batch clearing.
+  verdict: supported
+  finding: A sandwich took 4.895% of a 5% trade at 5% slippage, the victim losing exactly their tolerance; under batch clearing the best attacker profit was 0.0.
+  key_stats:
+    - "1% trade, 1% slippage: profit 0.7016% of the trade"
+    - "0.1% trade: no profitable sandwich at any tolerance"
+    - "20 profitable cells, victim loss equal to tolerance in each"
+  confidence: null
+  numbers:
+    - "| 5% | 0.09821 | 0.4909 | 0.9815 | 1.962 | **4.895** |"
+    - "| 1% | 0.07024 | 0.351 | 0.7016 | 1.402 | 3.491 |"
+    - "| 0.1% | 0 | 0 | 0 | 0 | 0 |"
+    - "| Victim trade (share of pool) | 0.1% slippage | 0.5% | 1% | 2% | 5% |"
+    - "In all 20 profitable cells the victim's loss equals their slippage"
+    - "batch gave a best attacker profit of **0.0** at both f = 0 and f = 0.3%"
+  source_file: labs/09-markets/README.md
+  run_date: 2026-12-10
+  valid_until: null
+  owner: fx-117
+  links_to: [cl-lab09-batch-lesson]
+  people: []
+  caveat: "One constant-product pool only: no routing, concentrated liquidity or gas costs."
+
+- id: cl-lab09-auction-revenue
+  study: labs/09-markets
+  type: quant
+  region: global
+  topic: markets
+  hypothesis: With independent uniform values, sealed first-price and second-price auctions both earn (n - 1)/(n + 1).
+  verdict: supported
+  finding: Both sealed rules matched (n - 1)/(n + 1); with 5 bidders first-price earned 0.6666 and second-price 0.6669 against 0.6667.
+  key_stats:
+    - "n = 2: 0.3341 and 0.333 against 0.3333"
+    - "n = 10: 0.8181 and 0.8181 against 0.8182"
+  confidence: null
+  numbers:
+    - "| 2 | 0.3333 | **0.3341** [0.3335, 0.3346] | 0.333 [0.3319, 0.334] | 0.3332 [0.3327, 0.3337] / 0.3331 [0.332, 0.3341] |"
+    - "| 5 | 0.6667 | 0.6666 [0.6661, 0.6671] | 0.6669 [0.6661, 0.6677] | 0.6665 [0.666, 0.667] / 0.6666 [0.6658, 0.6674] |"
+    - "| 10 | 0.8182 | 0.8181 [0.8178, 0.8185] | 0.8181 [0.8176, 0.8186] | 0.8182 [0.8178, 0.8185] / 0.8186 [0.8181, 0.8191] |"
+    - "Predicted (n - 1)/(n + 1)"
+  source_file: labs/09-markets/README.md
+  run_date: 2026-12-10
+  valid_until: null
+  owner: fx-117
+  links_to: [cl-lab09-sniping-lesson]
+  people: []
+  caveat: "First run: the 2-bidder first-price CI missed 0.3333; the declared replication covered it."
+
+- id: cl-lab09-fee-war
+  study: labs/09-markets
+  type: quant
+  region: global
+  topic: markets
+  hypothesis: A victim who watches the mempool and pays the whole coin as fee leaves an on-spend quantum attacker almost no expected profit.
+  verdict: prior-only
+  finding: In the model, an 8.75-minute attacker expects 0.4164 of V from a victim who never responds, but 0.003586 when the victim is online and responds in 5 s.
+  key_stats:
+    - "miner takes 0.4118 of V when the victim responds in 5 s"
+    - "simulation matches the model in 31 of 32 cells"
+  confidence: null
+  numbers:
+    - "| 8.75 min | 5 s | **0.4176** | 0.2101 | 0.04494 | **0.003586** |"
+    - "which predicts 0.4164 and 0.3243 for a\nvictim who never responds"
+    - "and the miner takes **0.4118** of V instead (0.3226 at 11.25 minutes)"
+    - "31 of 32 cells' CIs cover the model"
+  source_file: labs/09-markets/README.md
+  run_date: 2026-12-10
+  valid_until: null
+  owner: fx-117
+  links_to: [cl-lab06-quantum-race, cl-lab05-race]
+  people: []
+  caveat: "Model ignores network propagation; fees and response times are assumptions."
+
+- id: cl-lab09-slippage-lesson
+  study: labs/09-markets
+  type: quant
+  region: global
+  topic: markets
+  hypothesis: A tighter slippage limit leaves a sandwich attacker less to take, and none at zero tolerance.
+  verdict: supported
+  finding: Sandwich profit fell as the victim's slippage limit tightened from 5% to 0.5% and was exactly zero at zero tolerance.
+  key_stats:
+    - "profit falls at each step from 5% to 0.5% tolerance"
+    - "zero tolerance: profit 0.0"
+  confidence: null
+  numbers:
+    - "Profit falls as the victim's slippage limit tightens (5% to 0.5%)"
+    - "Zero tolerance: profit 0.0."
+  source_file: labs/09-markets/README.md
+  run_date: 2026-12-10
+  valid_until: null
+  owner: fx-117
+  links_to: [cl-lab09-sandwich]
+  people: []
+
+- id: cl-lab09-batch-lesson
+  study: labs/09-markets
+  type: quant
+  region: global
+  topic: markets
+  hypothesis: Clearing a block's orders at one uniform price makes their order irrelevant, so front-running earns nothing.
+  verdict: supported
+  finding: Every ordering of the same four orders gave the same price and fills, and the attacker's round trip was worth exactly what it paid; in sequence it profited.
+  key_stats:
+    - "same price and fills for every ordering of four orders"
+    - "attacker round trip worth exactly what it paid at f = 0"
+  confidence: null
+  numbers:
+    - "Every ordering of the same four orders gives the same price and fills"
+    - "the attacker's round trip is worth exactly what it paid (f = 0)"
+  source_file: labs/09-markets/README.md
+  run_date: 2026-12-10
+  valid_until: null
+  owner: fx-117
+  links_to: [cl-lab09-sandwich]
+  people: []
+
+- id: cl-lab09-private-lesson
+  study: labs/09-markets
+  type: quant
+  region: global
+  topic: markets
+  hypothesis: A mempool watcher cannot build a sandwich against an order it sees only as a commitment.
+  verdict: supported
+  finding: The watcher planned a sandwich against a visible order and found nothing to attack when the same order was sealed as a commitment.
+  key_stats:
+    - "visible order: sandwich planned"
+    - "sealed order: nothing to attack"
+  confidence: null
+  numbers:
+    - "finds nothing to attack when it sees only a commitment"
+  source_file: labs/09-markets/README.md
+  run_date: 2026-12-10
+  valid_until: null
+  owner: fx-117
+  links_to: [cl-lab01-unsalted-commit]
+  people: []
+  caveat: "No real MEV infrastructure: no builders, relays or private order flow."
+
+- id: cl-lab09-sniping-lesson
+  study: labs/09-markets
+  type: quant
+  region: global
+  topic: markets
+  hypothesis: In an open auction the last mover wins whenever their value beats the highest visible bid, paying that bid plus epsilon; sealed bids leave nothing to snipe.
+  verdict: supported
+  finding: The last mover beat visible bids by epsilon and had nothing to beat given commitments; in simulation it won 0.7503 of 2-bidder auctions, cutting revenue to 0.2499.
+  key_stats:
+    - "sniper win rate 0.7503 against a fair 0.5 with 2 bidders"
+    - "10 bidders: 0.1887 against 0.1"
+  confidence: null
+  numbers:
+    - "| 2 | **0.2499** [0.2493, 0.2505] | **0.7503** [0.7484, 0.7522] | 0.5 |"
+    - "| 10 | 0.8103 [0.81, 0.8107] | 0.1887 [0.187, 0.1904] | 0.1 |"
+    - "The last mover beats visible bids by epsilon; given commitments it has nothing to beat"
+    - "(n - 1)/n x value, an assumption"
+  source_file: labs/09-markets/README.md
+  run_date: 2026-12-10
+  valid_until: null
+  owner: fx-117
+  links_to: [cl-lab09-auction-revenue, cl-lab01-unsalted-commit]
+  people: []
+  caveat: "Other bidders follow an assumed rule, (n - 1)/n x value, not an equilibrium of the open game."
 ```
