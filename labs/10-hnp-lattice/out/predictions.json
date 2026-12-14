@@ -1,0 +1,48 @@
+{
+  "toy_curve_log2_n": 31.296,
+  "threshold": {
+    "rule": "signatures needed about log2(n) / leak_bits x 1.3 (the task's rule)",
+    "rule_toy": {
+      "8": 6,
+      "4": 11,
+      "3": 14,
+      "2": 21,
+      "1": 41
+    },
+    "rule_secp256k1": {
+      "8": 42,
+      "4": 84,
+      "3": 111,
+      "2": 167,
+      "1": 333
+    },
+    "gaussian_heuristic": "m (L - 0.2547) > log2(n) + 1.25 with m lattice signatures (centred); LLL needs more than this; L = 1 never reaches a large gap (at most 0.745 bits), so expect little or no recovery at one bit",
+    "gaussian_heuristic_toy": {
+      "8": 6,
+      "4": 10,
+      "3": 13,
+      "2": 20,
+      "1": 45
+    },
+    "gaussian_heuristic_secp256k1": {
+      "8": 35,
+      "4": 70,
+      "3": 95,
+      "2": 149,
+      "1": 347
+    },
+    "pilot_before_this_script": "pure-Python LLL, random HNP instances: 2-bit leak at ratio 1.25 on a 64-bit order failed 3 of 3; 1-bit leak failed on 24-bit orders up to 90 signatures (0 of 10) and succeeded 2 to 5 of 10 on a 16-bit order; secp256k1 8-bit leak: 36 signatures failed 3 of 3, 40 succeeded 3 of 3"
+  },
+  "margin": "success rises sharply near ratio m L / log2(n) of 1 to 1.3 and is near-certain by about 1.5 (the task's prediction); the Gaussian heuristic adds that small leaks need a larger ratio and 1-bit leaks may not succeed at all with LLL",
+  "lll_cost": "no sharp prediction; roughly cubic to quartic in dimension (the task's expectation)",
+  "centering": "centering saves about one bit: the uncentred threshold at L bits is close to the centred threshold at L - 1 bits",
+  "centering_gh_toy": {
+    "8": 6,
+    "4": 13,
+    "3": 20,
+    "2": 45
+  },
+  "rfc6979_control": {
+    "success_rate": 0
+  }
+}

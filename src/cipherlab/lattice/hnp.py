@@ -90,7 +90,7 @@ def recover(signatures: list[Sig], n: int, leak_bits: int, variant: str = "msb",
     if len(signatures) < 3:
         raise ValueError("need at least three signatures")
     *used, held = signatures
-    rows, t0, u0, w, W = build_lattice(used, n, leak_bits, variant, center=center, window=window)
+    rows, t0, u0, _w, W = build_lattice(used, n, leak_bits, variant, center=center, window=window)
     M = len(rows) - 2
     inv0 = modinv(t0, n)
     for v in lll_int(rows):
