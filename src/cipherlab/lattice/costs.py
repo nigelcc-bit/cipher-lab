@@ -46,9 +46,11 @@ def gap_bits(leak_bits: int, m: int, order_bits: float = 256, centred: bool = Tr
     return (m * (leak_bits - c) - order_bits - 1 - GH_CENTRED) / (m + 1)
 
 
-# Fitted in experiment 3 (integer LLL on 256-bit HNP lattices); see out/results.json.
-LLL_TIME_A = None
-LLL_TIME_B = None
+# Fitted in experiment 3 (integer LLL on secp256k1-size HNP lattices, dimensions 8-28, one run each,
+# on the machine that produced labs/10-hnp-lattice/out/results.json). Extrapolated to dimension 41 it
+# predicts about 99 s against the 61.0 s measured there, so treat it as a rough upper guide.
+LLL_TIME_A = 6.78e-06
+LLL_TIME_B = 4.442
 
 
 def lll_time_estimate(dim: int, a: float | None = None, b: float | None = None) -> float:

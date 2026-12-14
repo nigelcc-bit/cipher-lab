@@ -44,5 +44,6 @@
   },
   "rfc6979_control": {
     "success_rate": 0
-  }
+  },
+  "lll_quality_diagnostic": "added after the first run (2-bit leaks stalled near 0.55-0.73): no prediction; checks whether failures leave the key vector shorter than all LLL output"
 }

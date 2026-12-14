@@ -60,3 +60,11 @@ def test_lattice_import():
 
     assert lattice.lll.lll([[1, 0], [0, 1]]) == [[1, 0], [0, 1]]
     assert lattice.costs.hnp_min_signatures(8) == 42
+
+
+def test_lattice_costs():
+    from cipherlab.lattice import costs
+
+    assert costs.gh_min_signatures(8) == 35 and costs.gh_min_signatures(1, centred=True) == 347
+    assert costs.gh_min_signatures(1, centred=False) is None
+    assert 10 < costs.lll_time_estimate(28) < 25
