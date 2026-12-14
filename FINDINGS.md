@@ -1,6 +1,6 @@
 # Findings: cipher-lab
 
-Last updated: 2026-12-10
+Last updated: 2026-12-14
 
 Nothing here is a trading recommendation. Learning code only; not audited.
 
@@ -2164,4 +2164,229 @@ Status: complete | Run: 2026-12-10 | Source: labs/09-markets/README.md
   links_to: [cl-lab09-auction-revenue, cl-lab01-unsalted-commit]
   people: []
   caveat: "Other bidders follow an assumed rule, (n - 1)/n x value, not an equilibrium of the open game."
+```
+
+## labs/10-hnp-lattice
+
+Status: complete | Run: 2026-12-14 | Source: labs/10-hnp-lattice/README.md
+
+```yaml
+- id: cl-lab10-threshold
+  study: labs/10-hnp-lattice
+  type: quant
+  region: global
+  topic: lattice
+  hypothesis: Recovering a toy ECDSA key from biased nonces needs roughly log2(n) / leaked bits signatures times a small margin, so more leaked bits means fewer signatures.
+  verdict: supported
+  finding: Half of toy keys fell at 4.645 signatures with 8 leaked bits, 8.533 with 4 and 11.31 with 3; 1-bit leaks never succeeded.
+  key_stats:
+    - "8 bits: 50% point 4.645 signatures, predicted 6"
+    - "1 bit: 0 of 80 attacks"
+    - "secp256k1, 8 bits: 37 signatures failed, 41 recovered"
+  confidence: null
+  numbers:
+    - "| 8 | 6 | 6 | **4.645** | 4.129 to 5.556 | 5 signatures: 0.775 [0.625, 0.8768]; 6: 1.0 [0.9124, 1.0] |"
+    - "| 4 | 11 | 10 | **8.533** | 8.0 to 9.333 | 9: 0.85 [0.7093, 0.9294]; 10: 1.0 [0.9124, 1.0] |"
+    - "| 3 | 14 | 13 | **11.31** | 10.21 to 13.71 | 12: 0.75 [0.5981, 0.8581]; 16: 1.0 [0.9124, 1.0] |"
+    - "| 1 | 41 | 45 | **none** | | 0 of 80 attacks (30 to 90 signatures) |"
+    - "On secp256k1 (one toy key per run, 8 leaked bits): 37 signatures **failed**"
+    - "41 signatures **recovered** the"
+    - "0.4 to 2.7 signatures below both predictions"
+    - "| Leaked bits | Predicted: rule x1.3 | Predicted: Gaussian heuristic | Observed 50% point | 10% to 90% | Example cells, recovered (95% CI) |"
+  source_file: labs/10-hnp-lattice/README.md
+  run_date: 2026-12-14
+  valid_until: null
+  owner: fx-117
+  links_to: [cl-lab03-nonce-reuse]
+  people: []
+  caveat: "Thresholds came in 0.4 to 2.7 signatures below both predictions on the toy curve."
+
+- id: cl-lab10-margin
+  study: labs/10-hnp-lattice
+  type: quant
+  region: global
+  topic: lattice
+  hypothesis: Recovery rises sharply as signatures times leaked bits over log2(n) passes 1 to 1.3 and is near-certain by about 1.5.
+  verdict: weak
+  finding: Recovery jumped from 0.06667 to 0.785 between ratios 1.0 and 1.3 and reached 0.9625 by 1.5 for 2-8 bits, but 2-bit leaks kept it short of certain.
+  key_stats:
+    - "ratio 1.0 to 1.15: 0.06667"
+    - "ratio 1.3 to 1.5, 2-8 bits: 0.9625, 95% CI 0.8955 to 0.9872"
+    - "ratio 3.0 and above: 0.7083"
+  confidence: null
+  numbers:
+    - "| 1.0 to 1.15 | 0.06667 [0.03417, 0.1261] | 0.06667 [0.03417, 0.1261] |"
+    - "| 1.15 to 1.3 | **0.785** [0.723, 0.8363] | 0.785 [0.723, 0.8363] |"
+    - "| 1.3 to 1.5 | **0.9625** [0.8955, 0.9872] | 0.77 [0.6785, 0.8416] |"
+    - "| 3.0 and above | 0.7083 [0.6216, 0.7822] | 0.7083 [0.6216, 0.7822] |"
+    - "| Ratio m L / log2(n) | 2-8 bits: recovered (95% CI) | 1-8 bits: recovered (95% CI) |"
+    - "near-certain by about 1.5"
+  source_file: labs/10-hnp-lattice/README.md
+  run_date: 2026-12-14
+  valid_until: null
+  owner: fx-117
+  links_to: [cl-lab10-lll-quality]
+  people: []
+  caveat: "Near-certain by ratio 1.5 fails for 2-bit leaks because of LLL's limited reduction quality."
+
+- id: cl-lab10-lll-cost
+  study: labs/10-hnp-lattice
+  type: quant
+  region: global
+  topic: lattice
+  hypothesis: Pure-Python LLL time grows roughly as the cube to the fourth power of the lattice dimension.
+  verdict: weak
+  finding: Integer LLL time grew with log-log slope 2.807 on 32-bit lattices and 4.442 on secp256k1-size ones; a 41-signature secp256k1 attack took 61.0 seconds.
+  key_stats:
+    - "32-bit order: slope 2.807"
+    - "secp256k1 order: slope 4.442"
+    - "Fraction LLL 2.813 times slower at dimension 20"
+  confidence: null
+  numbers:
+    - "| integer LLL, 32-bit order | 10 to 120 | **2.807** |"
+    - "| integer LLL, secp256k1 order | 8 to 28 | **4.442** |"
+    - "41.2 s and 61.0 s at 37 and 41"
+    - "At dimension 20 the Fraction version was"
+    - "2.813 times slower than the integer one"
+    - "extrapolated to dimension 41, predicts about 99 s against the 61.0 s"
+  source_file: labs/10-hnp-lattice/README.md
+  run_date: 2026-12-14
+  valid_until: null
+  owner: fx-117
+  links_to: []
+  people: []
+  caveat: "The fitted model, extrapolated to dimension 41, predicts about 99 s against 61.0 s measured."
+
+- id: cl-lab10-centering
+  study: labs/10-hnp-lattice
+  type: quant
+  region: global
+  topic: lattice
+  hypothesis: Centering the nonce range saves about one leaked bit per signature.
+  verdict: supported
+  finding: Uncentred attacks with L bits matched centred ones with L - 1 bits; 11.43 against 11.31 signatures at 4 bits, and 19.33 against 19.56 at 3.
+  key_stats:
+    - "4 bits uncentred: 11.43 signatures; 3 bits centred: 11.31"
+    - "3 bits uncentred: 19.33 signatures; 2 bits centred: 19.56"
+  confidence: null
+  numbers:
+    - "| 4 | 8.533 | **11.43** | **11.31** |"
+    - "| 3 | 11.31 | **19.33** | **19.56** |"
+    - "| 2 | 19.56 | none (0 of 80) | none (0 of 80 at 1 bit) |"
+    - "| Leaked bits L | Centred 50% point | Not centred 50% point | Centred 50% point at L - 1 bits |"
+  source_file: labs/10-hnp-lattice/README.md
+  run_date: 2026-12-14
+  valid_until: null
+  owner: fx-117
+  links_to: [cl-lab10-threshold]
+  people: []
+
+- id: cl-lab10-rfc6979-control
+  study: labs/10-hnp-lattice
+  type: quant
+  region: global
+  topic: lattice
+  hypothesis: The biased-nonce attack recovers nothing from Lab 3's RFC 6979 signer.
+  verdict: supported
+  finding: Against Lab 3's RFC 6979 signer the same attack recovered 0 of 36 toy keys and 0 of 1 secp256k1 key at 41 signatures.
+  key_stats:
+    - "toy curve: 0 of 36, 95% CI 0 to 0.09642"
+    - "secp256k1: 0 of 1 at 41 signatures"
+  confidence: null
+  numbers:
+    - "**0 of 36** recoveries on the toy curve (95% CI 0 to 0.09642), and 0 of 1\non secp256k1 with 41 signatures"
+    - "on clean signatures from Lab 3's RFC 6979 signer:"
+  source_file: labs/10-hnp-lattice/README.md
+  run_date: 2026-12-14
+  valid_until: null
+  owner: fx-117
+  links_to: [cl-lab10-rfc6979-lesson]
+  people: []
+
+- id: cl-lab10-lll-quality
+  study: labs/10-hnp-lattice
+  type: quant
+  region: global
+  topic: lattice
+  hypothesis: Failed 2-bit attacks fail because LLL misses a key vector that is in the lattice and shortest, not because the information is missing.
+  verdict: supported
+  finding: In all 15 failed 2-bit attacks the key's vector was shorter than everything LLL returned; recovery fell from 12 of 15 at 24 signatures to 7 of 15 at 64.
+  key_stats:
+    - "24 signatures: 12 of 15 recovered"
+    - "64 signatures: 7 of 15 recovered, 8 of 8 failures with the key vector shorter"
+  confidence: null
+  numbers:
+    - "| 24 | 12 | 3 of 3 |"
+    - "| 40 | 11 | 4 of 4 |"
+    - "| 64 | 7 | 8 of 8 |"
+    - "15 attacks per row, 2 leaked bits"
+  source_file: labs/10-hnp-lattice/README.md
+  run_date: 2026-12-14
+  valid_until: null
+  owner: fx-117
+  links_to: [cl-lab10-margin]
+  people: []
+  caveat: "Diagnostic added after the first run; no BKZ or other stronger reduction is built here."
+
+- id: cl-lab10-few-bits-lesson
+  study: labs/10-hnp-lattice
+  type: quant
+  region: global
+  topic: lattice
+  hypothesis: A few leaked nonce bits per signature, spread over enough signatures, reveal a toy ECDSA key without any nonce reuse.
+  verdict: supported
+  finding: On a 64-bit toy curve, 4 leaked bits per nonce and 31 signatures recovered 3 of 3 toy keys; no nonce was ever reused.
+  key_stats:
+    - "4 leaked bits, 31 signatures: 3 of 3 keys"
+  confidence: null
+  numbers:
+    - "On a 64-bit toy curve, 4 leaked bits per nonce and 31 signatures recover 3 of 3 toy keys"
+  source_file: labs/10-hnp-lattice/README.md
+  run_date: 2026-12-14
+  valid_until: null
+  owner: fx-117
+  links_to: [cl-lab03-nonce-reuse]
+  people: []
+
+- id: cl-lab10-rfc6979-lesson
+  study: labs/10-hnp-lattice
+  type: quant
+  region: global
+  topic: lattice
+  hypothesis: RFC 6979 deterministic nonces give the lattice attack nothing to work with.
+  verdict: supported
+  finding: The attack on 31 clean signatures from Lab 3's RFC 6979 signer, assuming 4 or 8 leaked bits, found nothing.
+  key_stats:
+    - "31 clean signatures: no key recovered"
+  confidence: null
+  numbers:
+    - "The same attack on 31 clean signatures from Lab 3's RFC 6979 signer, assuming 4 or 8 leaked bits, finds nothing"
+  source_file: labs/10-hnp-lattice/README.md
+  run_date: 2026-12-14
+  valid_until: null
+  owner: fx-117
+  links_to: [cl-lab10-rfc6979-control]
+  people: []
+
+- id: cl-lab10-one-bit-lesson
+  study: labs/10-hnp-lattice
+  type: quant
+  region: global
+  topic: lattice
+  hypothesis: With one leaked bit per signature the key is still determined, and a lattice answer that passes the held-out check matches brute force.
+  verdict: supported
+  finding: On a 16-bit toy curve brute force found exactly one key fitting 40 one-bit-biased signatures; 1 of 10 lattice attempts recovered a key, and it matched.
+  key_stats:
+    - "brute force: exactly one consistent key from 40 signatures"
+    - "lattice: 1 of 10 attempts, agreeing with brute force"
+  confidence: null
+  numbers:
+    - "On a 16-bit toy curve, brute force over every key finds exactly one key consistent with 40 one-bit-biased signatures; of 10 lattice attempts with 60 signatures each, 1 recovers a key and it is that key"
+  source_file: labs/10-hnp-lattice/README.md
+  run_date: 2026-12-14
+  valid_until: null
+  owner: fx-117
+  links_to: [cl-lab10-lll-quality]
+  people: []
+  caveat: "The 1-bit known-answer test succeeded in only 1 of 10 lattice attempts."
 ```
