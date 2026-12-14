@@ -92,6 +92,8 @@ def predictions(log2n: float) -> dict:
                      "threshold at L - 1 bits",
         "centering_gh_toy": {str(L): gh_min_signatures(L, log2n, centred=False) for L in GRID_UNCENTRED},
         "rfc6979_control": {"success_rate": 0},
+        "lll_quality_diagnostic": "added after the first run (2-bit leaks stalled near 0.55-0.73): no prediction; "
+                                  "checks whether failures leave the key vector shorter than all LLL output",
     }
 
 
@@ -355,6 +357,39 @@ def exp_control(curve, rng) -> dict:
     return out
 
 
+def exp_lll_quality(curve) -> dict:
+    """Added after the first run, in which 2-bit leaks stalled near 0.55-0.73 however many signatures were
+    used: for failed 2-bit attacks, is the hidden-key vector shorter than everything LLL returned (an LLL
+    quality limit) or did LLL find something shorter (the key vector is not the shortest)?"""
+    print("[6] diagnostic: why 2-bit attacks fail (added after the first run)")
+    from cipherlab.modmath.arith import modinv
+
+    rng = random.Random(SEED + 7)
+    n = curve.n
+    out = {}
+    for m in (24, 40, 64):
+        ok = key_shortest = other_shorter = 0
+        for _ in range(15):
+            d = rng.randrange(1, n)
+            sigs = biased_signatures(d, m, 2, rng, curve=curve)
+            used = sigs[:-1]
+            rows, _t0, _u0, w, W = build_lattice(used, n, 2)
+            ks = [modinv(sg.s, n) * (sg.h + sg.r * d) % n for sg in used]
+            target = [k - w for k in ks[1:]] + [ks[0] - w, W]
+            tn = sum(x * x for x in target)
+            best = min(sum(x * x for x in v) for v in lll_int(rows))
+            if recover(sigs, n, 2, curve=curve) == d:
+                ok += 1
+            elif best < tn:
+                other_shorter += 1
+            else:
+                key_shortest += 1
+        out[str(m)] = {"attacks": 15, "recovered": ok, "failed_key_vector_shorter_than_all_lll_output": key_shortest,
+                       "failed_lll_found_shorter_vector": other_shorter}
+        print(f"    {m} signatures: {out[str(m)]}", flush=True)
+    return out
+
+
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     rng = random.Random(SEED)
@@ -368,6 +403,7 @@ def main() -> None:
     results["lll_cost"] = exp_lll_cost(curve, rng, results["threshold"]["secp256k1_8bit"])
     results["centering"] = exp_centering(curve, rng, results["threshold"])
     results["rfc6979_control"] = exp_control(curve, rng)
+    results["lll_quality_diagnostic"] = exp_lll_quality(curve)
     results["runtime_seconds"] = round(time.time() - t0, 1)
     (OUT / "results.json").write_text(json.dumps(results, indent=2) + "\n")
     print(f"\nDone in {results['runtime_seconds']} s. Outputs in {OUT}")
