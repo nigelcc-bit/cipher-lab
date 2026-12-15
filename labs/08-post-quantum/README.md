@@ -188,6 +188,25 @@ measured UTXO count) and share of block space:
 | ML-DSA-65 | 490.1 | 980.2 | 1,960.4 | 980.2 | 1,960.4 | 3,920.8 | 1,960.4 | 3,920.8 | 7,841.7 |
 | SLH-DSA-SHA2-128s | 718.0 | 1,435.9 | 2,871.9 | **1,435.9** | 2,871.9 | 5,743.8 | 2,871.9 | 5,743.8 | 11,487.5 |
 
+**One real data point (added in v0.11.0, as of 2026-12-09, not live).**
+Blockchain.com's public chart "Number of Unspent Transaction Outputs"
+(https://www.blockchain.com/explorer/charts/utxo-count) gave **162,652,733**
+UTXOs at 2026-12-09 06:14 UTC, the latest point when retrieved on
+2026-12-15. The chart excludes OP_RETURN outputs, so it is close to, but not
+the same as, Bitcoin Core's `gettxoutsetinfo` count. Stored as
+`pq.migration.UTXO_SET_SNAPSHOT`. The same model at that count:
+
+| Scheme | 162.65M (real), 100% | 162.65M, 50% | 162.65M, 25% |
+|---|---|---|---|
+| Schnorr (Taproot key path) | **125.4** | 250.8 | 501.5 |
+| Falcon, signature only | 469.3 | 938.6 | 1,877.3 |
+| ML-DSA-44 | **1,162.6** | 2,325.1 | 4,650.3 |
+| ML-DSA-65 | 1,594.3 | 3,188.7 | 6,377.3 |
+| SLH-DSA-SHA2-128s | **2,335.6** | 4,671.2 | 9,342.4 |
+
+The real count sits between the 100M and 200M scenarios: about 4 months of
+full blocks with Schnorr-sized spends, and about 3.2 years with ML-DSA-44.
+
 The whitepaper says that "at the current transaction rate, the migration
 would take several months even if the network processed only asset
 migrations". In this model, Schnorr-sized transactions at 100M UTXOs and 100%

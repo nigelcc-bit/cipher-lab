@@ -95,6 +95,31 @@ These are the "Satoshi coins" the whitepaper counts among the coins in P2PK.
 (The genesis output itself can never be spent: it was never added to the UTXO
 database, as Bitcoin Core's own comment above `CreateGenesisBlock` says.)
 
+## Verified against the real chain
+
+Added in v0.11.0: Lab 5's own code, run on real, public Bitcoin main-chain
+data (`cipherlab.btc.realchain`, tests in `tests/test_realchain.py`). No
+private keys, no funds, no network access: every value is a constant in the
+module and is recomputed from its bytes in the tests.
+
+| Check | Real data | Result |
+|---|---|---|
+| Block 0 (genesis) header | hash `000000000019d6689c085ae165831e934ff763ae46a2a6c172b3f1b60a8ce26f` | **rebuilt, hash matches, proof of work passes**; Lab 5's genesis rebuild gives the same 80 bytes |
+| Block 1 header | hash `00000000839a8e6886ab5951d76f411475428afc90947ee320161bbf18eb6048` | **rebuilt, hash matches, proof of work passes**; its previous-block field is block 0's hash |
+| Block 170 header | hash `00000000d1145790a8694403d4063f323d499e655c83426834d4ce2f8dd4a2ee` | **rebuilt, hash matches, proof of work passes** |
+| Block 170 merkle root | 2 transactions: coinbase `b1fea524...5082`, spend `f4184fc5...9e16` | **root `7dac2c5666815c17a3b36427de37bb9d2e2c5ccec3f8633eb91a4205cb4c10ff` reproduced**; swapping the two txids breaks it |
+| Block 170 spend | raw transaction, 275 bytes | **txid `f4184fc596403b9d638783cf57adfe4c75c605f6356fbc91338530e9831e9e16` reproduced** |
+| Its signature | the first person-to-person bitcoin payment (Satoshi Nakamoto to Hal Finney, 10 BTC, 2009) | **verified with Lab 3's own ECDSA** (legacy SIGHASH_ALL digest); also verified by the `python-ecdsa` package; flipping one byte of the signature, public key or transaction makes it fail |
+| Its two outputs | 10 BTC and 40 BTC | **both `pubkey` (P2PK), both structurally exposed** |
+
+A one-bit change to any header field changes the block hash, and flipping the
+nonce's lowest bit also fails proof of work, for all three blocks.
+
+The two P2PK outputs are real examples of the structurally exposed coins the
+whitepaper counts in its "about 1.7M BTC in P2PK" (the useless-data study's
+1,714,619 BTC figure is quoted under the Quantum note below): anyone can read
+their public keys straight from the chain.
+
 ## Results
 
 Run `python3 labs/05-bitcoin/experiments.py` (seed `20261204`, about 4 s).
