@@ -1,6 +1,6 @@
 # Findings: cipher-lab
 
-Last updated: 2026-12-14
+Last updated: 2026-12-15
 
 Nothing here is a trading recommendation. Learning code only; not audited.
 
@@ -1160,6 +1160,96 @@ Status: complete | Run: 2026-12-04 | Source: labs/05-bitcoin/README.md
   links_to: [cl-lab05-genesis-p2pk]
   people: []
   caveat: "No real chain data here; the figure is the useless-data study's measurement."
+
+- id: cl-lab05-realchain-pow
+  study: labs/05-bitcoin
+  type: quant
+  region: global
+  topic: bitcoin
+  hypothesis: Lab 5's header serializer and proof-of-work check reproduce real Bitcoin main-chain block hashes.
+  verdict: supported
+  finding: Real Bitcoin blocks 0, 1 and 170 were rebuilt from their header fields with Lab 5's own code; all three hashes matched and passed proof of work.
+  key_stats:
+    - "blocks 0, 1 and 170: hash matches, proof of work passes"
+    - "a one-bit change to any header field changes the block hash"
+  confidence: null
+  numbers:
+    - "| Block 0 (genesis) header | hash `000000000019d6689c085ae165831e934ff763ae46a2a6c172b3f1b60a8ce26f` | **rebuilt, hash matches, proof of work passes**; Lab 5's genesis rebuild gives the same 80 bytes |"
+    - "| Block 1 header | hash `00000000839a8e6886ab5951d76f411475428afc90947ee320161bbf18eb6048` | **rebuilt, hash matches, proof of work passes**; its previous-block field is block 0's hash |"
+    - "| Block 170 header | hash `00000000d1145790a8694403d4063f323d499e655c83426834d4ce2f8dd4a2ee` | **rebuilt, hash matches, proof of work passes** |"
+    - "A one-bit change to any header field changes the block hash"
+  source_file: labs/05-bitcoin/README.md
+  run_date: 2026-12-15
+  valid_until: null
+  owner: fx-117
+  links_to: [cl-lab05-genesis-p2pk]
+  people: []
+
+- id: cl-lab05-realchain-merkle
+  study: labs/05-bitcoin
+  type: quant
+  region: global
+  topic: bitcoin
+  hypothesis: The lab's Bitcoin-style merkle rule reproduces a real multi-transaction merkle root.
+  verdict: supported
+  finding: Block 170's real merkle root was reproduced from its 2 txids with the lab's code, and swapping the two txids broke it.
+  key_stats:
+    - "block 170: 2 transactions, merkle root reproduced"
+    - "swapped order: root no longer matches"
+  confidence: null
+  numbers:
+    - "| Block 170 merkle root | 2 transactions: coinbase `b1fea524...5082`, spend `f4184fc5...9e16` | **root `7dac2c5666815c17a3b36427de37bb9d2e2c5ccec3f8633eb91a4205cb4c10ff` reproduced**; swapping the two txids breaks it |"
+  source_file: labs/05-bitcoin/README.md
+  run_date: 2026-12-15
+  valid_until: null
+  owner: fx-117
+  links_to: [cl-lab01-merkle-duplicate-root]
+  people: []
+
+- id: cl-lab05-realchain-signature
+  study: labs/05-bitcoin
+  type: quant
+  region: global
+  topic: bitcoin
+  hypothesis: Lab 3's from-scratch ECDSA verifier accepts the real signature on the first person-to-person bitcoin payment.
+  verdict: supported
+  finding: Lab 3's own ECDSA verified the signature on the first person-to-person bitcoin payment in block 170; python-ecdsa agreed, and one flipped byte made it fail.
+  key_stats:
+    - "block 170 spend: signature verified with the lab's own code"
+    - "independent check: python-ecdsa agrees"
+  confidence: null
+  numbers:
+    - "| Its signature | the first person-to-person bitcoin payment (Satoshi Nakamoto to Hal Finney, 10 BTC, 2009) | **verified with Lab 3's own ECDSA** (legacy SIGHASH_ALL digest); also verified by the `python-ecdsa` package; flipping one byte of the signature, public key or transaction makes it fail |"
+    - "| Block 170 spend | raw transaction, 275 bytes | **txid `f4184fc596403b9d638783cf57adfe4c75c605f6356fbc91338530e9831e9e16` reproduced** |"
+  source_file: labs/05-bitcoin/README.md
+  run_date: 2026-12-15
+  valid_until: null
+  owner: fx-117
+  links_to: [cl-lab03-bip340-vectors]
+  people: []
+
+- id: cl-lab05-realchain-exposure
+  study: labs/05-bitcoin
+  type: quant
+  region: global
+  topic: bitcoin
+  hypothesis: Both outputs of the first person-to-person bitcoin payment are pay-to-public-key, so their keys sit on-chain.
+  verdict: supported
+  finding: Both outputs of the block 170 payment, 10 BTC and 40 BTC, classify as P2PK with Lab 5's code and are structurally exposed.
+  key_stats:
+    - "10 BTC and 40 BTC outputs: both P2PK"
+    - "both structurally exposed"
+  confidence: null
+  numbers:
+    - "| Its two outputs | 10 BTC and 40 BTC | **both `pubkey` (P2PK), both structurally exposed** |"
+    - "| Block 170 header | hash `00000000d1145790a8694403d4063f323d499e655c83426834d4ce2f8dd4a2ee` | **rebuilt, hash matches, proof of work passes** |"
+    - "Lab 5's own code, run on real, public Bitcoin main-chain"
+  source_file: labs/05-bitcoin/README.md
+  run_date: 2026-12-15
+  valid_until: null
+  owner: fx-117
+  links_to: [cl-lab05-genesis-p2pk, cl-lab05-p2pk-supply]
+  people: []
 ```
 
 ## labs/06-quantum-costs
@@ -1883,6 +1973,33 @@ Status: complete | Run: 2026-12-06 | Source: labs/08-post-quantum/README.md
   links_to: [cl-lab08-lwe-failure]
   people: []
   caveat: "Toy parameters, n = 16 and q = 257; insecure."
+
+- id: cl-lab08-utxo-snapshot
+  study: labs/08-post-quantum
+  type: quant
+  region: global
+  topic: post-quantum
+  hypothesis: At the real UTXO count, migrating every output to post-quantum keys would take years of full blocks.
+  verdict: prior-only
+  finding: At Blockchain.com's count of 162,652,733 UTXOs, the model gives 125.4 days of full blocks with Schnorr-sized spends and 1,162.6 days with ML-DSA-44.
+  key_stats:
+    - "real count: 162,652,733 UTXOs, as of 2026-12-09"
+    - "SLH-DSA-SHA2-128s at 100% of block space: 2,335.6 days"
+  confidence: null
+  numbers:
+    - "(https://www.blockchain.com/explorer/charts/utxo-count) gave **162,652,733**"
+    - "UTXOs at 2026-12-09 06:14 UTC, the latest point when retrieved on"
+    - "| Schnorr (Taproot key path) | **125.4** | 250.8 | 501.5 |"
+    - "| ML-DSA-44 | **1,162.6** | 2,325.1 | 4,650.3 |"
+    - "| SLH-DSA-SHA2-128s | **2,335.6** | 4,671.2 | 9,342.4 |"
+    - "| Scheme | 162.65M (real), 100% | 162.65M, 50% | 162.65M, 25% |"
+  source_file: labs/08-post-quantum/README.md
+  run_date: 2026-12-15
+  valid_until: null
+  owner: fx-117
+  links_to: [cl-lab08-migration]
+  people: []
+  caveat: "A dated snapshot, not live; the chart excludes OP_RETURN outputs."
 ```
 
 ## labs/09-markets

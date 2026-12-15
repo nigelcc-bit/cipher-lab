@@ -94,6 +94,17 @@ order-of-magnitude illustration only.
 ![birthday](out/birthday.png)
 ![preimage](out/preimage.png)
 
+### On real data
+
+Added in v0.11.0: Lab 1's Bitcoin-style merkle rule (double SHA-256 of
+concatenated pairs, the odd node duplicated) reproduces the real merkle root
+of Bitcoin block 170, `7dac2c5666815c17a3b36427de37bb9d2e2c5ccec3f8633eb91a4205cb4c10ff`,
+from its two txids, and swapping their order breaks it (the order lesson behind
+CVE-2012-2459). It runs through Lab 5's `merkle_root`, which applies the rule
+to txids; `bitcoin_style_root` itself, which hashes raw leaves first,
+reproduces the block 170 spend's txid from its raw bytes. See
+`cipherlab.btc.realchain` and `tests/test_realchain.py`.
+
 ## What it cannot do
 
 - **A hash does not hide a low-entropy input.** `SHA256(b"killed")` is

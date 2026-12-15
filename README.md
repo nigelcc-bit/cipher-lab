@@ -37,6 +37,8 @@ If time is short, the core path is 1, 3, 5, 6, 8.
 
 The core path (Labs 1, 3, 5, 6, 8) is complete, and every lab in the ladder is now done. Lab 10 is an advanced extension beyond the core path.
 
+**v0.11.0 adds real-chain verification** to Labs 1, 3, 5 and 8, with no new lab and no new primitives. The existing code checks real, public Bitcoin main-chain data: the headers and proof of work of blocks 0, 1 and 170, block 170's two-transaction merkle root, and the signature on the first person-to-person bitcoin payment (verified with Lab 3's own ECDSA). It also classifies that payment's two P2PK outputs, and Lab 8's migration model gains one cited UTXO count (as of 2026-12-09). Everything is offline and self-checking (`cipherlab.btc.realchain`, `tests/test_realchain.py`); no private keys, funds or wallets are involved. See Lab 5's "Verified against the real chain" section.
+
 ## Layout
 
 ```

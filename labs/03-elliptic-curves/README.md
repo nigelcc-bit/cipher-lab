@@ -122,6 +122,16 @@ returns this distribution for Lab 8.
 
 ![Sato-Tate](out/sato_tate.png)
 
+### On real data
+
+Added in v0.11.0: Lab 3's ECDSA verifier, written from scratch, confirms the
+real signature on the first person-to-person bitcoin payment (Bitcoin block
+170, 2009, transaction `f4184fc596403b9d638783cf57adfe4c75c605f6356fbc91338530e9831e9e16`),
+against the public key in the block 9 coinbase output it spends. The message
+hash is the legacy SIGHASH_ALL digest. The `python-ecdsa` package agrees, and
+flipping one byte of the signature, the key or the transaction makes it fail.
+See `cipherlab.btc.realchain` and `tests/test_realchain.py`.
+
 ## What did not match exactly
 
 - **DER lengths are one byte shorter than "half 71, half 72".** That
