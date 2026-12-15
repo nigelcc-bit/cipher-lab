@@ -31,10 +31,11 @@ fits, opens up a study.
 | 7 | Commitments and zero-knowledge | Pedersen, Schnorr identification, Fiat-Shamir, Shamir secret sharing | Fiat-Shamir seeded RNG | proof of reserves | **done** |
 | 8 | Post-quantum | Lamport, Merkle signatures, toy LWE | signature size and throughput model | block-space cost of migrating Bitcoin | **done** |
 | 9 | Market layer | mempool fee auction, front-running and MEV, commit-reveal auctions | agent-based auction simulator | on-spend fee wars, MEV vs HFT | **done** |
+| 10 | Biased-nonce lattice recovery (advanced extension, beyond the core path) | exact LLL, the hidden number problem, biased and RFC 6979 toy signers | `lattice.costs`: signature threshold and LLL-time model | signature-quality auditing (simulated data) | **done** |
 
 If time is short, the core path is 1, 3, 5, 6, 8.
 
-The core path (Labs 1, 3, 5, 6, 8) is complete, and every lab in the ladder is now done.
+The core path (Labs 1, 3, 5, 6, 8) is complete, and every lab in the ladder is now done. Lab 10 is an advanced extension beyond the core path.
 
 ## Layout
 
@@ -93,7 +94,7 @@ machine-readable file, using the same schema and checker as
   section, never adds a second one;
 - every finding has `owner: fx-117`, `region: global`, and a `topic` of
   `hashing`, `commitments`, `merkle`, `quantum`, `number-theory`,
-  `elliptic-curves`, `bitcoin`, `zero-knowledge`, `post-quantum` or `markets`;
+  `elliptic-curves`, `bitcoin`, `zero-knowledge`, `post-quantum`, `markets` or `lattice`;
 - `finding` is at most 30 words, `key_stats` holds 1-3 speakable stats, and
   every string in `numbers` is copied verbatim from the lab README or
   `out/results.json`, with every number spoken elsewhere present in `numbers`;

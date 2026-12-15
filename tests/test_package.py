@@ -2,7 +2,7 @@ import cipherlab
 
 
 def test_version():
-    assert cipherlab.__version__ == "0.9.0"
+    assert cipherlab.__version__ == "0.10.0"
 
 
 def test_modmath_import():
@@ -53,3 +53,18 @@ def test_markets_import():
 
     assert markets.costs.eip1559_next(8_000, 30_000_000, 15_000_000) == 9_000
     assert round(markets.costs.auction_revenue(10), 4) == 0.8182
+
+
+def test_lattice_import():
+    from cipherlab import lattice
+
+    assert lattice.lll.lll([[1, 0], [0, 1]]) == [[1, 0], [0, 1]]
+    assert lattice.costs.hnp_min_signatures(8) == 42
+
+
+def test_lattice_costs():
+    from cipherlab.lattice import costs
+
+    assert costs.gh_min_signatures(8) == 35 and costs.gh_min_signatures(1, centred=True) == 347
+    assert costs.gh_min_signatures(1, centred=False) is None
+    assert 10 < costs.lll_time_estimate(28) < 25
