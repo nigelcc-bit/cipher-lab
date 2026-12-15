@@ -36,3 +36,12 @@ def test_migration_days():
 def test_sizes_have_sources():
     assert all(v["source"] for v in costs.PQ_SIZES.values())
     assert costs.PQ_SIZES["ML-DSA-44"]["sig"] == 2420
+
+
+def test_utxo_snapshot_is_dated_and_cited():
+    from cipherlab.pq.migration import UTXO_SET_SNAPSHOT as U
+
+    assert U["utxos"] == 162_652_733 and U["as_of"].startswith("2026-12-09") and "not live" in U["note"]
+    assert U["url"].startswith("https://")
+    assert costs.migration_days(U["utxos"], costs.migration_tx_vbytes(64)) == pytest.approx(125.4, abs=0.05)
+    assert costs.migration_days(U["utxos"], costs.migration_tx_vbytes(2420, 1312)) == pytest.approx(1162.6, abs=0.05)

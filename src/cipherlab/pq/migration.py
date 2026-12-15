@@ -44,3 +44,18 @@ def migration_days(n_utxos: float, vbytes_per_tx: float, block_vbytes: int = 1_0
                    blocks_per_day: int = 144, block_share: float = 1.0) -> float:
     """Days to fit n_utxos migration transactions into the given share of block space."""
     return n_utxos * vbytes_per_tx / (block_vbytes * block_share * blocks_per_day)
+
+
+# One real, cited data point (as of the date below, NOT live): Blockchain.com's public chart
+# "Number of Unspent Transaction Outputs" (it excludes OP_RETURN outputs, so it is close to,
+# but not the same as, Bitcoin Core's gettxoutsetinfo "txouts"). Latest point in the series
+# when retrieved; retrieved 2026-12-15 via the chart's JSON endpoint.
+UTXO_SET_SNAPSHOT = {
+    "utxos": 162_652_733,
+    "as_of": "2026-12-09T06:14:23Z",
+    "retrieved": "2026-12-15",
+    "source": "Blockchain.com chart 'Number of Unspent Transaction Outputs'",
+    "url": "https://www.blockchain.com/explorer/charts/utxo-count",
+    "data_url": "https://api.blockchain.info/charts/utxo-count?timespan=2weeks&format=json&sampled=false",
+    "note": "as of 2026-12-09, not live",
+}
