@@ -1,5 +1,7 @@
 # cipher-lab
 
+> **Part of Nigel's research stack.** Map of every repo: [ATLAS.md](https://github.com/nigelcc-bit/octopus-brain/blob/main/ATLAS.md). AI agents: read [AGENTS.md](AGENTS.md) first.
+
 A cryptography learning lab. Each lab builds one cryptographic tool from
 scratch, tests it against published test vectors, and measures how it
 behaves. The tools that survive testing go into the `cipherlab` Python
