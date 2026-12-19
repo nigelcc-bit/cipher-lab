@@ -42,3 +42,8 @@ def test_double_and_add_13(d):
 def test_hash_prefixes_are_16_hex_and_differ(d):
     p = d.hash_prefixes()
     assert all(len(v) == 16 for v in p.values()) and len(set(p.values())) == 3
+
+
+def test_naive_count_and_key_sizes(d):
+    assert d.repeated_addition_count(13) == 12
+    assert d.key_encoding_sizes() == {"compressed": 33, "uncompressed": 65}

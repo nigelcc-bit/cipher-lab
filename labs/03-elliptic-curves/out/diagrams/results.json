@@ -9,6 +9,11 @@
     "doublings": 3,
     "additions": 2
   },
+  "repeated_addition_13G_additions": 12,
+  "key_encoding_bytes": {
+    "compressed": 33,
+    "uncompressed": 65
+  },
   "double_and_add_13G_steps": [
     {
       "bit": "1",

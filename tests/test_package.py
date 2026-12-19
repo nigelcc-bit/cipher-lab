@@ -2,7 +2,7 @@ import cipherlab
 
 
 def test_version():
-    assert cipherlab.__version__ == "0.11.0"
+    assert cipherlab.__version__ == "0.11.1"
 
 
 def test_modmath_import():

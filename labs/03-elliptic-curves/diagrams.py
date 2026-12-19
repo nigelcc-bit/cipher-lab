@@ -24,7 +24,7 @@ from pathlib import Path
 
 from cipherlab.ec import ecdsa, schnorr
 from cipherlab.ec.curve import SECP256K1, Curve, Point, scalar_mult
-from cipherlab.ec.keys import keygen
+from cipherlab.ec.keys import encode_point, keygen
 from cipherlab.modmath.arith import modinv
 
 SEED = 20261219
@@ -122,6 +122,23 @@ def double_and_add_count(k: int = 13) -> tuple[int, int]:
     """(doublings, additions) for k*G with cipherlab's left-to-right double-and-add."""
     _, dbl, add = scalar_mult(k, SECP256K1.generator, count=True)
     return dbl, add
+
+
+def repeated_addition_count(k: int = 13) -> int:
+    """Additions needed to reach k*G by adding G one at a time: G + G + ... (k - 1 additions)."""
+    c = toy_curve()
+    G = Point(c, *TOY_G)
+    R, adds = G, 0
+    for _ in range(k - 1):
+        R = R + G
+        adds += 1
+    return adds
+
+
+def key_encoding_sizes(seed: int = SEED) -> dict[str, int]:
+    """Byte lengths of a toy public key in SEC1 compressed and uncompressed form (Lab 3's encode_point)."""
+    _, Q = keygen(random.Random(seed))
+    return {"compressed": len(encode_point(Q, True)), "uncompressed": len(encode_point(Q, False))}
 
 
 def double_and_add_steps(k: int = 13) -> list[tuple[str, str, int]]:
@@ -304,7 +321,7 @@ def _blank(ax):
     ax.axis("off")
 
 
-def draw_all(pts, toy, steps, counts, prefixes, lessons, l4) -> list[str]:
+def draw_all(pts, toy, steps, counts, prefixes, lessons, l4, naive_adds, enc) -> list[str]:
     plt = _plt()
     files: list[str] = []
 
@@ -352,7 +369,7 @@ def draw_all(pts, toy, steps, counts, prefixes, lessons, l4) -> list[str]:
                     weight="bold" if i == 0 else "normal")
         if i == 0:
             a2.plot([0.05, 0.95], [y - 0.05, y - 0.05], color="#999999", lw=0.8)
-    a2.text(0.05, 0.08, f"{counts[0]} doublings + {counts[1]} additions\ninstead of 12 additions",
+    a2.text(0.05, 0.08, f"{counts[0]} doublings + {counts[1]} additions\ninstead of {naive_adds} additions",
             fontsize=9.5, color=LINE_BLUE)
     fig.tight_layout(rect=(0, 0.05, 1, 1))
     _footer(fig, ILLUS_LABEL + " (left panel)")
@@ -395,8 +412,10 @@ def draw_all(pts, toy, steps, counts, prefixes, lessons, l4) -> list[str]:
     _box(a2, (0.02, 0.44), 0.96, 0.22, "Q  ->  d:  hard (the discrete-log problem)", fc=DANGER_FILL,
          ec=DANGER_EDGE, fs=9)
     a2.text(0.02, 0.32, "Public key bytes", fontsize=9, weight="bold")
-    a2.text(0.02, 0.19, "compressed:    02/03  +  x            = 33 bytes", fontsize=8.5, family="monospace")
-    a2.text(0.02, 0.07, "uncompressed:  04  +  x  +  y         = 65 bytes", fontsize=8.5, family="monospace")
+    a2.text(0.02, 0.19, f"compressed:    02/03  +  x            = {enc['compressed']} bytes", fontsize=8.5,
+            family="monospace")
+    a2.text(0.02, 0.07, f"uncompressed:  04  +  x  +  y         = {enc['uncompressed']} bytes", fontsize=8.5,
+            family="monospace")
     fig.tight_layout(rect=(0, 0.06, 1, 1))
     fig.text(0.5, 0.015, "G = (1, 5) on y^2 = x^3 + 7 mod 17. Grey dots are not multiples of this G.",
              ha="center", fontsize=8, style="italic", color=TEXT2)
@@ -554,11 +573,13 @@ def main() -> None:
     order = max(mults)  # k with k*G = infinity
     steps = double_and_add_steps(13)
     counts = double_and_add_count(13)
+    naive_adds = repeated_addition_count(13)
+    enc = key_encoding_sizes(SEED)
     prefixes = hash_prefixes()
     lessons = run_lessons(SEED)
     l4 = l4_points()
     toy = {"points": toy_pts, "multiples": mults}
-    files = draw_all(pts, toy, steps, counts, prefixes, lessons, l4)
+    files = draw_all(pts, toy, steps, counts, prefixes, lessons, l4, naive_adds, enc)
 
     from PIL import Image  # pillow ships with matplotlib
 
@@ -575,6 +596,8 @@ def main() -> None:
         "toy_field_p17_affine_points": len(toy_pts),
         "toy_G_(1,5)_order_including_infinity": order,
         "double_and_add_13G": {"doublings": counts[0], "additions": counts[1]},
+        "repeated_addition_13G_additions": naive_adds,
+        "key_encoding_bytes": enc,
         "double_and_add_13G_steps": [{"bit": b, "step": s, "multiple": m} for b, s, m in steps],
         "l1_recovers_d_exactly": lessons["l1"]["d_recovered"],
         "l1_detail": lessons["l1"],
