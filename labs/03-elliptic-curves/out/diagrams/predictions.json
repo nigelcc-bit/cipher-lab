@@ -1,0 +1,14 @@
+{
+  "illustration_points_residual_below": 1e-09,
+  "toy_field_p17_affine_points": 17,
+  "toy_G_(1,5)_order_including_infinity": 9,
+  "double_and_add_13G": {
+    "doublings": 3,
+    "additions": 2
+  },
+  "l1_recovers_d_exactly": true,
+  "l2_both_verify_and_low_s_rejects_one": true,
+  "l3_real_key_among_at_most_4_candidates": true,
+  "l5_forgery_verifies_under_naive_aggregation": true,
+  "note": "written before any figure is drawn; toy values recomputed independently before this script was written"
+}

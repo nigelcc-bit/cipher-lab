@@ -1,0 +1,154 @@
+{
+  "seed": 20261219,
+  "illustration_points_max_residual": 1.0658141036401503e-14,
+  "illustration_points_residual_below_1e-9": true,
+  "illustration_points_in_frame": true,
+  "toy_field_p17_affine_points": 17,
+  "toy_G_(1,5)_order_including_infinity": 9,
+  "double_and_add_13G": {
+    "doublings": 3,
+    "additions": 2
+  },
+  "double_and_add_13G_steps": [
+    {
+      "bit": "1",
+      "step": "start",
+      "multiple": 1
+    },
+    {
+      "bit": "1",
+      "step": "double + add",
+      "multiple": 3
+    },
+    {
+      "bit": "0",
+      "step": "double",
+      "multiple": 6
+    },
+    {
+      "bit": "1",
+      "step": "double + add",
+      "multiple": 13
+    }
+  ],
+  "l1_recovers_d_exactly": true,
+  "l1_detail": {
+    "same_r": true,
+    "k_recovered": true,
+    "d_recovered": true
+  },
+  "l2_both_verify_and_low_s_rejects_one": true,
+  "l2_detail": {
+    "s_at_or_below_half": true,
+    "twin_above_half": true,
+    "original_verifies": true,
+    "twin_verifies": true,
+    "low_s_accepts_original": true,
+    "low_s_rejects_twin": true
+  },
+  "l3_real_key_among_at_most_4_candidates": true,
+  "l3_detail": {
+    "candidates": 2,
+    "real_key_among": true,
+    "all_candidates_verify": true,
+    "real_index": 1
+  },
+  "l4_x_with_no_y": -2.2,
+  "l5_forgery_verifies_under_naive_aggregation": true,
+  "l5_detail": {
+    "joint_equals_xG": true,
+    "forgery_verifies": true
+  },
+  "t7_hash_message": "cipherlab lab 3",
+  "t7_hash_prefixes": {
+    "plain SHA-256": "c6c5a9bf0d4cbea2",
+    "BIP0340/challenge": "68afc0269e486ed4",
+    "BIP0340/nonce": "5b9cca2e6b7babed"
+  },
+  "files": {
+    "t1_point_addition.png": {
+      "pixels": [
+        770,
+        385
+      ],
+      "bytes": 56819
+    },
+    "t2_double_and_add.png": {
+      "pixels": [
+        770,
+        385
+      ],
+      "bytes": 60978
+    },
+    "t3_secp256k1.png": {
+      "pixels": [
+        770,
+        385
+      ],
+      "bytes": 39472
+    },
+    "t4_keys.png": {
+      "pixels": [
+        770,
+        385
+      ],
+      "bytes": 49347
+    },
+    "t5_ecdsa.png": {
+      "pixels": [
+        770,
+        385
+      ],
+      "bytes": 36298
+    },
+    "t6_schnorr.png": {
+      "pixels": [
+        770,
+        385
+      ],
+      "bytes": 39818
+    },
+    "t7_tagged_hashes.png": {
+      "pixels": [
+        770,
+        385
+      ],
+      "bytes": 56248
+    },
+    "l1_nonce_reuse.png": {
+      "pixels": [
+        770,
+        385
+      ],
+      "bytes": 39121
+    },
+    "l2_malleability.png": {
+      "pixels": [
+        770,
+        385
+      ],
+      "bytes": 37499
+    },
+    "l3_pubkey_recovery.png": {
+      "pixels": [
+        770,
+        385
+      ],
+      "bytes": 35347
+    },
+    "l4_invalid_points.png": {
+      "pixels": [
+        770,
+        385
+      ],
+      "bytes": 45765
+    },
+    "l5_rogue_key.png": {
+      "pixels": [
+        770,
+        385
+      ],
+      "bytes": 49725
+    }
+  }
+}
