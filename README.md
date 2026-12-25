@@ -51,9 +51,17 @@ flowchart LR
     EV -. "gates edits" .-> DB & TR & GB
     classDef here fill:#1f6feb,color:#ffffff,stroke:#0b3d91,stroke-width:3px
     class CL here
+    WYC401(["WYC-401<br/>attack tests"]) --> CL
+    CRN402(["CRN-402<br/>test vectors"]) --> CL
+    LMQ201(["LMQ-201<br/>local AI models"]) -.-> CL
+    MAG202(["MAG-202<br/>local AI models"]) -.-> CL
+    classDef cat fill:#fff3cd,color:#000000,stroke:#d39e00,stroke-width:2px
+    class WYC401,CRN402,LMQ201,MAG202 cat
 ```
 
 Solid arrows are data flowing one way. Dotted arrows are checks. Grok bots are a separate bot team in the Grok app; their roster is drafted in `octopus-evolve/bots/` and they only read.
+
+Yellow pills are outside open-source tools saved in an offline archive for this repo. A solid line is the main fit, a dotted line is an idea or support. None is wired in yet. What each codename is: [ATLAS toolbox](https://github.com/nigelcc-bit/octopus-brain/blob/main/ATLAS.md#toolbox).
 
 ### Who uses this repo
 
